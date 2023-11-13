@@ -22,10 +22,9 @@ An app for all yu-gi-oh fanatics with an api containing thousands of cards that 
 
 
 #### MVP 
-- Use an api from YGOPRODeck to render data on the app. 
+- Fetch api to render data on the DOM. 
 - Work with Axios and Asynchronous functions.
-- Manipulate the DOM.
-- Make a screen for searching cards and saving them to favorites, for viewing your favorites and for a battling game.
+- Make a screen for filtering cards and saving them to localstorage, a screen for viewing your saved cards and for the game.
 - Add responsive design for better user experience on mobile and computer.
 
 
@@ -33,12 +32,12 @@ An app for all yu-gi-oh fanatics with an api containing thousands of cards that 
 |  Day | Deliverable | Status
 |---|---| ---|
 |November 12| Wireframes|
-|November 10| Fetch api, and manipulating the DOM. |
-|November 11| Programm the game using Javascript. | 
-|November 11| Build second screen for searching cards in the api. |
-|November 8| HTML, Flex-box and CSS.| 
-|November 8| Project approval. |
-|November 12| Debugging and cleaning code. |
+|November 13| Html and CSS for home screen |
+|November 14| Html and CSS for game screen and Fetch api using axios library. | 
+|November 15-17| Manipulate the DOM and write logic for game screen. |
+|November 18-19| Build screen for filtering cards in the api and saving them in localstorage. |
+|November 20| Build screen for displaying favorites. |
+|November 21-22| Debugging and cleaning code. |
 
 
 ## Code Snippet
