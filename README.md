@@ -23,7 +23,7 @@ An app for all yu-gi-oh fanatics with an api containing thousands of cards that 
 
 #### MVP 
 - Use an api from YGOPRODeck to render data on the app. 
-- Work with Axios and Asynchronous function.
+- Work with Axios and Asynchronous functions.
 - Manipulate the DOM.
 - Make a screen for searching cards and saving them to favorites, for viewing your favorites and for a battling game.
 - Add responsive design for better user experience on mobile and computer.
