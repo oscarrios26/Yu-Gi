@@ -15,7 +15,7 @@ An app for all yu-gi-oh fanatics with an api containing thousands of cards that 
 ```
 
 ## Wireframes
-<img src="https://www.figma.com/file/FeB8AtSsLpjThfSHqGS6mj/Untitled?type=design&node-id=0%3A1&mode=design&t=2Cv7YvHDUeLoR4B6-1">
+<iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FFeB8AtSsLpjThfSHqGS6mj%2FUntitled%3Ftype%3Ddesign%26node-id%3D0%253A1%26mode%3Ddesign%26t%3DNMmmzVVijuCdLXqy-1" allowfullscreen></iframe>
 
 
 #### MVP 
