@@ -15,7 +15,8 @@ An app for all yu-gi-oh fanatics with an api containing thousands of cards that 
 ```
 
 ## Wireframes
-<img width="1503" alt="Screen Shot 2023-11-12 at 8 29 41 PM" src="https://github.com/oscarrios26/Yu-Gi/assets/92955104/40da456a-bd24-4f2f-9afd-60bf01ac2afc">
+
+<img width="1557" alt="Screen Shot 2023-11-12 at 8 32 58 PM" src="https://github.com/oscarrios26/Yu-Gi/assets/92955104/f77410ba-a63b-49d7-b7a6-933f0aedc954">
 
 
 
