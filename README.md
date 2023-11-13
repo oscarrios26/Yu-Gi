@@ -31,7 +31,7 @@ An app for all yu-gi-oh fanatics with an api containing thousands of cards that 
 ## Project Schedule
 |  Day | Deliverable | Status
 |---|---| ---|
-|November 6-7| Wireframes / Timeframes |
+|November 12| Wireframes / Timeframes |
 |November 10| Fetch api, and manipulating the DOM. |
 |November 11| Programm the game using Javascript. | 
 |November 11| Build second screen for searching cards in the api. |
