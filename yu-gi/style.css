@@ -1,0 +1,33 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+main {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('https://wallpaper.dog/large/20512847.jpg');
+  background-position: center;
+  background-size: cover;
+}
+
+.btn-container{
+  display: flex;
+  gap: 30px;
+}
+
+.btn{
+  padding: 2px 45px;
+  font-size: 25px;
+  border-radius: 10px;
+  border: 0;
+}
+
+.btn:hover {
+  cursor: pointer;
+  opacity: .8;;
+}
