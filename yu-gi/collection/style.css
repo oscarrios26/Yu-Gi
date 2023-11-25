@@ -1,0 +1,13 @@
+.search-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 60px;
+}
+
+.input-text{
+  border-radius: 5px;
+  font-size: 18px;
+  width: 300px;
+  padding: 1px 15px;
+}
