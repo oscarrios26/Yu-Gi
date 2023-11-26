@@ -28,5 +28,5 @@ main {
 
 .btn:hover {
   cursor: pointer;
-  opacity: .8;;
+  background-color: rgb(161, 160, 160);
 }
