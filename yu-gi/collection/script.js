@@ -4,7 +4,6 @@ async function allCards() {
 			"https://db.ygoprodeck.com/api/v7/cardinfo.php"
 		);
 		search(res.data.data);
-		console.log(res.data.data);
 	} catch (error) {
 		throw error;
 	}
@@ -26,7 +25,6 @@ function search(cards) {
 			let autoCompleteNames = filteredArray.map((card) => {
 				return `<li>${card.name}</li>`;
 			});
-			console.log(autoCompleteNames);
 			searchSuggestions(autoCompleteNames, cards);
 		} else if (userInput === "") {
 			AUTOCOMPLETE.classList.remove("active");
@@ -44,7 +42,6 @@ if (localStorage.getItem("myCard")) {
 
 function searchSuggestions(autoCompleteNames, cards) {
 	let listNames = autoCompleteNames.join("");
-	console.log(listNames);
 	AUTOCOMPLETE.innerHTML = listNames;
 	AUTOCOMPLETE.classList.add("active");
 	let list = document.querySelectorAll(".autocomplete li");
@@ -73,3 +70,35 @@ if (localStorage.getItem("myCard")) {
 		CARDS_DIV.appendChild(imgTag);
 	});
 }
+
+const modal = document.querySelector(".modal");
+const overlay = document.querySelector(".overlay");
+const deleteButton = document.querySelector(".deleteCard");
+const cancelButton = document.querySelector(".cancelDelete");
+
+const openModal = function () {
+	modal.classList.remove("hidden");
+	overlay.classList.remove("hidden");
+};
+
+const closeModal = function () {
+	modal.classList.add("hidden");
+	overlay.classList.add("hidden");
+};
+
+function deleteCard() {
+	let currentCards = document.querySelectorAll("img");
+	currentCards.forEach((card) => {
+		card.addEventListener("click", () => {
+			openModal();
+			deleteButton.addEventListener("click", () => {
+				card.remove();
+				closeModal();
+			});
+			cancelButton.addEventListener("click", () => {
+				closeModal();
+			});
+		});
+	});
+}
+deleteCard();
