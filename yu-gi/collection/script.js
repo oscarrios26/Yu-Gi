@@ -24,7 +24,7 @@ function search(cards) {
 				return card.name.toLowerCase().startsWith(userInput);
 			});
 			let autoCompleteNames = filteredArray.map((card) => {
-				return `<li>${card.name}<li>`;
+				return `<li>${card.name}</li>`;
 			});
 			console.log(autoCompleteNames);
 			searchSuggestions(autoCompleteNames, cards);
@@ -35,19 +35,26 @@ function search(cards) {
 	});
 }
 
+if (localStorage.getItem("myCard")) {
+	let localItems = localStorage.getItem("myCard");
+	cardArray = [...JSON.parse(localItems)];
+} else {
+	cardArray = [];
+}
+
 function searchSuggestions(autoCompleteNames, cards) {
 	let listNames = autoCompleteNames.join("");
 	console.log(listNames);
 	AUTOCOMPLETE.innerHTML = listNames;
 	AUTOCOMPLETE.classList.add("active");
 	let list = document.querySelectorAll(".autocomplete li");
-	console.log(list);
 	list.forEach((li) => {
 		li.addEventListener("click", (e) => {
 			let currentCard = cards.find((card) => {
 				return card.name === e.target.innerText;
 			});
-			console.log(currentCard);
+			cardArray.push(currentCard);
+			localStorage.setItem("myCard", JSON.stringify(cardArray));
 			let imgTag = document.createElement("img");
 			imgTag.src = currentCard.card_images[0].image_url;
 			CARDS_DIV.appendChild(imgTag);
@@ -55,5 +62,14 @@ function searchSuggestions(autoCompleteNames, cards) {
 			AUTOCOMPLETE.classList.remove("active");
 			AUTOCOMPLETE.innerHTML = "";
 		});
+	});
+}
+
+if (localStorage.getItem("myCard")) {
+	let parseCards = JSON.parse(localStorage.getItem("myCard"));
+	parseCards.forEach((card) => {
+		let imgTag = document.createElement("img");
+		imgTag.src = card.card_images[0].image_url;
+		CARDS_DIV.appendChild(imgTag);
 	});
 }
