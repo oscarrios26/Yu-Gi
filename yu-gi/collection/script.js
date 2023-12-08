@@ -92,6 +92,13 @@ function deleteCard() {
 		card.addEventListener("click", () => {
 			openModal();
 			deleteButton.addEventListener("click", () => {
+				let localStorageArray = JSON.parse(localStorage.getItem("myCard"));
+				let index = localStorageArray.findIndex(
+					(i) => i.card_images[0].image_url === card.currentSrc
+				);
+				console.log(index);
+				localStorageArray.splice(index, 1);
+				localStorage.setItem("myCard", JSON.stringify(localStorageArray));
 				card.remove();
 				closeModal();
 			});

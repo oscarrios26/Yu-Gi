@@ -6,11 +6,12 @@
 
 .container{
   background-image: url("https://wallpaper.dog/large/11025363.jpg");
+  background-position: center center;
   background-repeat: no-repeat;
+  background-attachment: fixed;
   background-size: cover;
-  padding-bottom: 30px;
-  min-width: 1850px;
-  min-height: 1170px ;
+  min-width: 100vw;
+  min-height: 100vh;
 }
 
 .search-container{
@@ -96,6 +97,7 @@ nav{
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 0.4rem;
   width: 450px;
   padding: 1.3rem;
@@ -123,4 +125,13 @@ nav{
 
 .hidden {
   display: none;
+}
+
+button{
+  width: 250px;
+}
+
+.modalTitle{
+  padding-bottom: 10px;
+  font-size: 1.5rem;
 }
