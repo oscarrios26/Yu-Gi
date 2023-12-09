@@ -32,13 +32,7 @@ function search(cards) {
 		}
 	});
 }
-
-if (localStorage.getItem("myCard")) {
-	let localItems = localStorage.getItem("myCard");
-	cardArray = [...JSON.parse(localItems)];
-} else {
-	cardArray = [];
-}
+let cardArray = [];
 
 function searchSuggestions(autoCompleteNames, cards) {
 	let listNames = autoCompleteNames.join("");
@@ -50,10 +44,19 @@ function searchSuggestions(autoCompleteNames, cards) {
 			let currentCard = cards.find((card) => {
 				return card.name === e.target.innerText;
 			});
+			if (localStorage.getItem("myCard")) {
+				let parseCards = JSON.parse(localStorage.getItem("myCard"));
+				// i fixed the bug by resetting the array to empty
+				cardArray = [];
+				parseCards.forEach((card) => {
+					cardArray.push(card);
+				});
+			}
 			cardArray.push(currentCard);
 			localStorage.setItem("myCard", JSON.stringify(cardArray));
+			let parseCards = JSON.parse(localStorage.getItem("myCard"));
 			let imgTag = document.createElement("img");
-			imgTag.src = currentCard.card_images[0].image_url;
+			imgTag.src = parseCards[parseCards.length - 1].card_images[0].image_url;
 			CARDS_DIV.appendChild(imgTag);
 			TEXT.value = "";
 			AUTOCOMPLETE.classList.remove("active");

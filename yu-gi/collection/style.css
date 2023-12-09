@@ -48,7 +48,7 @@
   font-size: 18px;
   width: 300px;
   padding: 1px 15px;
-  border: none;
+  border: none
 }
 
 img{
@@ -66,15 +66,21 @@ img:hover{
   justify-content: center;
   gap: 8px;
   overflow-y: scroll;
-  border-width: medium;
+  scrollbar-color: white;
+  padding-left: 15px;
+  padding-right: 15px;
   max-height: 700px;
-  min-height: 770px;
   margin-top: 50px;
-  margin-left: 10px;
-  margin-right: 10px;
-  padding: 30px;
 }
 
+.cards-div::-webkit-scrollbar {
+  width: 8px;              
+}
+
+.cards-div::-webkit-scrollbar-thumb {
+  background-color: #fff;   
+  border-radius: 10px;      
+}
 nav{
   display: flex;
   justify-content: end;
