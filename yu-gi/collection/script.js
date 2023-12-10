@@ -112,9 +112,6 @@ function deleteCard() {
 }
 deleteCard();
 
-let CARDS = document.querySelectorAll(".cards-div img");
-console.log(CARDS);
-
 const AZ = (arr) => {
 	return arr.sort((a, b) => a.name.localeCompare(b.name));
 };
@@ -132,12 +129,22 @@ const highestFirst = (arr) => {
 };
 
 SORT.addEventListener("change", (e) => {
+	let CARDS = document.querySelectorAll(".cards-div img");
 	parseCards = JSON.parse(localStorage.getItem("myCard"));
 	switch (e.target.value) {
 		case "name-ascending":
-			let sortedArray = AZ(parseCards);
+			let sortedAZ = AZ(parseCards);
 			CARDS.forEach((e) => e.remove());
-			sortedArray.forEach((e) => {
+			sortedAZ.forEach((e) => {
+				let img = document.createElement("img");
+				img.src = e.card_images[0].image_url;
+				CARDS_DIV.append(img);
+			});
+			break;
+		case "name-descending":
+			let sortedZA = ZA(parseCards);
+			CARDS.forEach((e) => e.remove());
+			sortedZA.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
 				CARDS_DIV.append(img);
