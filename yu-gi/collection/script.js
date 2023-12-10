@@ -14,6 +14,7 @@ const SEARCH_CONTAINER = document.querySelector(".search-container");
 const TEXT = document.querySelector(".input-text");
 const AUTOCOMPLETE = document.querySelector(".autocomplete");
 const CARDS_DIV = document.querySelector(".cards-div");
+const SORT = document.querySelector("select");
 
 function search(cards) {
 	TEXT.addEventListener("keyup", (e) => {
@@ -46,7 +47,6 @@ function searchSuggestions(autoCompleteNames, cards) {
 			});
 			if (localStorage.getItem("myCard")) {
 				let parseCards = JSON.parse(localStorage.getItem("myCard"));
-				// i fixed the bug by resetting the array to empty
 				cardArray = [];
 				parseCards.forEach((card) => {
 					cardArray.push(card);
@@ -99,7 +99,6 @@ function deleteCard() {
 				let index = localStorageArray.findIndex(
 					(i) => i.card_images[0].image_url === card.currentSrc
 				);
-				console.log(index);
 				localStorageArray.splice(index, 1);
 				localStorage.setItem("myCard", JSON.stringify(localStorageArray));
 				card.remove();
@@ -112,3 +111,37 @@ function deleteCard() {
 	});
 }
 deleteCard();
+
+let CARDS = document.querySelectorAll(".cards-div img");
+console.log(CARDS);
+
+const AZ = (arr) => {
+	return arr.sort((a, b) => a.name.localeCompare(b.name));
+};
+
+const ZA = (arr) => {
+	return arr.sort((a, b) => b.name.localeCompare(a.name));
+};
+
+const lowestFirst = (arr) => {
+	return arr.sort((a, b) => +a.price - +b.price);
+};
+
+const highestFirst = (arr) => {
+	return arr.sort((a, b) => +b.price - +a.price);
+};
+
+SORT.addEventListener("change", (e) => {
+	parseCards = JSON.parse(localStorage.getItem("myCard"));
+	switch (e.target.value) {
+		case "name-ascending":
+			let sortedArray = AZ(parseCards);
+			CARDS.forEach((e) => e.remove());
+			sortedArray.forEach((e) => {
+				let img = document.createElement("img");
+				img.src = e.card_images[0].image_url;
+				CARDS_DIV.append(img);
+			});
+			break;
+	}
+});
