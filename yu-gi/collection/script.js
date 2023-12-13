@@ -175,15 +175,30 @@ SORT.addEventListener("change", (e) => {
 			});
 			break;
 		case "atk-ascending":
-			let monsterCards = parseCards.filter((card) => {
-				return card.type !== "Trap Card" && "Spell Card";
+			let monsterCardAsc = parseCards.filter((card) => {
+				return card.type !== "Trap Card";
 			});
-			monsterCards = monsterCards.filter((card) => {
+			monsterCardAsc = monsterCardAsc.filter((card) => {
 				return card.type !== "Spell Card";
 			});
-			let monsterAsc = ascending(monsterCards);
+			let monsterAsc = ascending(monsterCardAsc);
 			CARDS.forEach((e) => e.remove());
 			monsterAsc.forEach((e) => {
+				let img = document.createElement("img");
+				img.src = e.card_images[0].image_url;
+				CARDS_DIV.append(img);
+			});
+			break;
+		case "atk-descending":
+			let monsterCardDesc = parseCards.filter((card) => {
+				return card.type !== "Trap Card";
+			});
+			monsterCardDesc = monsterCardDesc.filter((card) => {
+				return card.type !== "Spell Card";
+			});
+			let monsterDesc = descending(monsterCardDesc);
+			CARDS.forEach((e) => e.remove());
+			monsterDesc.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
 				CARDS_DIV.append(img);
