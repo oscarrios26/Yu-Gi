@@ -120,12 +120,12 @@ const ZA = (arr) => {
 	return arr.sort((a, b) => b.name.localeCompare(a.name));
 };
 
-const lowestFirst = (arr) => {
-	return arr.sort((a, b) => +a.price - +b.price);
+const ascending = (arr) => {
+	return arr.sort((a, b) => a.atk - b.atk);
 };
 
-const highestFirst = (arr) => {
-	return arr.sort((a, b) => +b.price - +a.price);
+const descending = (arr) => {
+	return arr.sort((a, b) => b.atk - a.atk);
 };
 
 SORT.addEventListener("change", (e) => {
@@ -145,6 +145,38 @@ SORT.addEventListener("change", (e) => {
 			let sortedZA = ZA(parseCards);
 			CARDS.forEach((e) => e.remove());
 			sortedZA.forEach((e) => {
+				let img = document.createElement("img");
+				img.src = e.card_images[0].image_url;
+				CARDS_DIV.append(img);
+			});
+			break;
+		case "spell-card":
+			let spellCards = parseCards.filter((card) => {
+				return card.type === "Spell Card";
+			});
+			let spellAZ = AZ(spellCards);
+			CARDS.forEach((e) => e.remove());
+			spellAZ.forEach((e) => {
+				let img = document.createElement("img");
+				img.src = e.card_images[0].image_url;
+				CARDS_DIV.append(img);
+			});
+			break;
+		case "trap-card":
+			let trapCards = parseCards.filter((card) => {
+				return card.type === "Trap Card";
+			});
+			let trapAZ = AZ(trapCards);
+			CARDS.forEach((e) => e.remove());
+			trapAZ.forEach((e) => {
+				let img = document.createElement("img");
+				img.src = e.card_images[0].image_url;
+				CARDS_DIV.append(img);
+			});
+			break;
+		case "default":
+			CARDS.forEach((e) => e.remove());
+			parseCards.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
 				CARDS_DIV.append(img);
