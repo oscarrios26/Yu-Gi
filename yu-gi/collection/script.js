@@ -174,6 +174,21 @@ SORT.addEventListener("change", (e) => {
 				CARDS_DIV.append(img);
 			});
 			break;
+		case "atk-ascending":
+			let monsterCards = parseCards.filter((card) => {
+				return card.type !== "Trap Card" && "Spell Card";
+			});
+			monsterCards = monsterCards.filter((card) => {
+				return card.type !== "Spell Card";
+			});
+			let monsterAsc = ascending(monsterCards);
+			CARDS.forEach((e) => e.remove());
+			monsterAsc.forEach((e) => {
+				let img = document.createElement("img");
+				img.src = e.card_images[0].image_url;
+				CARDS_DIV.append(img);
+			});
+			break;
 		case "default":
 			CARDS.forEach((e) => e.remove());
 			parseCards.forEach((e) => {
