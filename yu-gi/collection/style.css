@@ -65,22 +65,13 @@ img:hover{
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  overflow-y: scroll;
-  scrollbar-color: white;
   padding-left: 15px;
   padding-right: 15px;
-  max-height: 700px;
-  margin-top: 50px;
+  padding-bottom: 30px;
+  min-height: 700px;
+  margin-top: 20px;
 }
 
-.cards-div::-webkit-scrollbar {
-  width: 8px;              
-}
-
-.cards-div::-webkit-scrollbar-thumb {
-  background-color: #fff;   
-  border-radius: 10px;      
-}
 nav{
   display: flex;
   justify-content: end;
@@ -146,5 +137,5 @@ button{
   display: flex;
   justify-content: center;
   width: 100%;
-  padding-bottom: 20px;
+  margin-top: 20px;
 }
