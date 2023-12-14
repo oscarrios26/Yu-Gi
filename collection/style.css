@@ -135,11 +135,20 @@ button{
 
 .sort{
   display: flex;
-  justify-content: end;
-  margin-right: 400px;
-  margin-bottom: 50px;
+  justify-content: flex-end;
+  max-width: 840px;
+  margin: 0 auto;
+  margin-bottom: 30px;
 }
 
 select{
   width: 150px;
+}
+
+@media only screen and (max-width: 900px) {
+  .sort {
+    display: flex;
+    justify-content: center;
+    max-width: 300px;
+  }
 }
