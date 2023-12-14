@@ -76,8 +76,8 @@ if (localStorage.getItem("myCard")) {
 
 const modal = document.querySelector(".modal");
 const overlay = document.querySelector(".overlay");
-const deleteButton = document.querySelector(".deleteCard");
-const cancelButton = document.querySelector(".cancelDelete");
+const deleteButton = document.querySelector(".delete-btn");
+const cancelButton = document.querySelector(".cancel-btn");
 
 const openModal = function () {
 	modal.classList.remove("hidden");
@@ -140,6 +140,7 @@ SORT.addEventListener("change", (e) => {
 				img.src = e.card_images[0].image_url;
 				CARDS_DIV.append(img);
 			});
+			deleteCard();
 			break;
 		case "name-descending":
 			let sortedZA = ZA(parseCards);
@@ -149,6 +150,7 @@ SORT.addEventListener("change", (e) => {
 				img.src = e.card_images[0].image_url;
 				CARDS_DIV.append(img);
 			});
+			deleteCard();
 			break;
 		case "spell-card":
 			let spellCards = parseCards.filter((card) => {
@@ -161,6 +163,7 @@ SORT.addEventListener("change", (e) => {
 				img.src = e.card_images[0].image_url;
 				CARDS_DIV.append(img);
 			});
+			deleteCard();
 			break;
 		case "trap-card":
 			let trapCards = parseCards.filter((card) => {
@@ -173,6 +176,7 @@ SORT.addEventListener("change", (e) => {
 				img.src = e.card_images[0].image_url;
 				CARDS_DIV.append(img);
 			});
+			deleteCard();
 			break;
 		case "atk-ascending":
 			let monsterCardAsc = parseCards.filter((card) => {
@@ -188,6 +192,7 @@ SORT.addEventListener("change", (e) => {
 				img.src = e.card_images[0].image_url;
 				CARDS_DIV.append(img);
 			});
+			deleteCard();
 			break;
 		case "atk-descending":
 			let monsterCardDesc = parseCards.filter((card) => {
@@ -203,6 +208,7 @@ SORT.addEventListener("change", (e) => {
 				img.src = e.card_images[0].image_url;
 				CARDS_DIV.append(img);
 			});
+			deleteCard();
 			break;
 		case "default":
 			CARDS.forEach((e) => e.remove());
@@ -211,6 +217,9 @@ SORT.addEventListener("change", (e) => {
 				img.src = e.card_images[0].image_url;
 				CARDS_DIV.append(img);
 			});
+			deleteCard();
 			break;
 	}
 });
+
+//i need to find a way to get rid of all the delete()
