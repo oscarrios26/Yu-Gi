@@ -35,6 +35,14 @@ function search(cards) {
 }
 let cardArray = [];
 
+document.addEventListener("click", (e) => {
+	if (e.target.nodeName !== SEARCH_CONTAINER) {
+		AUTOCOMPLETE.classList.remove("active");
+		AUTOCOMPLETE.innerHTML = "";
+		TEXT.value = "";
+	}
+});
+
 function searchSuggestions(autoCompleteNames, cards) {
 	let listNames = autoCompleteNames.join("");
 	AUTOCOMPLETE.innerHTML = listNames;

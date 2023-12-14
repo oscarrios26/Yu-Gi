@@ -6,7 +6,7 @@
 
 .container{
   background-image: url("https://wallpaper.dog/large/11025363.jpg");
-  background-position: center center;
+  background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-size: cover;
@@ -20,7 +20,7 @@
   align-items: center;
   border-radius: 5px;
   height: 250px;
-  padding-top: 30px;
+  padding-top: 60px;
 }
 
 .active{
@@ -48,12 +48,14 @@
   font-size: 18px;
   width: 300px;
   padding: 1px 15px;
-  border: none
+  border: none;
+  margin-top: 30px;
 }
 
 img{
   width: 240px;
   height: 270px;
+  cursor: pointer;
 }
 
 img:hover{
@@ -68,8 +70,7 @@ img:hover{
   padding-left: 15px;
   padding-right: 15px;
   padding-bottom: 30px;
-  min-height: 700px;
-  margin-top: 20px;
+  min-height: 600px;
 }
 
 nav{
@@ -102,7 +103,6 @@ nav{
   position: absolute;
   top: 20%;
   background-color: white;
-  border: 1px solid #ddd;
   border-radius: 15px;
   z-index: 2;
 }
@@ -135,7 +135,11 @@ button{
 
 .sort{
   display: flex;
-  justify-content: center;
-  width: 100%;
-  margin-top: 20px;
+  justify-content: end;
+  margin-right: 400px;
+  margin-bottom: 50px;
+}
+
+select{
+  width: 150px;
 }
