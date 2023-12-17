@@ -31,8 +31,7 @@ An app for all yu-gi-oh fanatics with an api containing thousands of cards that 
 | -------------- | ---------------------------------------------------------------------------- | ------ |
 | November 23    | Wireframes                                                                   |
 | November 24    | Html and CSS for home screen                                                 |
-| November 18-19 | Build collection screen for filtering cards and saving them in localstorage. |
-| November 20    | Build screen for displaying favorites.                                       |
+| November 18-19 | Build collection screen for filtering cards and saving them in localstorage. |        |
 | November 14    | Html and CSS for game screen and Fetch api using axios library.              |
 | November 15-17 | Manipulate the DOM and write logic for game screen.                          |
 | November 21-22 | Debugging and cleaning code.                                                 |
