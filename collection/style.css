@@ -20,7 +20,7 @@
   align-items: center;
   border-radius: 5px;
   height: 250px;
-  padding-top: 60px;
+  padding-top: 40px;
 }
 
 .active{
@@ -62,7 +62,7 @@ img:hover{
   border: solid #fff;
 }
 
-.cards-div{
+.cards-sect{
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

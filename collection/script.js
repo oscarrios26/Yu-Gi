@@ -1,39 +1,31 @@
+const SEARCH_CONTAINER = document.querySelector(".search-container");
+const TEXT = document.querySelector(".input-text");
+const AUTOCOMPLETE = document.querySelector(".autocomplete");
+const CARD_SECT = document.querySelector(".cards-sect");
+const SORT_SECT = document.querySelector("select");
+
 async function allCards() {
 	try {
 		const res = await axios.get(
 			"https://db.ygoprodeck.com/api/v7/cardinfo.php"
 		);
-		search(res.data.data);
+		searchCards(res.data.data);
 	} catch (error) {
 		throw error;
 	}
 }
 allCards();
 
-const SEARCH_CONTAINER = document.querySelector(".search-container");
-const TEXT = document.querySelector(".input-text");
-const AUTOCOMPLETE = document.querySelector(".autocomplete");
-const CARDS_DIV = document.querySelector(".cards-div");
-const SORT = document.querySelector("select");
+const getLocalStorage = () => JSON.parse(localStorage.getItem("myCard"));
 
-function search(cards) {
-	TEXT.addEventListener("keyup", (e) => {
-		let userInput = e.target.value.toLowerCase();
-		if (userInput) {
-			let filteredArray = cards.filter((card) => {
-				return card.name.toLowerCase().startsWith(userInput);
-			});
-			let autoCompleteNames = filteredArray.map((card) => {
-				return `<li>${card.name}</li>`;
-			});
-			searchSuggestions(autoCompleteNames, cards);
-		} else if (userInput === "") {
-			AUTOCOMPLETE.classList.remove("active");
-			AUTOCOMPLETE.innerHTML = "";
-		}
+if (localStorage.getItem("myCard")) {
+	let parseCards = getLocalStorage();
+	parseCards.forEach((card) => {
+		let imgTag = document.createElement("img");
+		imgTag.src = card.card_images[0].image_url;
+		CARD_SECT.appendChild(imgTag);
 	});
 }
-let cardArray = [];
 
 document.addEventListener("click", (e) => {
 	if (e.target.nodeName !== SEARCH_CONTAINER) {
@@ -43,18 +35,32 @@ document.addEventListener("click", (e) => {
 	}
 });
 
-function searchSuggestions(autoCompleteNames, cards) {
-	let listNames = autoCompleteNames.join("");
-	AUTOCOMPLETE.innerHTML = listNames;
-	AUTOCOMPLETE.classList.add("active");
+function searchCards(cards) {
+	TEXT.addEventListener("keyup", (e) => {
+		let userInput = e.target.value.toLowerCase();
+		if (userInput) {
+			let filteredNames = cards
+				.filter((card) => card.name.toLowerCase().startsWith(userInput))
+				.map((card) => `<li>${card.name}</li>`)
+				.join("");
+			AUTOCOMPLETE.innerHTML = filteredNames;
+			AUTOCOMPLETE.classList.add("active");
+			saveLocalStorage(cards);
+		} else if (userInput === "") {
+			AUTOCOMPLETE.classList.remove("active");
+			AUTOCOMPLETE.innerHTML = "";
+		}
+	});
+}
+
+function saveLocalStorage(cards) {
+	let cardArray = [];
 	let list = document.querySelectorAll(".autocomplete li");
 	list.forEach((li) => {
 		li.addEventListener("click", (e) => {
-			let currentCard = cards.find((card) => {
-				return card.name === e.target.innerText;
-			});
+			let currentCard = cards.find((card) => card.name === e.target.innerText);
 			if (localStorage.getItem("myCard")) {
-				let parseCards = JSON.parse(localStorage.getItem("myCard"));
+				let parseCards = getLocalStorage();
 				cardArray = [];
 				parseCards.forEach((card) => {
 					cardArray.push(card);
@@ -62,10 +68,11 @@ function searchSuggestions(autoCompleteNames, cards) {
 			}
 			cardArray.push(currentCard);
 			localStorage.setItem("myCard", JSON.stringify(cardArray));
-			let parseCards = JSON.parse(localStorage.getItem("myCard"));
+			let parseCards = getLocalStorage();
 			let imgTag = document.createElement("img");
 			imgTag.src = parseCards[parseCards.length - 1].card_images[0].image_url;
-			CARDS_DIV.appendChild(imgTag);
+			CARD_SECT.appendChild(imgTag);
+			deleteCard();
 			TEXT.value = "";
 			AUTOCOMPLETE.classList.remove("active");
 			AUTOCOMPLETE.innerHTML = "";
@@ -73,46 +80,33 @@ function searchSuggestions(autoCompleteNames, cards) {
 	});
 }
 
-if (localStorage.getItem("myCard")) {
-	let parseCards = JSON.parse(localStorage.getItem("myCard"));
-	parseCards.forEach((card) => {
-		let imgTag = document.createElement("img");
-		imgTag.src = card.card_images[0].image_url;
-		CARDS_DIV.appendChild(imgTag);
-	});
-}
+const MODAL = document.querySelector(".modal");
+const OVERLAY = document.querySelector(".overlay");
+const DELETE_BUTTON = document.querySelector(".delete-btn");
+const CANCEL_BUTTON = document.querySelector(".cancel-btn");
 
-const modal = document.querySelector(".modal");
-const overlay = document.querySelector(".overlay");
-const deleteButton = document.querySelector(".delete-btn");
-const cancelButton = document.querySelector(".cancel-btn");
-
-const openModal = function () {
-	modal.classList.remove("hidden");
-	overlay.classList.remove("hidden");
-};
-
-const closeModal = function () {
-	modal.classList.add("hidden");
-	overlay.classList.add("hidden");
+const closeModal = () => {
+	MODAL.classList.add("hidden");
+	OVERLAY.classList.add("hidden");
 };
 
 function deleteCard() {
+	let localStorageArray = getLocalStorage();
 	let currentCards = document.querySelectorAll("img");
 	currentCards.forEach((card) => {
 		card.addEventListener("click", () => {
-			openModal();
-			deleteButton.addEventListener("click", () => {
-				let localStorageArray = JSON.parse(localStorage.getItem("myCard"));
+			MODAL.classList.remove("hidden");
+			OVERLAY.classList.remove("hidden");
+			DELETE_BUTTON.addEventListener("click", () => {
 				let index = localStorageArray.findIndex(
-					(i) => i.card_images[0].image_url === card.currentSrc
+					(e) => e.card_images[0].image_url === card.currentSrc
 				);
 				localStorageArray.splice(index, 1);
 				localStorage.setItem("myCard", JSON.stringify(localStorageArray));
 				card.remove();
 				closeModal();
 			});
-			cancelButton.addEventListener("click", () => {
+			CANCEL_BUTTON.addEventListener("click", () => {
 				closeModal();
 			});
 		});
@@ -120,25 +114,17 @@ function deleteCard() {
 }
 deleteCard();
 
-const AZ = (arr) => {
-	return arr.sort((a, b) => a.name.localeCompare(b.name));
-};
+const AZ = (arr) => arr.sort((a, b) => a.name.localeCompare(b.name));
 
-const ZA = (arr) => {
-	return arr.sort((a, b) => b.name.localeCompare(a.name));
-};
+const ZA = (arr) => arr.sort((a, b) => b.name.localeCompare(a.name));
 
-const ascending = (arr) => {
-	return arr.sort((a, b) => a.atk - b.atk);
-};
+const ascending = (arr) => arr.sort((a, b) => a.atk - b.atk);
 
-const descending = (arr) => {
-	return arr.sort((a, b) => b.atk - a.atk);
-};
+const descending = (arr) => arr.sort((a, b) => b.atk - a.atk);
 
-SORT.addEventListener("change", (e) => {
-	let CARDS = document.querySelectorAll(".cards-div img");
-	parseCards = JSON.parse(localStorage.getItem("myCard"));
+SORT_SECT.addEventListener("change", (e) => {
+	let CARDS = document.querySelectorAll(".cards-sect img");
+	let parseCards = getLocalStorage();
 	switch (e.target.value) {
 		case "name-ascending":
 			let sortedAZ = AZ(parseCards);
@@ -146,7 +132,7 @@ SORT.addEventListener("change", (e) => {
 			sortedAZ.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
-				CARDS_DIV.append(img);
+				CARD_SECT.appendChild(img);
 			});
 			deleteCard();
 			break;
@@ -156,7 +142,7 @@ SORT.addEventListener("change", (e) => {
 			sortedZA.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
-				CARDS_DIV.append(img);
+				CARD_SECT.appendChild(img);
 			});
 			deleteCard();
 			break;
@@ -169,7 +155,7 @@ SORT.addEventListener("change", (e) => {
 			spellAZ.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
-				CARDS_DIV.append(img);
+				CARD_SECT.appendChild(img);
 			});
 			deleteCard();
 			break;
@@ -182,7 +168,7 @@ SORT.addEventListener("change", (e) => {
 			trapAZ.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
-				CARDS_DIV.append(img);
+				CARD_SECT.appendChild(img);
 			});
 			deleteCard();
 			break;
@@ -198,7 +184,7 @@ SORT.addEventListener("change", (e) => {
 			monsterAsc.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
-				CARDS_DIV.append(img);
+				CARD_SECT.appendChild(img);
 			});
 			deleteCard();
 			break;
@@ -214,7 +200,7 @@ SORT.addEventListener("change", (e) => {
 			monsterDesc.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
-				CARDS_DIV.append(img);
+				CARD_SECT.appendChild(img);
 			});
 			deleteCard();
 			break;
@@ -223,11 +209,9 @@ SORT.addEventListener("change", (e) => {
 			parseCards.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
-				CARDS_DIV.append(img);
+				CARD_SECT.appendChild(img);
 			});
 			deleteCard();
 			break;
 	}
 });
-
-//i need to find a way to get rid of all the delete()
