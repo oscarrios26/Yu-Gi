@@ -52,7 +52,8 @@ let computerCardProfile = {
 }
 
 function randomizedCards(cards) {
-	const monsterCards = cards.filter((card) => card.type === "Normal Monster");
+  const monsterCards = cards.filter((card) => card.type === "Normal Monster" && card.atk !== 0 && card.def !==0);
+  console.log(monsterCards)
 	let randomIndex1 = Math.floor(Math.random() * monsterCards.length);
 	let randomIndex2 = Math.floor(Math.random() * monsterCards.length);
 	let randomIndex3 = Math.floor(Math.random() * monsterCards.length);
@@ -122,16 +123,37 @@ function selectedPlayerCard() {
       console.log(playerCardProfile)
       playerAtk.innerText = playerCardProfile.atk
       playerDef.innerText = playerCardProfile.def
-       points.classList.remove("computer-div-display")
+      points.classList.remove("computer-div-display")
 			card.remove();
 			let img = document.createElement("img");
 			img.src = e.target.src;
 			playerChosenCard.append(img);
 			defaultCards.forEach((card) => {
-				card.classList.add("disabled");
-			});
+        card.classList.add("disabled");
+      });
+      playGame()
 		});
   });
 }
 
 selectedPlayerCard();
+
+function playGame() {
+  let computerCard = document.querySelector(".computer-battle > img");  
+  if (playerCardProfile.atk >= computerCardProfile.def) {
+    let stopInterval = setInterval(() => {
+			--computerCardProfile.def
+      computerDef.innerText = computerCardProfile.def
+      computerCard.classList.toggle("in-attack")
+      if (computerCardProfile.def === 0) {
+        computerCard.classList.add("fade-out")
+        computerCard.classList.remove("in-attack")
+        console.log(computerCard)
+          clearInterval(stopInterval);
+					}
+				}, 0.1);
+  }
+}
+
+
+
