@@ -63,3 +63,7 @@ img{
 .computer-battle{
   margin-left: 170px;
 }
+
+.disabled{
+  pointer-events: none;
+}
