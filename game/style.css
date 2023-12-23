@@ -51,19 +51,46 @@ img{
   height: 250px;
 }
 
+.player-card img:hover{
+  border: solid white;
+}
+
 .battle-sect img{
   width: 100%;
   height: 270px;
 }
 
 .player-battle{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin-right: 170px;
+  color: white;
+  font-weight: 300;
 }
 
 .computer-battle{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin-left: 170px;
+  color: white;
+  font-weight: 300;
 }
 
 .disabled{
   pointer-events: none;
+}
+
+
+.player-atk-div{
+  padding-bottom: 5px;
+}
+
+.computer-atk-div{
+  padding-bottom: 5px;
+}
+
+.computer-div-display{
+  display: none;
 }

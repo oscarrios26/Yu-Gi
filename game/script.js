@@ -19,12 +19,18 @@ const playerCard5 = document.querySelector(".player-card5");
 let comuterBattleDiv = document.querySelector(".computer-battle");
 let playerChosenCard = document.querySelector(".player-battle");
 
+let playerAtk = document.querySelector(".player-atk");
+let playerDef = document.querySelector(".player-def");
+let computerAtk = document.querySelector(".computer-atk");
+let computerDef = document.querySelector(".computer-def");
+let points = document.querySelector(".player-atk-div")
+
 let playerCards = [];
 let computerCards = [];
 console.log(playerCards)
 console.log(computerCards)
 
-let playerProfile = {
+let playerCardProfile = {
   alias: null,
   atk: null,
   def: null,
@@ -34,7 +40,7 @@ let playerProfile = {
     this.def = card.def
   }
 }
-let computerProfile = {
+let computerCardProfile = {
   alias: null,
   atk: null,
   def: null,
@@ -98,8 +104,10 @@ function getComputerCards(monsterCards,randomIndex6,randomIndex7,randomIndex8,ra
 	img.src = computerCards[0].card_images[0].image_url;
   comuterBattleDiv.append(img);
   let pickedCard = computerCards.find((e)=> e.card_images[0].image_url === img.src)
-  computerProfile.getCard(pickedCard)
-  console.log(computerProfile)
+  computerCardProfile.getCard(pickedCard)
+  console.log(computerCardProfile)
+  computerAtk.innerText = computerCardProfile.atk
+  computerDef.innerText = computerCardProfile.def
 	let defaultCards = document.querySelectorAll(".computer-card > img");
 	let randomIndex = Math.floor(Math.random() * defaultCards.length);
 	defaultCards[randomIndex].remove();
@@ -110,8 +118,11 @@ function selectedPlayerCard() {
 	defaultCards.forEach((card) => {
     card.addEventListener("click", (e) => {
       let pickedCard = playerCards.find((e)=> e.card_images[0].image_url === card.src)
-      playerProfile.getCard(pickedCard)
-      console.log(playerProfile)
+      playerCardProfile.getCard(pickedCard)
+      console.log(playerCardProfile)
+      playerAtk.innerText = playerCardProfile.atk
+      playerDef.innerText = playerCardProfile.def
+       points.classList.remove("computer-div-display")
 			card.remove();
 			let img = document.createElement("img");
 			img.src = e.target.src;
