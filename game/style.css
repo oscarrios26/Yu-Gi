@@ -94,3 +94,21 @@ img{
 .computer-div-display{
   display: none;
 }
+
+.computer-battle img{
+  animation: fadeIn 1s;
+}
+
+.player-battle img{
+  animation: fadeIn 1s;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+} 
