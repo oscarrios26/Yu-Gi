@@ -106,7 +106,7 @@ function getComputerCards(monsterCards,randomIndex6,randomIndex7,randomIndex8,ra
   comuterBattleDiv.append(img);
   let pickedCard = computerCards.find((e)=> e.card_images[0].image_url === img.src)
   computerCardProfile.getCard(pickedCard)
-  console.log(computerCardProfile)
+  console.log(computerCardProfile.def)
   computerAtk.innerText = computerCardProfile.atk
   computerDef.innerText = computerCardProfile.def
 	let defaultCards = document.querySelectorAll(".computer-card > img");
@@ -140,7 +140,8 @@ selectedPlayerCard();
 
 function playGame() {
   let computerCard = document.querySelector(".computer-battle > img");  
-  if (playerCardProfile.atk >= computerCardProfile.def) {
+  let playerCard = document.querySelector(".player-battle > img");  
+  if (playerCardProfile.atk >= computerCardProfile.def) {                   // I win the in first move
     let stopInterval = setInterval(() => {
 			--computerCardProfile.def
       computerDef.innerText = computerCardProfile.def
@@ -148,9 +149,60 @@ function playGame() {
       if (computerCardProfile.def === 0) {
         computerCard.classList.add("fade-out")
         computerCard.classList.remove("in-attack")
-        console.log(computerCard)
-          clearInterval(stopInterval);
+        clearInterval(stopInterval);
 					}
+				}, 0.1);
+  }
+  if (playerCardProfile.atk < computerCardProfile.def) {                      // If i dont kill the monster first in move
+    let pointsLeft = computerCardProfile.def - playerCardProfile.atk
+    console.log(computerCardProfile.def)
+    let stopInterval = setInterval(() => {
+			--computerCardProfile.def
+      computerDef.innerText = computerCardProfile.def
+      computerCard.classList.toggle("in-attack")
+      if (computerCardProfile.def === pointsLeft) {
+        computerCardProfile.def = pointsLeft
+        computerCard.classList.remove("in-attack")
+        clearInterval(stopInterval);
+        if (computerCardProfile.atk >= playerCardProfile.def) {             // If computer kills me in second move
+          let stopInterval = setInterval(() => {
+            --playerCardProfile.def
+            playerDef.innerText = playerCardProfile.def
+            playerCard.classList.toggle("in-attack")
+            if (playerCardProfile.def === 0) {
+              playerCard.classList.add("fade-out")
+              playerCard.classList.remove("in-attack")
+              clearInterval(stopInterval);
+            }
+          },0.1)
+        }
+        else if (computerCardProfile.atk < playerCardProfile.def) {       // If computer doens't kill me in second move
+          let pointsLeft = playerCardProfile.def - computerCardProfile.atk
+          let stopInterval = setInterval(() => {
+            --playerCardProfile.def
+            playerDef.innerText = playerCardProfile.def
+            playerCard.classList.toggle("in-attack")
+            if (playerCardProfile.def === pointsLeft) {
+              playerCard.classList.remove("in-attack")
+              clearInterval(stopInterval);
+              console.log('hello how are you')
+              if (playerCardProfile.atk >= computerCardProfile.def) {     // If i kill computer
+                let stopInterval = setInterval(() => {
+                  --computerCardProfile.def
+                  computerDef.innerText = computerCardProfile.def
+                  computerCard.classList.toggle("in-attack")
+                  if (computerCardProfile.def === 0) {
+                    computerCard.classList.add("fade-out")
+                    computerCard.classList.remove("in-attack")
+                    clearInterval(stopInterval);
+                    console.log('i win')
+                  }
+                }, 0.1)
+              }
+            } 
+          },0.1)
+        }
+      }
 				}, 0.1);
   }
 }
