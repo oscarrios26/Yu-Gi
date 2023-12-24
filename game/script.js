@@ -141,7 +141,8 @@ selectedPlayerCard();
 function playGame() {
   let computerCard = document.querySelector(".computer-battle > img");  
   let playerCard = document.querySelector(".player-battle > img");  
-  if (playerCardProfile.atk >= computerCardProfile.def) {                   // I win the in first move
+  if (playerCardProfile.atk >= computerCardProfile.def) {                     // I win the in first move
+    setTimeout(() => {
     let stopInterval = setInterval(() => {
 			--computerCardProfile.def
       computerDef.innerText = computerCardProfile.def
@@ -152,11 +153,14 @@ function playGame() {
         clearInterval(stopInterval);
 					}
 				}, 0.1);
+    },1000)
+    
   }
   if (playerCardProfile.atk < computerCardProfile.def) {                      // If i dont kill the monster first in move
     let pointsLeft = computerCardProfile.def - playerCardProfile.atk
     console.log(computerCardProfile.def)
-    let stopInterval = setInterval(() => {
+    setTimeout(() => {
+      let stopInterval = setInterval(() => {
 			--computerCardProfile.def
       computerDef.innerText = computerCardProfile.def
       computerCard.classList.toggle("in-attack")
@@ -164,8 +168,9 @@ function playGame() {
         computerCardProfile.def = pointsLeft
         computerCard.classList.remove("in-attack")
         clearInterval(stopInterval);
-        if (computerCardProfile.atk >= playerCardProfile.def) {             // If computer kills me in second move
-          let stopInterval = setInterval(() => {
+        if (computerCardProfile.atk >= playerCardProfile.def) {        // If computer kills me in second move
+          setTimeout(() => {
+            let stopInterval = setInterval(() => {
             --playerCardProfile.def
             playerDef.innerText = playerCardProfile.def
             playerCard.classList.toggle("in-attack")
@@ -175,9 +180,11 @@ function playGame() {
               clearInterval(stopInterval);
             }
           },0.1)
+          },1000)
         }
         else if (computerCardProfile.atk < playerCardProfile.def) {       // If computer doens't kill me in second move
           let pointsLeft = playerCardProfile.def - computerCardProfile.atk
+          setTimeout(() => {
           let stopInterval = setInterval(() => {
             --playerCardProfile.def
             playerDef.innerText = playerCardProfile.def
@@ -187,7 +194,8 @@ function playGame() {
               clearInterval(stopInterval);
               console.log('hello how are you')
               if (playerCardProfile.atk >= computerCardProfile.def) {     // If i kill computer
-                let stopInterval = setInterval(() => {
+                setTimeout(() => {
+                  let stopInterval = setInterval(() => {
                   --computerCardProfile.def
                   computerDef.innerText = computerCardProfile.def
                   computerCard.classList.toggle("in-attack")
@@ -198,12 +206,15 @@ function playGame() {
                     console.log('i win')
                   }
                 }, 0.1)
+                },1000)
               }
             } 
           },0.1)
+          }, 1000)
         }
       }
-				}, 0.1);
+				}, 0.1); 
+    },1000)
   }
 }
 
