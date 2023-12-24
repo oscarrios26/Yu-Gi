@@ -27,8 +27,6 @@ let points = document.querySelector(".player-atk-div")
 
 let playerCards = [];
 let computerCards = [];
-console.log(playerCards)
-console.log(computerCards)
 
 let playerCardProfile = {
   alias: null,
@@ -51,9 +49,10 @@ let computerCardProfile = {
   }
 }
 
+console.log(computerCardProfile)
+
 function randomizedCards(cards) {
   const monsterCards = cards.filter((card) => card.type === "Normal Monster" && card.atk !== 0 && card.def !==0);
-  console.log(monsterCards)
 	let randomIndex1 = Math.floor(Math.random() * monsterCards.length);
 	let randomIndex2 = Math.floor(Math.random() * monsterCards.length);
 	let randomIndex3 = Math.floor(Math.random() * monsterCards.length);
@@ -83,7 +82,7 @@ function getPlayerCards(monsterCards, randomIndex1, randomIndex2, randomIndex3, 
 		randomizedCards();
 	}
 	playerIndexes.forEach((i) => playerCards.push(monsterCards[i]));
-
+  console.log(playerCards)
 	playerCard1.src = playerCards[0].card_images[0].image_url;
 	playerCard2.src = playerCards[1].card_images[0].image_url;
 	playerCard3.src = playerCards[2].card_images[0].image_url;
@@ -100,13 +99,12 @@ function getComputerCards(monsterCards,randomIndex6,randomIndex7,randomIndex8,ra
 		randomIndex10,
 	];
 	computerIndexes.forEach((i) => computerCards.push(monsterCards[i]));
-
+  console.log(computerCards)
 	let img = document.createElement("img");
 	img.src = computerCards[0].card_images[0].image_url;
   comuterBattleDiv.append(img);
   let pickedCard = computerCards.find((e)=> e.card_images[0].image_url === img.src)
   computerCardProfile.getCard(pickedCard)
-  console.log(computerCardProfile.def)
   computerAtk.innerText = computerCardProfile.atk
   computerDef.innerText = computerCardProfile.def
 	let defaultCards = document.querySelectorAll(".computer-card > img");
@@ -114,7 +112,7 @@ function getComputerCards(monsterCards,randomIndex6,randomIndex7,randomIndex8,ra
 	defaultCards[randomIndex].remove();
 }
 
-function selectedPlayerCard() {
+function selectPlayerCard() {
 	let defaultCards = document.querySelectorAll(".player-card > img");
 	defaultCards.forEach((card) => {
     card.addEventListener("click", (e) => {
@@ -136,12 +134,12 @@ function selectedPlayerCard() {
   });
 }
 
-selectedPlayerCard();
+selectPlayerCard();
 
 function playGame() {
   let computerCard = document.querySelector(".computer-battle > img");  
   let playerCard = document.querySelector(".player-battle > img");  
-  if (playerCardProfile.atk >= computerCardProfile.def) {                     // I win the in first move
+  if (playerCardProfile.atk >= computerCardProfile.def) {                     // I win in the first move
     setTimeout(() => {
     let stopInterval = setInterval(() => {
 			--computerCardProfile.def
@@ -150,15 +148,18 @@ function playGame() {
       if (computerCardProfile.def === 0) {
         computerCard.classList.add("fade-out")
         computerCard.classList.remove("in-attack")
+        let indexCard = computerCards.findIndex((card) => card.name === computerCardProfile.alias)
+        console.log(indexCard)
+        computerCards.splice(indexCard, 1)
+        console.log(computerCards)
         clearInterval(stopInterval);
 					}
 				}, 0.1);
     },1000)
     
   }
-  if (playerCardProfile.atk < computerCardProfile.def) {                      // If i dont kill the monster first in move
+  if (playerCardProfile.atk < computerCardProfile.def) {                      // If i dont kill the monster in first move
     let pointsLeft = computerCardProfile.def - playerCardProfile.atk
-    console.log(computerCardProfile.def)
     setTimeout(() => {
       let stopInterval = setInterval(() => {
 			--computerCardProfile.def
@@ -192,7 +193,6 @@ function playGame() {
             if (playerCardProfile.def === pointsLeft) {
               playerCard.classList.remove("in-attack")
               clearInterval(stopInterval);
-              console.log('hello how are you')
               if (playerCardProfile.atk >= computerCardProfile.def) {     // If i kill computer
                 setTimeout(() => {
                   let stopInterval = setInterval(() => {
@@ -203,7 +203,6 @@ function playGame() {
                     computerCard.classList.add("fade-out")
                     computerCard.classList.remove("in-attack")
                     clearInterval(stopInterval);
-                    console.log('i win')
                   }
                 }, 0.1)
                 },1000)
