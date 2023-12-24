@@ -16,7 +16,7 @@ const playerCard3 = document.querySelector(".player-card3");
 const playerCard4 = document.querySelector(".player-card4");
 const playerCard5 = document.querySelector(".player-card5");
 
-let comuterBattleDiv = document.querySelector(".computer-battle");
+let computerBattleDiv = document.querySelector(".computer-battle");
 let playerChosenCard = document.querySelector(".player-battle");
 
 let playerAtk = document.querySelector(".player-atk");
@@ -102,7 +102,7 @@ function getComputerCards(monsterCards,randomIndex6,randomIndex7,randomIndex8,ra
   console.log(computerCards)
 	let img = document.createElement("img");
 	img.src = computerCards[0].card_images[0].image_url;
-  comuterBattleDiv.append(img);
+  computerBattleDiv.append(img);
   let pickedCard = computerCards.find((e)=> e.card_images[0].image_url === img.src)
   computerCardProfile.getCard(pickedCard)
   computerAtk.innerText = computerCardProfile.atk
@@ -122,10 +122,10 @@ function selectPlayerCard() {
       playerAtk.innerText = playerCardProfile.atk
       playerDef.innerText = playerCardProfile.def
       points.classList.remove("computer-div-display")
-			card.remove();
 			let img = document.createElement("img");
 			img.src = e.target.src;
-			playerChosenCard.append(img);
+      playerChosenCard.append(img);
+      card.remove()
 			defaultCards.forEach((card) => {
         card.classList.add("disabled");
       });
@@ -149,10 +149,10 @@ function playGame() {
         computerCard.classList.add("fade-out")
         computerCard.classList.remove("in-attack")
         let indexCard = computerCards.findIndex((card) => card.name === computerCardProfile.alias)
-        console.log(indexCard)
         computerCards.splice(indexCard, 1)
-        console.log(computerCards)
+        computerCard.remove()
         clearInterval(stopInterval);
+        nextComputerCard()
 					}
 				}, 0.1);
     },1000)
@@ -178,6 +178,7 @@ function playGame() {
             if (playerCardProfile.def === 0) {
               playerCard.classList.add("fade-out")
               playerCard.classList.remove("in-attack")
+              playerCard.remove()
               clearInterval(stopInterval);
             }
           },0.1)
@@ -217,5 +218,7 @@ function playGame() {
   }
 }
 
-
-
+function nextComputerCard() {
+ 
+  
+}
