@@ -49,8 +49,6 @@ let computerCardProfile = {
   }
 }
 
-console.log(computerCardProfile)
-
 function randomizedCards(cards) {
   const monsterCards = cards.filter((card) => card.type === "Normal Monster" && card.atk !== 0 && card.def !==0);
 	let randomIndex1 = Math.floor(Math.random() * monsterCards.length);
@@ -64,9 +62,7 @@ function randomizedCards(cards) {
 	let randomIndex8 = Math.floor(Math.random() * monsterCards.length);
 	let randomIndex9 = Math.floor(Math.random() * monsterCards.length);
 	let randomIndex10 = Math.floor(Math.random() * monsterCards.length);
-
-	getPlayerCards(monsterCards,randomIndex1,randomIndex2,randomIndex3,randomIndex4,randomIndex5);
-
+  getPlayerCards(monsterCards, randomIndex1, randomIndex2, randomIndex3, randomIndex4, randomIndex5);
 	getComputerCards(monsterCards,randomIndex6,randomIndex7,randomIndex8,randomIndex9,randomIndex10);
 }
 
@@ -82,7 +78,6 @@ function getPlayerCards(monsterCards, randomIndex1, randomIndex2, randomIndex3, 
 		randomizedCards();
 	}
 	playerIndexes.forEach((i) => playerCards.push(monsterCards[i]));
-  console.log(playerCards)
 	playerCard1.src = playerCards[0].card_images[0].image_url;
 	playerCard2.src = playerCards[1].card_images[0].image_url;
 	playerCard3.src = playerCards[2].card_images[0].image_url;
@@ -99,7 +94,6 @@ function getComputerCards(monsterCards,randomIndex6,randomIndex7,randomIndex8,ra
 		randomIndex10,
 	];
 	computerIndexes.forEach((i) => computerCards.push(monsterCards[i]));
-  console.log(computerCards)
 	let img = document.createElement("img");
 	img.src = computerCards[0].card_images[0].image_url;
   computerBattleDiv.append(img);
@@ -107,26 +101,26 @@ function getComputerCards(monsterCards,randomIndex6,randomIndex7,randomIndex8,ra
   computerCardProfile.getCard(pickedCard)
   computerAtk.innerText = computerCardProfile.atk
   computerDef.innerText = computerCardProfile.def
-	let defaultCards = document.querySelectorAll(".computer-card > img");
-	let randomIndex = Math.floor(Math.random() * defaultCards.length);
-	defaultCards[randomIndex].remove();
+	let defaultCardsComp = document.querySelectorAll(".computer-card > img");
+	let randomIndex = Math.floor(Math.random() * defaultCardsComp.length);
+  defaultCardsComp[randomIndex].remove();
+  pickFirstCard();
 }
 
-function selectPlayerCard() {
-	let defaultCards = document.querySelectorAll(".player-card > img");
-	defaultCards.forEach((card) => {
+function pickFirstCard() {
+	let defaultCardsPlay = document.querySelectorAll(".player-card > img");
+	defaultCardsPlay.forEach((card) => {
     card.addEventListener("click", (e) => {
       let pickedCard = playerCards.find((e)=> e.card_images[0].image_url === card.src)
       playerCardProfile.getCard(pickedCard)
-      console.log(playerCardProfile)
       playerAtk.innerText = playerCardProfile.atk
       playerDef.innerText = playerCardProfile.def
       points.classList.remove("computer-div-display")
 			let img = document.createElement("img");
-			img.src = e.target.src;
+      img.src = e.target.src;
       playerChosenCard.append(img);
       card.remove()
-			defaultCards.forEach((card) => {
+			defaultCardsPlay.forEach((card) => {
         card.classList.add("disabled");
       });
       playGame()
@@ -134,11 +128,11 @@ function selectPlayerCard() {
   });
 }
 
-selectPlayerCard();
 
 function playGame() {
   let computerCard = document.querySelector(".computer-battle > img");  
   let playerCard = document.querySelector(".player-battle > img");  
+  let playerDeck = document.querySelectorAll(".player-card > img")
   if (playerCardProfile.atk >= computerCardProfile.def) {                     // I win in the first move
     setTimeout(() => {
     let stopInterval = setInterval(() => {
@@ -179,6 +173,9 @@ function playGame() {
               playerCard.classList.add("fade-out")
               playerCard.classList.remove("in-attack")
               playerCard.remove()
+              playerDeck.forEach((card) => {
+              card.classList.remove("disabled");
+        });
               clearInterval(stopInterval);
             }
           },0.1)
@@ -204,6 +201,7 @@ function playGame() {
                     computerCard.classList.add("fade-out")
                     computerCard.classList.remove("in-attack")
                     clearInterval(stopInterval);
+                    nextComputerCard()
                   }
                 }, 0.1)
                 },1000)
@@ -218,7 +216,63 @@ function playGame() {
   }
 }
 
+// this code is for when i kill the computer and its the pc's turn
+
 function nextComputerCard() {
- 
+  let playerCard = document.querySelector(".player-battle > img");
+  let playerDeck = document.querySelectorAll(".player-card > img")
+  let randomCardIndex = Math.floor(Math.random() * computerCards.length)
+  let img = document.createElement("img");
+  img.src = computerCards[randomCardIndex].card_images[0].image_url;
+  computerBattleDiv.append(img);
+  let pickedCard = computerCards.find((e) => e.card_images[0].image_url === img.src)
+  computerCardProfile.getCard(pickedCard)
+  computerAtk.innerText = computerCardProfile.atk
+  computerDef.innerText = computerCardProfile.def
+  let defaultCards = document.querySelectorAll(".computer-card > img");
+  let randomIndex = Math.floor(Math.random() * defaultCards.length);
+  defaultCards[randomIndex].remove();
   
+  if (computerCardProfile.atk >= playerCardProfile.def) {                                               //if computer Kills me 
+    setTimeout(() => {
+      let stopInterval = setInterval(() => {
+        --playerCardProfile.def
+        playerDef.innerText = playerCardProfile.def
+        playerCard.classList.toggle("in-attack")
+        if (playerCardProfile.def === 0) {
+          playerCard.classList.add("fade-out")
+          playerCard.classList.remove("in-attack")
+          playerCard.remove()
+          let indexCard = playerCards.findIndex((card) => card.name === playerCardProfile.alias)
+          playerCards.splice(indexCard, 1)
+          playerDeck.forEach((card) => {
+            card.classList.remove("disabled");
+          });
+          points.classList.add("computer-div-display")
+          clearInterval(stopInterval);
+        }
+      }, 0.1)
+    }, 1000)
+  }
+  else if (computerCardProfile.atk < playerCardProfile.def) {                                           //if computer doesnt kill me
+    let pointsLeft = playerCardProfile.def - computerCardProfile.atk
+    setTimeout(() => {
+    let stopInterval = setInterval(() => {
+      --playerCardProfile.def
+      playerDef.innerText = playerCardProfile.def
+      playerCard.classList.toggle("in-attack")
+      if (playerCardProfile.def === pointsLeft) {
+        playerCard.classList.remove("in-attack")
+        playerDeck.forEach((card) => {
+          card.classList.remove("disabled");
+        });
+        clearInterval(stopInterval);
+        playGame()
+      }
+    }, 0.1)
+    }, 1000)
+    
+  }
+
+
 }
