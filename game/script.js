@@ -145,7 +145,12 @@ function playGame() {
         let indexCard = computerCards.findIndex((card) => card.name === computerCardProfile.alias)
         computerCards.splice(indexCard, 1)
         computerCard.remove()
+        computerAtk.innerText = 0
+        computerDef.innerText = 0
         clearInterval(stopInterval);
+        if (computerCards.length === 0 ) {
+          console.log('You Win!!')
+        }
         nextComputerCard()
 					}
 				}, 0.1);
@@ -169,14 +174,21 @@ function playGame() {
             --playerCardProfile.def
             playerDef.innerText = playerCardProfile.def
             playerCard.classList.toggle("in-attack")
-            if (playerCardProfile.def === 0) {
+              if (playerCardProfile.def === 0) {
+              let indexCard = playerCards.findIndex((card) => card.name === playerCardProfile.alias)
+              playerCards.splice(indexCard, 1)
               playerCard.classList.add("fade-out")
               playerCard.classList.remove("in-attack")
+              playerAtk.innerText = 0
+              playerDef.innerText = 0
               playerCard.remove()
               playerDeck.forEach((card) => {
               card.classList.remove("disabled");
         });
               clearInterval(stopInterval);
+              if (playerCards.length === 0 ) {
+              console.log('You Lost Sorry!!')
+              }
             }
           },0.1)
           },1000)
@@ -197,10 +209,17 @@ function playGame() {
                   --computerCardProfile.def
                   computerDef.innerText = computerCardProfile.def
                   computerCard.classList.toggle("in-attack")
-                  if (computerCardProfile.def === 0) {
+                    if (computerCardProfile.def === 0) {
+                    let indexCard = computerCards.findIndex((card) => card.name === computerCardProfile.alias)
+                    computerCards.splice(indexCard, 1)
                     computerCard.classList.add("fade-out")
                     computerCard.classList.remove("in-attack")
+                    computerAtk.innerText = 0
+                    computerDef.innerText = 0
                     clearInterval(stopInterval);
+                    if (computerCards.length === 0 ) {
+                      console.log('You Win!!')
+                    }
                     nextComputerCard()
                   }
                 }, 0.1)
@@ -221,8 +240,10 @@ function playGame() {
 function nextComputerCard() {
   let playerCard = document.querySelector(".player-battle > img");
   let playerDeck = document.querySelectorAll(".player-card > img")
-  let randomCardIndex = Math.floor(Math.random() * computerCards.length)
+  if (computerCards.length) {
+    let randomCardIndex = Math.floor(Math.random() * computerCards.length)
   let img = document.createElement("img");
+  if(computerCards.length && playerCards.length)
   img.src = computerCards[randomCardIndex].card_images[0].image_url;
   computerBattleDiv.append(img);
   let pickedCard = computerCards.find((e) => e.card_images[0].image_url === img.src)
@@ -245,11 +266,16 @@ function nextComputerCard() {
           playerCard.remove()
           let indexCard = playerCards.findIndex((card) => card.name === playerCardProfile.alias)
           playerCards.splice(indexCard, 1)
+          playerAtk.innerText = 0
+          playerDef.innerText = 0
           playerDeck.forEach((card) => {
             card.classList.remove("disabled");
           });
           points.classList.add("computer-div-display")
           clearInterval(stopInterval);
+          if (playerCards.length === 0 ) {
+          console.log('You Lost Sorry!!')
+          }
         }
       }, 0.1)
     }, 1000)
@@ -273,6 +299,7 @@ function nextComputerCard() {
     }, 1000)
     
   }
-
-
+  
+  }
+  
 }
