@@ -20,13 +20,13 @@ main {
 }
 
 .btn{
+  font-family: Arial, Helvetica, sans-serif;
   padding: 2px 45px;
   font-size: 25px;
   border-radius: 10px;
-  border: 0;
 }
 
 .btn:hover {
   cursor: pointer;
-  background-color: rgb(161, 160, 160);
+  text-decoration: underline;
 }

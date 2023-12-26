@@ -85,16 +85,21 @@ function getPlayerCards(monsterCards, randomIndex1, randomIndex2, randomIndex3, 
 	playerCard5.src = playerCards[4].card_images[0].image_url;
 }
 
-function getComputerCards(monsterCards,randomIndex6,randomIndex7,randomIndex8,randomIndex9,randomIndex10) {
+function getComputerCards(monsterCards, randomIndex6, randomIndex7, randomIndex8, randomIndex9, randomIndex10) {
+  let defaultCardsPlay = document.querySelectorAll(".player-card > img");
 	let computerIndexes = [
 		randomIndex6,
 		randomIndex7,
 		randomIndex8,
 		randomIndex9,
 		randomIndex10,
-	];
-	computerIndexes.forEach((i) => computerCards.push(monsterCards[i]));
-	let img = document.createElement("img");
+  ];
+  defaultCardsPlay.forEach((card) => {
+        card.classList.add("disabled");
+      });
+  computerIndexes.forEach((i) => computerCards.push(monsterCards[i]));
+  setTimeout(() => {
+  let img = document.createElement("img");
 	img.src = computerCards[0].card_images[0].image_url;
   computerBattleDiv.append(img);
   let pickedCard = computerCards.find((e)=> e.card_images[0].image_url === img.src)
@@ -103,8 +108,13 @@ function getComputerCards(monsterCards,randomIndex6,randomIndex7,randomIndex8,ra
   computerDef.innerText = computerCardProfile.def
 	let defaultCardsComp = document.querySelectorAll(".computer-card > img");
 	let randomIndex = Math.floor(Math.random() * defaultCardsComp.length);
-  defaultCardsComp[randomIndex].remove();
-  pickFirstCard();
+    defaultCardsComp[randomIndex].remove();
+    pickFirstCard();
+  defaultCardsPlay.forEach((card) => {
+    card.classList.remove("disabled");
+  });
+  },1000)
+	
 }
 
 function pickFirstCard() {
