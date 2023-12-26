@@ -8,11 +8,9 @@
 main {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   width: 100vw;
   min-width: 1200px;
-  height: 100vh;
-  min-height: 1000px;
+  min-height: 100vh;
   background-image: url('https://static.vecteezy.com/system/resources/thumbnails/001/944/116/original/red-fire-smoke-with-flying-particle-embers-looping-background-free-video.jpg');
   background-position: center;
   background-repeat: no-repeat;
@@ -31,6 +29,7 @@ main {
   justify-content: space-around;
   max-width: 100%;
   margin: 0 auto;
+  padding-bottom: 20px;
 }
 
 .battle-sect{
@@ -194,10 +193,9 @@ opacity: 0;
 nav{
   display: flex;
   justify-content: end;
-  max-width: 2100px;
-  padding-bottom: 20px;
-  padding-right: 20px;
-  margin-bottom: 30px;
+  min-width: 1200px;
+  padding-right: 50px;
+  margin-bottom: 60px;
 }
 
 .home-link{
@@ -205,16 +203,18 @@ nav{
   font-size: 1.5rem;
   cursor: pointer;
   text-decoration: none;
-  margin-top: 10px;
 }
 
 .home-link:hover{
   text-decoration: underline;
 } 
 
-.sub-container{
+@media only screen and (max-height: 1000px) {
+  nav{
   display: flex;
-  flex-direction: column;
-  max-width: 100%;
-  height: 100%;
+  justify-content: end;
+  min-width: 1200px;
+  padding-right: 50px;
+  margin-bottom: 0px;
+}
 }
