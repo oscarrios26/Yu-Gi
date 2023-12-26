@@ -165,7 +165,7 @@ function playGame() {
       computerDef.innerText = computerCardProfile.def
       computerCard.classList.toggle("in-attack")
       if (computerCardProfile.def === pointsLeft) {
-        computerCardProfile.def = pointsLeft
+        // computerCardProfile.def = pointsLeft
         computerCard.classList.remove("in-attack")
         clearInterval(stopInterval);
         if (computerCardProfile.atk >= playerCardProfile.def) {        // If computer kills me in second move
@@ -214,6 +214,7 @@ function playGame() {
                     computerCards.splice(indexCard, 1)
                     computerCard.classList.add("fade-out")
                     computerCard.classList.remove("in-attack")
+                    computerCard.remove()
                     computerAtk.innerText = 0
                     computerDef.innerText = 0
                     clearInterval(stopInterval);
