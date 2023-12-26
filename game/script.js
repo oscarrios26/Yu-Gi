@@ -25,6 +25,12 @@ let computerAtk = document.querySelector(".computer-atk");
 let computerDef = document.querySelector(".computer-def");
 let points = document.querySelector(".player-atk-div")
 
+const modal = document.querySelector(".modal");
+const modalTitle = document.querySelector(".modal-title")
+const overlay = document.querySelector(".overlay");
+const playBtn = document.querySelector(".play-btn");
+const homeBtn = document.querySelector(".home-btn");
+
 let playerCards = [];
 let computerCards = [];
 
@@ -48,6 +54,17 @@ let computerCardProfile = {
     this.def = card.def
   }
 }
+
+const closeModal = () => {
+	modal.classList.add("hidden");
+	overlay.classList.add("hidden");
+};
+
+const openModal = (text) => {
+  modalTitle.innerText = text
+	modal.classList.remove("hidden");
+	overlay.classList.remove("hidden");
+};
 
 function randomizedCards(cards) {
   const monsterCards = cards.filter((card) => card.type === "Normal Monster" && card.atk !== 0 && card.def !==0);
@@ -159,7 +176,7 @@ function playGame() {
         computerDef.innerText = 0
         clearInterval(stopInterval);
         if (computerCards.length === 0 ) {
-          console.log('You Win!!')
+          openModal("You win Congrats!!")
         }
         nextComputerCard()
 					}
@@ -175,7 +192,6 @@ function playGame() {
       computerDef.innerText = computerCardProfile.def
       computerCard.classList.toggle("in-attack")
       if (computerCardProfile.def === pointsLeft) {
-        // computerCardProfile.def = pointsLeft
         computerCard.classList.remove("in-attack")
         clearInterval(stopInterval);
         if (computerCardProfile.atk >= playerCardProfile.def) {        // If computer kills me in second move
@@ -197,7 +213,7 @@ function playGame() {
         });
               clearInterval(stopInterval);
               if (playerCards.length === 0 ) {
-              console.log('You Lost Sorry!!')
+              openModal("Sorry you lost!")
               }
             }
           },0.1)
@@ -229,7 +245,7 @@ function playGame() {
                     computerDef.innerText = 0
                     clearInterval(stopInterval);
                     if (computerCards.length === 0 ) {
-                      console.log('You Win!!')
+                      openModal("You win Congrats!!")
                     }
                     nextComputerCard()
                   }
@@ -285,7 +301,7 @@ function nextComputerCard() {
           points.classList.add("computer-div-display")
           clearInterval(stopInterval);
           if (playerCards.length === 0 ) {
-          console.log('You Lost Sorry!!')
+          openModal("Sorry you lost!")
           }
         }
       }, 0.1)
