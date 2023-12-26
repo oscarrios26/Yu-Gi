@@ -120,7 +120,11 @@ function getComputerCards(monsterCards, randomIndex6, randomIndex7, randomIndex8
 	img.src = computerCards[0].card_images[0].image_url;
   computerBattleDiv.append(img);
   let pickedCard = computerCards.find((e)=> e.card_images[0].image_url === img.src)
-  computerCardProfile.getCard(pickedCard)
+    computerCardProfile.getCard({
+      alia: "Dark",
+      atk: 1200,
+      def: 1200
+    })
   computerAtk.innerText = computerCardProfile.atk
   computerDef.innerText = computerCardProfile.def
 	let defaultCardsComp = document.querySelectorAll(".computer-card > img");
@@ -139,7 +143,13 @@ function pickFirstCard() {
 	defaultCardsPlay.forEach((card) => {
     card.addEventListener("click", (e) => {
       let pickedCard = playerCards.find((e)=> e.card_images[0].image_url === card.src)
-      playerCardProfile.getCard(pickedCard)
+      playerCardProfile.getCard(
+        {
+      alia: "Sphe",
+      atk: 400,
+      def: 1400
+    }      
+      )
       playerAtk.innerText = playerCardProfile.atk
       playerDef.innerText = playerCardProfile.def
       points.classList.remove("computer-div-display")
@@ -229,6 +239,48 @@ function playGame() {
             if (playerCardProfile.def === pointsLeft) {
               playerCard.classList.remove("in-attack")
               clearInterval(stopInterval);
+              if (playerCardProfile.atk < computerCardProfile.def) {     // If i dont kill the computer
+                let pointsLeft = computerCardProfile.def - playerCardProfile.atk
+                setTimeout(() => {
+                  let stopInterval = setInterval(() => {
+                    --computerCardProfile.def
+                    computerDef.innerText = computerCardProfile.def
+                    computerCard.classList.toggle("in-attack")
+                    if (computerCardProfile.def === pointsLeft) {
+                      computerCard.classList.remove("in-attack")
+                      clearInterval(stopInterval);
+                     if (computerCardProfile.atk >= playerCardProfile.def) {        // If computer kills me 
+          setTimeout(() => {
+            let stopInterval = setInterval(() => {
+            --playerCardProfile.def
+            playerDef.innerText = playerCardProfile.def
+            playerCard.classList.toggle("in-attack")
+              if (playerCardProfile.def === 0) {
+              let indexCard = playerCards.findIndex((card) => card.name === playerCardProfile.alias)
+              playerCards.splice(indexCard, 1)
+              playerCard.classList.add("fade-out")
+              playerCard.classList.remove("in-attack")
+              playerAtk.innerText = 0
+              playerDef.innerText = 0
+              playerCard.remove()
+              playerDeck.forEach((card) => {
+              card.classList.remove("disabled");
+        });
+              clearInterval(stopInterval);
+              if (playerCards.length === 0 ) {
+              openModal("Sorry you lost!")
+              }
+            }
+          },0.1)
+          },1000)
+        }
+                      
+                      
+                    }
+                  },0.1)
+                },1000)
+              }
+              ///
               if (playerCardProfile.atk >= computerCardProfile.def) {     // If i kill computer
                 setTimeout(() => {
                   let stopInterval = setInterval(() => {
