@@ -55,12 +55,17 @@ let computerCardProfile = {
   }
 }
 
-const closeModal = () => {
-	modal.classList.add("hidden");
-	overlay.classList.add("hidden");
-};
-
 const openModal = (text) => {
+  const playAgainBtn = document.querySelector(".play-btn")
+  const homeBtn = document.querySelector(".home-btn")
+    playAgainBtn.addEventListener("click", () => {
+      window.location.reload()
+  })
+
+  homeBtn.addEventListener("click", () => {
+    window.open("../index.html", "_self");
+  })
+  
   modalTitle.innerText = text
 	modal.classList.remove("hidden");
 	overlay.classList.remove("hidden");
@@ -262,7 +267,7 @@ function playGame() {
             }
           },0.1)
           },1000)
-                     }
+                  }
                       else if (computerCardProfile.atk < playerCardProfile.def) {                           // If computer doens't kill me
                             let pointsLeft = playerCardProfile.def - computerCardProfile.atk
                   setTimeout(() => {
