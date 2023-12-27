@@ -120,11 +120,7 @@ function getComputerCards(monsterCards, randomIndex6, randomIndex7, randomIndex8
 	img.src = computerCards[0].card_images[0].image_url;
   computerBattleDiv.append(img);
   let pickedCard = computerCards.find((e)=> e.card_images[0].image_url === img.src)
-    computerCardProfile.getCard({
-      alia: "Dark",
-      atk: 1200,
-      def: 1200
-    })
+    computerCardProfile.getCard(pickedCard)
   computerAtk.innerText = computerCardProfile.atk
   computerDef.innerText = computerCardProfile.def
 	let defaultCardsComp = document.querySelectorAll(".computer-card > img");
@@ -143,13 +139,7 @@ function pickFirstCard() {
 	defaultCardsPlay.forEach((card) => {
     card.addEventListener("click", (e) => {
       let pickedCard = playerCards.find((e)=> e.card_images[0].image_url === card.src)
-      playerCardProfile.getCard(
-        {
-      alia: "Sphe",
-      atk: 400,
-      def: 1400
-    }      
-      )
+      playerCardProfile.getCard(pickedCard)
       playerAtk.innerText = playerCardProfile.atk
       playerDef.innerText = playerCardProfile.def
       points.classList.remove("computer-div-display")
@@ -186,13 +176,12 @@ function playGame() {
         computerDef.innerText = 0
         clearInterval(stopInterval);
         if (computerCards.length === 0 ) {
-          openModal("You win Congrats!!")
+          openModal("Congrats you won!!")
         }
         nextComputerCard()
 					}
 				}, 0.1);
     },1000)
-    
   }
   if (playerCardProfile.atk < computerCardProfile.def) {                      // If i dont kill the monster in first move
     let pointsLeft = computerCardProfile.def - playerCardProfile.atk
@@ -273,14 +262,50 @@ function playGame() {
             }
           },0.1)
           },1000)
-        }
+                     }
+                      else if (computerCardProfile.atk < playerCardProfile.def) {                           // If computer doens't kill me
+                            let pointsLeft = playerCardProfile.def - computerCardProfile.atk
+                  setTimeout(() => {
+                  let stopInterval = setInterval(() => {
+                    --playerCardProfile.def
+                    playerDef.innerText = playerCardProfile.def
+                    playerCard.classList.toggle("in-attack")
+                    if (playerCardProfile.def === pointsLeft) {
+                      playerCard.classList.remove("in-attack")
+                      clearInterval(stopInterval);
+                        if (playerCardProfile.atk >= computerCardProfile.def) {     // If i kill computer
+                setTimeout(() => {
+                  let stopInterval = setInterval(() => {
+                  --computerCardProfile.def
+                  computerDef.innerText = computerCardProfile.def
+                  computerCard.classList.toggle("in-attack")
+                    if (computerCardProfile.def === 0) {
+                    let indexCard = computerCards.findIndex((card) => card.name === computerCardProfile.alias)
+                    computerCards.splice(indexCard, 1)
+                    computerCard.classList.add("fade-out")
+                    computerCard.classList.remove("in-attack")
+                    computerCard.remove()
+                    computerAtk.innerText = 0
+                    computerDef.innerText = 0
+                    clearInterval(stopInterval);
+                    if (computerCards.length === 0 ) {
+                      openModal("Congrats you won!!")
+                    }
+                    nextComputerCard()
+                  }
+                }, 0.1)
+                },1000)
+              }                                                                                   
                       
                       
+                    }
+                  }, 0.1)
+                  }, 1000)
+                      }                                                                                    
                     }
                   },0.1)
                 },1000)
               }
-              ///
               if (playerCardProfile.atk >= computerCardProfile.def) {     // If i kill computer
                 setTimeout(() => {
                   let stopInterval = setInterval(() => {
@@ -297,7 +322,7 @@ function playGame() {
                     computerDef.innerText = 0
                     clearInterval(stopInterval);
                     if (computerCards.length === 0 ) {
-                      openModal("You win Congrats!!")
+                      openModal("Congrats you won!!")
                     }
                     nextComputerCard()
                   }
