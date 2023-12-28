@@ -4,7 +4,7 @@ const AUTOCOMPLETE = document.querySelector(".autocomplete");
 const CARD_SECT = document.querySelector(".cards-sect");
 const SORT_SECT = document.querySelector("select");
 
-async function allCards() {
+async function getCards() {
 	try {
 		const res = await axios.get(
 			"https://db.ygoprodeck.com/api/v7/cardinfo.php"
@@ -14,7 +14,7 @@ async function allCards() {
 		throw error;
 	}
 }
-allCards();
+getCards();
 
 const getLocalStorage = () => JSON.parse(localStorage.getItem("myCard"));
 
@@ -61,18 +61,16 @@ function saveLocalStorage(cards) {
 			let currentCard = cards.find((card) => card.name === e.target.innerText);
 			if (localStorage.getItem("myCard")) {
 				let parseCards = getLocalStorage();
-				cardArray = [];
+				// cardArray = [];
 				parseCards.forEach((card) => {
 					cardArray.push(card);
 				});
 			}
 			cardArray.push(currentCard);
 			localStorage.setItem("myCard", JSON.stringify(cardArray));
-			let parseCards = getLocalStorage();
-			let imgTag = document.createElement("img");
-			imgTag.src = parseCards[parseCards.length - 1].card_images[0].image_url;
-			CARD_SECT.appendChild(imgTag);
-			deleteCard();
+			let img = document.createElement("img");
+			img.src = currentCard.card_images[0].image_url;
+			CARD_SECT.append(img);
 			TEXT.value = "";
 			AUTOCOMPLETE.classList.remove("active");
 			AUTOCOMPLETE.innerHTML = "";
@@ -91,10 +89,10 @@ const closeModal = () => {
 };
 
 function deleteCard() {
-	let localStorageArray = getLocalStorage();
-	let currentCards = document.querySelectorAll("img");
+	let currentCards = document.querySelectorAll(".cards-sect > img");
 	currentCards.forEach((card) => {
 		card.addEventListener("click", () => {
+			let localStorageArray = getLocalStorage();
 			MODAL.classList.remove("hidden");
 			OVERLAY.classList.remove("hidden");
 			DELETE_BUTTON.addEventListener("click", () => {
