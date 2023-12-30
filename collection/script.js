@@ -61,7 +61,6 @@ function saveLocalStorage(cards) {
 			let currentCard = cards.find((card) => card.name === e.target.innerText);
 			if (localStorage.getItem("myCard")) {
 				let parseCards = getLocalStorage();
-				// cardArray = [];
 				parseCards.forEach((card) => {
 					cardArray.push(card);
 				});
@@ -74,6 +73,7 @@ function saveLocalStorage(cards) {
 			TEXT.value = "";
 			AUTOCOMPLETE.classList.remove("active");
 			AUTOCOMPLETE.innerHTML = "";
+			deleteCard();
 		});
 	});
 }

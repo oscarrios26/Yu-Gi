@@ -459,7 +459,7 @@ function nextComputerCard() {
 						}
 					}
 				}, 0.1);
-			}, 1000);
+			}, 2000);
 		} else if (computerCardProfile.atk < playerCardProfile.def) {
 			//if computer doesnt kill me
 			let pointsLeft = playerCardProfile.def - computerCardProfile.atk;
@@ -477,7 +477,7 @@ function nextComputerCard() {
 						playGame();
 					}
 				}, 0.1);
-			}, 1000);
+			}, 2000);
 		}
 	}
 }
