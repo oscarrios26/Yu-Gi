@@ -11,6 +11,7 @@ main {
   align-items: center;
   background-image: url('https://images6.alphacoders.com/499/499121.jpg');
   background-position: center;
+  background-repeat: no-repeat;
   background-size: cover;
 }
 
