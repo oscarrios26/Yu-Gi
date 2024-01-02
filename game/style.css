@@ -218,6 +218,7 @@ nav{
   nav{
   min-width: 450px;
   background-color: red;
+  margin-bottom: 250px;
 }
 
   .computer-card, .player-card {
@@ -236,12 +237,13 @@ nav{
 }
 
 .computer-atk-div{
-  font-size: 7px;
+  font-size: 5px;
 }
 
 .player-atk-div{
-  font-size: 7px;
+  font-size: 5px;
 }
+
 }
 
 /* @media (max-height: 1000px) {
