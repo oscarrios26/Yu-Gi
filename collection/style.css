@@ -12,7 +12,6 @@
   background-size: cover;
   min-width: 100vw;
   min-height: 100vh;
-  min-width: 800px;
 }
 
 .search-container{
@@ -147,6 +146,14 @@ button{
 
 select{
   width: 150px;
+}
+
+@media (max-width: 932px){
+  img{
+  width: 100px;
+  height: 120px;
+  cursor: pointer;
+}
 }
 
 @media only screen and (max-width: 900px) {
