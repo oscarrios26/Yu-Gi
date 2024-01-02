@@ -218,17 +218,19 @@ nav{
   nav{
   min-width: 450px;
   background-color: red;
-  margin-bottom: 250px;
+  margin-bottom: 230px;
 }
 
   .computer-card, .player-card {
     width: 50px;
     height: 100px;
+    padding: 5px;
   }
 
   .player-battle, .computer-battle{
     width: 50px;
     height: 100px;
+    padding: 5px;
   }
 
   img{
