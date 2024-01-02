@@ -149,17 +149,29 @@ select{
 }
 
 @media (max-width: 932px){
-  img{
+
+.cards-sect{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding-left: 15px;
+  padding-right: 15px;
+  padding-bottom: 30px;
+  min-height: 200px;
+}
+
+img{
   width: 100px;
   height: 120px;
   cursor: pointer;
 }
 }
 
-@media only screen and (max-width: 900px) {
+/* @media only screen and (max-width: 900px) {
   .sort {
     display: flex;
     justify-content: center;
     max-width: 300px;
   }
-}
+} */
