@@ -31,3 +31,16 @@ main {
   cursor: pointer;
   text-decoration: underline;
 }
+
+
+@media(max-width:430px){
+ main {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('https://images6.alphacoders.com/499/499121.jpg');
+  background-position: center;
+  background-size: cover;
+}
+}
