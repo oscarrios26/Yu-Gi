@@ -166,3 +166,9 @@ select{
     max-width: 185px;
   }
 }
+
+@media(min-width:480px) and (max-width:932px){
+  .modal{
+    top: 20%;
+  }
+}
