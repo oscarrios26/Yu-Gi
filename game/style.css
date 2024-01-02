@@ -212,23 +212,23 @@ nav{
 @media(max-width:432px){
 
   main{
-  min-width: 450px;
+  min-width: 400px;
 }
 
   nav{
-  min-width: 450px;
+  min-width: 400px;
   background-color: red;
-  margin-bottom: 230px;
+  margin-bottom: 200px;
 }
 
   .computer-card, .player-card {
-    width: 45px;
+    width: 40px;
     height: 100px;
     padding: 7px;
   }
 
   .player-battle, .computer-battle{
-    width: 45px;
+    width: 40px;
     height: 100px;
     padding: 7px;
   }
