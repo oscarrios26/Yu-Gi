@@ -2,7 +2,7 @@ const SEARCH_CONTAINER = document.querySelector(".search-container");
 const TEXT = document.querySelector(".input-text");
 const AUTOCOMPLETE = document.querySelector(".autocomplete");
 const CARD_SECT = document.querySelector(".cards-sect");
-const SORT_SECT = document.querySelector("select");
+const SELECT = document.querySelector("select");
 
 async function getCards() {
 	try {
@@ -17,6 +17,16 @@ async function getCards() {
 getCards();
 
 const getLocalStorage = () => JSON.parse(localStorage.getItem("myCard"));
+
+function toggleSelect() {
+	if (localStorage.getItem("myCard").length === 2) {
+		SELECT.classList.add("hidden");
+	} else {
+		SELECT.classList.remove("hidden");
+	}
+}
+
+toggleSelect();
 
 if (localStorage.getItem("myCard")) {
 	let parseCards = getLocalStorage();
@@ -73,6 +83,7 @@ function saveLocalStorage(cards) {
 			TEXT.value = "";
 			AUTOCOMPLETE.classList.remove("active");
 			AUTOCOMPLETE.innerHTML = "";
+			toggleSelect();
 			deleteCard();
 		});
 	});
@@ -102,6 +113,7 @@ function deleteCard() {
 				localStorageArray.splice(index, 1);
 				localStorage.setItem("myCard", JSON.stringify(localStorageArray));
 				card.remove();
+				toggleSelect();
 				closeModal();
 			});
 			CANCEL_BUTTON.addEventListener("click", () => {
@@ -120,7 +132,7 @@ const ascending = (arr) => arr.sort((a, b) => a.atk - b.atk);
 
 const descending = (arr) => arr.sort((a, b) => b.atk - a.atk);
 
-SORT_SECT.addEventListener("change", (e) => {
+SELECT.addEventListener("change", (e) => {
 	let CARDS = document.querySelectorAll(".cards-sect img");
 	let parseCards = getLocalStorage();
 	switch (e.target.value) {

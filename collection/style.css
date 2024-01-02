@@ -28,7 +28,7 @@
 
 .active{
   background-color: #fff;
-  width: 300px;
+  max-width: 250px;
 }
 
 .autocomplete{
