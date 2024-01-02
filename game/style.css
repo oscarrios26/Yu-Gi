@@ -193,7 +193,6 @@ nav{
   display: flex;
   justify-content: end;
   min-width: 1200px;
-  padding-right: 50px;
   margin-bottom: 60px;
 }
 
@@ -202,13 +201,25 @@ nav{
   font-size: 1.5rem;
   cursor: pointer;
   text-decoration: none;
+  padding-right: 35px;
+  padding-top: 10px;
 }
 
 .home-link:hover{
   text-decoration: underline;
 } 
 
-@media only screen and (max-height: 1000px) {
+@media(max-width:430px){
+  .computer-card, .player-card {
+    width: 150px;
+  }
+
+  .player-battle, .computer-battle{
+    width: 160px;
+  }
+}
+
+@media (max-height: 1000px) {
   nav{
   display: flex;
   justify-content: end;

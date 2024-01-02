@@ -19,7 +19,7 @@ getCards();
 const getLocalStorage = () => JSON.parse(localStorage.getItem("myCard"));
 
 function toggleSelect() {
-	if (localStorage.getItem("myCard").length === 2) {
+	if (localStorage.getItem("myCard") === "[]") {
 		SELECT.classList.add("hidden");
 	} else {
 		SELECT.classList.remove("hidden");
