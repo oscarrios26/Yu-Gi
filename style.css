@@ -34,7 +34,7 @@ main {
 
 @media(max-height:932px){
  main {
-  height: 95vh;
+  height: 80vh;
   display: flex;
   justify-content: center;
   align-items: center;
