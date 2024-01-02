@@ -159,10 +159,10 @@ select{
 
 @media(max-width:480px){
   .modal{
-    max-width: 300px;
+    width: 350px;
   }
 
   img{
-    width: 185px;
+    max-width: 185px;
   }
 }
