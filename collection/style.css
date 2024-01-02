@@ -157,7 +157,7 @@ select{
   min-width: 5px;
 }
 
-@media(max-width:480px){
+@media(max-width:430px){
   .modal{
     width: 350px;
   }
@@ -167,7 +167,7 @@ select{
   }
 }
 
-@media(min-width:480px) and (max-width:932px){
+@media(min-width:431px) and (max-width:932px){
   .modal{
     top: 20%;
   }
