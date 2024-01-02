@@ -33,7 +33,7 @@ main {
 }
 
 
-@media(max-width:430px){
+@media(max-height:932px){
  main {
   height: 100vh;
   display: flex;
@@ -41,6 +41,6 @@ main {
   align-items: center;
   background-image: url('https://images6.alphacoders.com/499/499121.jpg');
   background-position: center;
-  background-size: cover;
+  /* background-size: cover; */
 }
 }
