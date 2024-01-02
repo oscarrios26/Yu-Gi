@@ -246,4 +246,8 @@ img{
 .computer-battle> img{
   height: 165px;
 }
+
+nav{
+  margin-bottom: 20px;
+}
 }
