@@ -5,13 +5,14 @@
 }
 
 main {
-  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
   background-image: url('https://images6.alphacoders.com/499/499121.jpg');
   background-position: center;
   background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh; 
 }
 
 .btn-container{
@@ -32,15 +33,3 @@ main {
   text-decoration: underline;
 }
 
-
-@media(max-height:932px){
- main {
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-image: url('https://images6.alphacoders.com/499/499121.jpg');
-  background-position: center;
-  /* background-size: cover; */
-}
-}
