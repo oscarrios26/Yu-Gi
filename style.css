@@ -32,15 +32,3 @@ main {
   text-decoration: underline;
 }
 
-@media(max-height:932px){
- main {
-  height: auto;
-  min-height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-image: url('https://images6.alphacoders.com/499/499121.jpg');
-  background-position: center;
-  background-size: cover;
-}
-}
