@@ -222,15 +222,15 @@ nav{
 }
 
   .computer-card, .player-card {
-    width: 50px;
+    width: 45px;
     height: 100px;
-    padding: 5px;
+    padding: 7px;
   }
 
   .player-battle, .computer-battle{
-    width: 50px;
+    width: 45px;
     height: 100px;
-    padding: 5px;
+    padding: 7px;
   }
 
   img{
