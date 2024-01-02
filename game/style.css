@@ -209,14 +209,14 @@ nav{
   text-decoration: underline;
 } 
 
-@media(max-width:432px){
+@media(max-width:932px) {
 
   main{
-  min-width: 400px;
+  min-width: 932px;
 }
 
   nav{
-  min-width: 400px;
+  min-width: 932px;
   background-color: red;
   margin-bottom: 200px;
 }
