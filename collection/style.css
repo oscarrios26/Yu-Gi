@@ -161,4 +161,8 @@ select{
   .modal{
     max-width: 300px;
   }
+
+  img{
+    width: 185px;
+  }
 }
