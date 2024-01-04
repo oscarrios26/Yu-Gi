@@ -11,7 +11,7 @@ An app for all yu-gi-oh fanatics with an api containing thousands of cards that 
 ## API and Data Sample
 
 ```
-0: atk: 1250
+tk: 1250
 attribute: "WATER"
 card_images: Array(1)
 0: id: 11714098
@@ -38,7 +38,7 @@ level: 5
 name: "30,000-Year White Turtle"
 race: "Aqua"
 type: "Normal Monster"
-ygoprodeck_url: "https://ygoprodeck.com/card/30-000-year-white-turtle-10
+ygoprodeck_url: "https://ygoprodeck.com/card/30-000-year-white-turtle-1012"
 ```
 
 ## Wireframes

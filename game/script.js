@@ -75,7 +75,7 @@ function randomizedCards(cards) {
 	const monsterCards = cards.filter(
 		(card) => card.type === "Normal Monster" && card.atk !== 0 && card.def !== 0
 	);
-	console.log(monsterCards);
+	console.log(monsterCards[0]);
 	let randomIndex1 = Math.floor(Math.random() * monsterCards.length);
 	let randomIndex2 = Math.floor(Math.random() * monsterCards.length);
 	let randomIndex3 = Math.floor(Math.random() * monsterCards.length);
