@@ -15,20 +15,20 @@ tk: 1250
 attribute: "WATER"
 card_images: Array(1)
 0: id: 11714098
-image_url: "https://images.ygoprodeck.com/images/cards/11714098.jpg"
-image_url_cropped: "https://images.ygoprodeck.com/images/cards_cropped/11714098.jpg"
-image_url_small: "https://images.ygoprodeck.com/images/cards_small/11714098.jpg" [
-    [Prototype]
-]: Object
+  image_url: "https://images.ygoprodeck.com/images/cards/11714098.jpg"
+  image_url_cropped: "https://images.ygoprodeck.com/images/cards_cropped/11714098.jpg"
+  image_url_small: "https://images.ygoprodeck.com/images/cards_small/11714098.jpg" [
+      [Prototype]
+  ]: Object
 length: 1[[Prototype]]: Array(0)
 card_prices: Array(1)
 0: amazon_price: "0.50"
-cardmarket_price: "0.00"
-coolstuffinc_price: "0.00"
-ebay_price: "10.00"
-tcgplayer_price: "0.00" [
-    [Prototype]
-]: Object
+  cardmarket_price: "0.00"
+  coolstuffinc_price: "0.00"
+  ebay_price: "10.00"
+  tcgplayer_price: "0.00" [
+      [Prototype]
+  ]: Object
 length: 1[[Prototype]]: Array(0)
 def: 2100
 desc: "A huge turtle that has existed for more than 30,000 years."
