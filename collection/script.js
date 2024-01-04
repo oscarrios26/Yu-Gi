@@ -133,12 +133,12 @@ const ascending = (arr) => arr.sort((a, b) => a.atk - b.atk);
 const descending = (arr) => arr.sort((a, b) => b.atk - a.atk);
 
 select.addEventListener("change", (e) => {
-	let CARDS = document.querySelectorAll(".cards-sect img");
+	let cards = document.querySelectorAll(".cards-sect img");
 	let parseCards = getLocalStorage();
 	switch (e.target.value) {
 		case "name-ascending":
 			let sortedAZ = AZ(parseCards);
-			CARDS.forEach((e) => e.remove());
+			cards.forEach((e) => e.remove());
 			sortedAZ.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
@@ -148,7 +148,7 @@ select.addEventListener("change", (e) => {
 			break;
 		case "name-descending":
 			let sortedZA = ZA(parseCards);
-			CARDS.forEach((e) => e.remove());
+			cards.forEach((e) => e.remove());
 			sortedZA.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
@@ -161,7 +161,7 @@ select.addEventListener("change", (e) => {
 				return card.type === "Spell Card";
 			});
 			let spellAZ = AZ(spellCards);
-			CARDS.forEach((e) => e.remove());
+			cards.forEach((e) => e.remove());
 			spellAZ.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
@@ -174,7 +174,7 @@ select.addEventListener("change", (e) => {
 				return card.type === "Trap Card";
 			});
 			let trapAZ = AZ(trapCards);
-			CARDS.forEach((e) => e.remove());
+			cards.forEach((e) => e.remove());
 			trapAZ.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
@@ -190,7 +190,7 @@ select.addEventListener("change", (e) => {
 				return card.type !== "Spell Card";
 			});
 			let monsterAsc = ascending(monsterCardAsc);
-			CARDS.forEach((e) => e.remove());
+			cards.forEach((e) => e.remove());
 			monsterAsc.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
@@ -206,7 +206,7 @@ select.addEventListener("change", (e) => {
 				return card.type !== "Spell Card";
 			});
 			let monsterDesc = descending(monsterCardDesc);
-			CARDS.forEach((e) => e.remove());
+			cards.forEach((e) => e.remove());
 			monsterDesc.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
@@ -215,7 +215,7 @@ select.addEventListener("change", (e) => {
 			deleteCard();
 			break;
 		case "default":
-			CARDS.forEach((e) => e.remove());
+			cards.forEach((e) => e.remove());
 			parseCards.forEach((e) => {
 				let img = document.createElement("img");
 				img.src = e.card_images[0].image_url;
