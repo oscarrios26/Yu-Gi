@@ -16,14 +16,14 @@ const playerCard3 = document.querySelector(".player-card3");
 const playerCard4 = document.querySelector(".player-card4");
 const playerCard5 = document.querySelector(".player-card5");
 
-let computerBattleDiv = document.querySelector(".computer-battle");
-let playerChosenCard = document.querySelector(".player-battle");
+const computerBattleDiv = document.querySelector(".computer-battle");
+const playerChosenCard = document.querySelector(".player-battle");
 
-let playerAtk = document.querySelector(".player-atk");
-let playerDef = document.querySelector(".player-def");
-let computerAtk = document.querySelector(".computer-atk");
-let computerDef = document.querySelector(".computer-def");
-let points = document.querySelector(".player-atk-div");
+const playerAtk = document.querySelector(".player-atk");
+const playerDef = document.querySelector(".player-def");
+const computerAtk = document.querySelector(".computer-atk");
+const computerDef = document.querySelector(".computer-def");
+const points = document.querySelector(".player-atk-div");
 
 const modal = document.querySelector(".modal");
 const modalTitle = document.querySelector(".modal-title");
@@ -411,7 +411,7 @@ function playGame() {
 	}
 }
 
-// this code is for when i kill the computer and its the pc's turn
+// this code is for when i kill the computer and its the computers turn
 
 function nextComputerCard() {
 	let playerCard = document.querySelector(".player-battle > img");
