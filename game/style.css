@@ -250,4 +250,8 @@ img{
 nav{
   margin-bottom: 40px;
 }
+
+.modal{
+  top: 45%;
+}
 }
