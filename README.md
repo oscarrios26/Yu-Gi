@@ -11,96 +11,34 @@ An app for all yu-gi-oh fanatics with an api containing thousands of cards that 
 ## API and Data Sample
 
 ```
-0
-: 
-atk
-: 
-1250
-attribute
-: 
-"WATER"
-card_images
-: 
-Array(1)
-0
-: 
-id
-: 
-11714098
-image_url
-: 
-"https://images.ygoprodeck.com/images/cards/11714098.jpg"
-image_url_cropped
-: 
-"https://images.ygoprodeck.com/images/cards_cropped/11714098.jpg"
-image_url_small
-: 
-"https://images.ygoprodeck.com/images/cards_small/11714098.jpg"
-[[Prototype]]
-: 
-Object
-length
-: 
-1
-[[Prototype]]
-: 
-Array(0)
-card_prices
-: 
-Array(1)
-0
-: 
-amazon_price
-: 
-"0.50"
-cardmarket_price
-: 
-"0.00"
-coolstuffinc_price
-: 
-"0.00"
-ebay_price
-: 
-"10.00"
-tcgplayer_price
-: 
-"0.00"
-[[Prototype]]
-: 
-Object
-length
-: 
-1
-[[Prototype]]
-: 
-Array(0)
-def
-: 
-2100
-desc
-: 
-"A huge turtle that has existed for more than 30,000 years."
-frameType
-: 
-"normal"
-id
-: 
-11714098
-level
-: 
-5
-name
-: 
-"30,000-Year White Turtle"
-race
-: 
-"Aqua"
-type
-: 
-"Normal Monster"
-ygoprodeck_url
-: 
-"https://ygoprodeck.com/card/30-000-year-white-turtle-10
+0: atk: 1250
+attribute: "WATER"
+card_images: Array(1)
+0: id: 11714098
+image_url: "https://images.ygoprodeck.com/images/cards/11714098.jpg"
+image_url_cropped: "https://images.ygoprodeck.com/images/cards_cropped/11714098.jpg"
+image_url_small: "https://images.ygoprodeck.com/images/cards_small/11714098.jpg" [
+    [Prototype]
+]: Object
+length: 1[[Prototype]]: Array(0)
+card_prices: Array(1)
+0: amazon_price: "0.50"
+cardmarket_price: "0.00"
+coolstuffinc_price: "0.00"
+ebay_price: "10.00"
+tcgplayer_price: "0.00" [
+    [Prototype]
+]: Object
+length: 1[[Prototype]]: Array(0)
+def: 2100
+desc: "A huge turtle that has existed for more than 30,000 years."
+frameType: "normal"
+id: 11714098
+level: 5
+name: "30,000-Year White Turtle"
+race: "Aqua"
+type: "Normal Monster"
+ygoprodeck_url: "https://ygoprodeck.com/card/30-000-year-white-turtle-10
 ```
 
 ## Wireframes
