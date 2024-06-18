@@ -48,7 +48,7 @@ API URL: https://db.ygoprodeck.com/api/v7/cardinfo.php
 
 #### MVP
 
-- Fetch api to render data on the DOM.
+- Fetch api to render data into the DOM.
 - Work with Axios and Asynchronous functions.
 - Make a screen for filtering cards and saving them to localstorage, a screen for viewing your saved cards and for the game.
 - Add responsive design for better user experience on mobile and computer.
