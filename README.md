@@ -44,7 +44,7 @@ API URL: https://db.ygoprodeck.com/api/v7/cardinfo.php
 
 ## Wireframes
 
-<img width="1319" alt="Screen Shot 2023-11-12 at 11 13 43 PM" src="https://github.com/oscarrios26/Yu-Gi/assets/92955104/e33df643-eec9-4625-9026-c70d222dc828">
+<img width="1319" alt="Screen Shot 2023-11-12 at 11 13 43 PM" src="https://github.com/oscarrios26/Yu-Gi/assets/92955104/4e810c10-e4c1-48fe-816e-b35355ffb18f">
 
 #### MVP
 
