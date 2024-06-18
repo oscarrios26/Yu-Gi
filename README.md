@@ -6,7 +6,7 @@
 
 ## Project Description
 
-An app for all yu-gi-oh fanatics with an api containing thousands of cards that you can view and save to your favorites, plus a battling game.
+An app for all yu-gi-oh fanatics with an API containing thousands of cards that you can view and save to your favorites, plus a battling game.
 
 ## API and Data Sample
 API URL: https://db.ygoprodeck.com/api/v7/cardinfo.php
