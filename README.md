@@ -55,14 +55,13 @@ API URL: https://db.ygoprodeck.com/api/v7/cardinfo.php
 
 ## Project Schedule
 
-| Day            | Deliverable                                                                  | Status |
-| -------------- | ---------------------------------------------------------------------------- | ------ |
-| November 23    | Wireframes                                                                   |
-| November 24    | Html and CSS for home screen                                                 |
-| November 18-19 | Build collection screen for filtering cards and saving them in localstorage. |        |
-| November 14    | Html and CSS for game screen and Fetch api using axios library.              |
-| November 15-17 | Manipulate the DOM and write logic for game screen.                          |
-| November 21-22 | Debugging and cleaning code.                                                 |
+| Day            | Deliverable                                                                  | Status    |
+| -------------- | ---------------------------------------------------------------------------- | --------  |
+| November 16    | Wireframes                                                                   | Completed |
+| November 17    | Home screen                                                 			| Completed |
+| November 18-19 | Collection screen 								| Completed |
+| November 20-24 | Game screen              							| Completed |
+| November 24-25 | Debugging and cleaning code.                                                 | Completed |
 
 ## Code Snippet
 
