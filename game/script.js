@@ -224,7 +224,7 @@ function playGame() {
 		}, 1000);
 	}
 	if (playerCardProfile.atk < computerCardProfile.def) {
-		// If i dont kill the monster in first move
+		// If i dont defeat the monster in first move
 		let pointsLeft = computerCardProfile.def - playerCardProfile.atk;
 		setTimeout(() => {
 			let stopInterval = setInterval(() => {
@@ -235,7 +235,7 @@ function playGame() {
 					computerCard.classList.remove("in-attack");
 					clearInterval(stopInterval);
 					if (computerCardProfile.atk >= playerCardProfile.def) {
-						// If computer kills me in second move
+						// If computer defeats me in second move
 						setTimeout(() => {
 							let stopInterval = setInterval(() => {
 								--playerCardProfile.def;
@@ -262,7 +262,7 @@ function playGame() {
 							}, 0.1);
 						}, 1000);
 					} else if (computerCardProfile.atk < playerCardProfile.def) {
-						// If computer doens't kill me in second move
+						// If computer doens't defeat me in second move
 						let pointsLeft = playerCardProfile.def - computerCardProfile.atk;
 						setTimeout(() => {
 							let stopInterval = setInterval(() => {
@@ -273,7 +273,7 @@ function playGame() {
 									playerCard.classList.remove("in-attack");
 									clearInterval(stopInterval);
 									if (playerCardProfile.atk < computerCardProfile.def) {
-										// If i dont kill the computer
+										// If i dont defeat the computer
 										let pointsLeft =
 											computerCardProfile.def - playerCardProfile.atk;
 										setTimeout(() => {
@@ -287,7 +287,7 @@ function playGame() {
 													if (
 														computerCardProfile.atk >= playerCardProfile.def
 													) {
-														// If computer kills me
+														// If computer defeats me
 														setTimeout(() => {
 															let stopInterval = setInterval(() => {
 																--playerCardProfile.def;
@@ -317,7 +317,7 @@ function playGame() {
 													} else if (
 														computerCardProfile.atk < playerCardProfile.def
 													) {
-														// If computer doens't kill me
+														// If computer doens't defeat me
 														let pointsLeft =
 															playerCardProfile.def - computerCardProfile.atk;
 														setTimeout(() => {
@@ -332,7 +332,7 @@ function playGame() {
 																		playerCardProfile.atk >=
 																		computerCardProfile.def
 																	) {
-																		// If i kill computer
+																		// If i defeat computer
 																		setTimeout(() => {
 																			let stopInterval = setInterval(() => {
 																				--computerCardProfile.def;
@@ -376,7 +376,7 @@ function playGame() {
 										}, 1000);
 									}
 									if (playerCardProfile.atk >= computerCardProfile.def) {
-										// If i kill computer
+										// If i defeat computer
 										setTimeout(() => {
 											let stopInterval = setInterval(() => {
 												--computerCardProfile.def;
@@ -411,7 +411,7 @@ function playGame() {
 	}
 }
 
-// this code is for when i kill the computer and its the computers turn
+// this code is for when i defeat the computer and its the computers turn
 
 function nextComputerCard() {
 	let playerCard = document.querySelector(".player-battle > img");
@@ -433,7 +433,7 @@ function nextComputerCard() {
 		defaultCards[randomIndex].remove();
 
 		if (computerCardProfile.atk >= playerCardProfile.def) {
-			//if computer Kills me
+			//if computer defeats me
 			setTimeout(() => {
 				let stopInterval = setInterval(() => {
 					--playerCardProfile.def;
@@ -461,7 +461,7 @@ function nextComputerCard() {
 				}, 0.1);
 			}, 2000);
 		} else if (computerCardProfile.atk < playerCardProfile.def) {
-			//if computer doesnt kill me
+			//if computer doesnt defeat me
 			let pointsLeft = playerCardProfile.def - computerCardProfile.atk;
 			setTimeout(() => {
 				let stopInterval = setInterval(() => {
