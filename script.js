@@ -1,9 +1,9 @@
-const PLAY_BTN = document.querySelector(".btn-play");
-PLAY_BTN.addEventListener("click", () => {
+const playBtn = document.querySelector(".btn-play");
+playBtn.addEventListener("click", () => {
 	window.open("./game/index.html", "_self");
 });
 
-const COLLECT_BTN = document.querySelector(".btn-collect");
-COLLECT_BTN.addEventListener("click", () => {
+const collectBtn = document.querySelector(".btn-collect");
+collectBtn.addEventListener("click", () => {
 	window.open("./collection/index.html", "_self");
 });
