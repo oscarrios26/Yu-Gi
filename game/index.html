@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script defer src="./script.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+  <title>Yu-Gi</title>
+</head>
+<body>
+  <main class="container">
+  <nav>
+    <a href="../index.html" class="home-link">Home</a>
+  </nav>
+    <section class="computer-sect">
+        <div class="computer-card">                                                                                                   
+          <img src="https://www.yugioh-card.com/en/wp-content/uploads/2020/08/card-float-2.png"
+            alt="yugi-card" class="computer-card1">
+        </div>
+        <div class="computer-card">
+          <img src="https://www.yugioh-card.com/en/wp-content/uploads/2020/08/card-float-2.png"
+            alt="yugi-card" class="computer-card2">
+        </div>
+        <div class="computer-card">
+          <img src="https://www.yugioh-card.com/en/wp-content/uploads/2020/08/card-float-2.png"
+            alt="yugi-card" class="computer-card3">
+        </div>
+        <div class="computer-card">
+          <img src="https://www.yugioh-card.com/en/wp-content/uploads/2020/08/card-float-2.png"
+            alt="yugi-card" class="computer-card4">
+        </div>
+        <div class="computer-card">
+          <img src="https://www.yugioh-card.com/en/wp-content/uploads/2020/08/card-float-2.png"
+            alt="yugi-card" class="computer-card5">
+        </div>
+    </section>
+
+
+    <section class="battle-sect">
+      <div class='player-battle'>
+      <div class="player-atk-div computer-div-display">
+        Atk: <span class="player-atk"></span> - Def: <span class="player-def"></span> 
+      </div>
+      </div>
+      <div class="computer-battle">
+      <div class="computer-atk-div">
+        Atk: <span class="computer-atk"></span> -  Def: <span class="computer-def"></span> 
+      </div>
+      </div>
+    </section>
+
+
+    <section class="player-sect">
+      <div class="player-card">
+        <img src="https://www.yugioh-card.com/en/wp-content/uploads/2020/08/card-float-2.png"
+          alt="yugi-card" class="player-card1">
+      </div>
+      <div class="player-card">
+        <img src="https://www.yugioh-card.com/en/wp-content/uploads/2020/08/card-float-2.png"
+          alt="yugi-card" class="player-card2">
+      </div>
+      <div class="player-card">
+        <img src="https://www.yugioh-card.com/en/wp-content/uploads/2020/08/card-float-2.png"
+          alt="yugi-card" class="player-card3">
+      </div>
+      <div class="player-card">
+        <img src="https://www.yugioh-card.com/en/wp-content/uploads/2020/08/card-float-2.png"
+          alt="yugi-card" class="player-card4">
+      </div>
+      <div class="player-card">
+        <img src="https://www.yugioh-card.com/en/wp-content/uploads/2020/08/card-float-2.png"
+          alt="yugi-card" class="player-card5">
+      </div>
+    </section>
+    <div class="modal hidden">
+        <h3 class="modal-title"></h3>
+        <button class="play-btn">Play again</button>
+        <button class="home-btn">Home</button>
+    </div>
+    <div class="overlay hidden"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,257 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  min-width: 1200px;
+  min-height: 100vh;
+  background-image: url('https://static.vecteezy.com/system/resources/thumbnails/001/944/116/original/red-fire-smoke-with-flying-particle-embers-looping-background-free-video.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.computer-sect{
+  display: flex;
+  justify-content: space-around;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.player-sect{
+  display: flex;
+  justify-content: space-around;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-bottom: 20px;
+}
+
+.battle-sect{
+  display: flex;
+  justify-content: space-around;
+  margin: 0 auto;
+}
+
+.computer-card, .player-card {
+  width: 250px;
+  height: 284px;
+  padding: 15px 15px;
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='white' stroke-width='8' stroke-dasharray='6%2c 14' stroke-dashoffset='13' stroke-linecap='square'/%3e%3c/svg%3e");
+  margin: 5px;
+}
+
+.player-battle, .computer-battle{
+  width: 250px;
+  height: 323px;
+  padding: 15px 15px;
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='white' stroke-width='8' stroke-dasharray='6%2c 14' stroke-dashoffset='13' stroke-linecap='square'/%3e%3c/svg%3e");
+  margin: 5px;
+}
+
+img{
+  width: 100%;
+  height: 250px;
+}
+
+.player-card img:hover{
+  border: solid white;
+}
+
+.battle-sect img{
+  width: 100%;
+  height: 270px;
+}
+
+.player-battle{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 170px;
+  color: white;
+  font-weight: 300;
+}
+
+.computer-battle{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 170px;
+  color: white;
+  font-weight: 300;
+}
+
+.disabled{
+  pointer-events: none;
+}
+
+
+.player-atk-div{
+  padding-bottom: 5px;
+}
+
+.computer-atk-div{
+  padding-bottom: 5px;
+}
+
+.computer-div-display{
+  display: none;
+}
+
+.computer-battle img{
+  animation: fadeIn 1s;
+}
+
+.player-battle img{
+  animation: fadeIn 1s;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+} 
+
+.fade-out{
+  transition: opacity 1s ease-in-out;
+  opacity: 0;
+}
+
+.in-attack{
+opacity: 0;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  gap: 0.4rem;
+  width: 450px;
+  padding: 1.3rem;
+  height: 250px;
+  position: absolute;
+  top: 20%;
+  background-color: white;
+  border-radius: 15px;
+  z-index: 2;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 1;
+}
+
+.modal-title{
+  font-size: 2.5rem;
+  padding-bottom: 20px;
+  font-family:Georgia, 'Times New Roman', Times, serif
+}
+
+.play-btn{
+  width: 150px;
+  cursor: pointer;
+}
+
+.play-btn:hover{
+  background-color: #d8d3d3;
+}
+
+.home-btn{
+  width: 150px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.home-btn:hover{
+  background-color: #d8d3d3;
+}
+
+.hidden{
+  display: none;
+}
+
+nav{
+  display: flex;
+  justify-content: end;
+  min-width: 1200px;
+  margin-bottom: 60px;
+}
+
+.home-link{
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  text-decoration: none;
+  padding-right: 35px;
+  padding-top: 10px;
+}
+
+.home-link:hover{
+  text-decoration: underline;
+} 
+
+
+@media(max-width:932px){
+ .computer-card, .player-card {
+  width: 150px;
+  height: 200px;
+  padding: 10px 10px;
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='white' stroke-width='8' stroke-dasharray='6%2c 14' stroke-dashoffset='13' stroke-linecap='square'/%3e%3c/svg%3e");
+  margin: 5px;
+}
+
+.player-battle, .computer-battle{
+  width: 150px;
+  height: 200px;
+  padding: 7px 10px 0px 10px;
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='white' stroke-width='8' stroke-dasharray='6%2c 14' stroke-dashoffset='13' stroke-linecap='square'/%3e%3c/svg%3e");
+}
+
+img{
+  width: 100%;
+  height: 100%;
+}
+
+.computer-atk-div{
+  font-size: 10px;
+}
+
+.player-atk-div{
+  font-size: 10px;
+}
+
+.player-battle > img{
+  height: 165px;
+}
+
+.computer-battle> img{
+  height: 165px;
+}
+
+nav{
+  margin-bottom: 40px;
+}
+
+.modal{
+  top: 45%;
+}
+}
