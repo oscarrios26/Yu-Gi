@@ -218,7 +218,7 @@ function playGame() {
 					if (computerCards.length === 0) {
 						openModal("Congrats you won!!");
 					}
-					nextComputerCard();
+					computerMove();
 				}
 			}, 0.1);
 		}, 1000);
@@ -362,7 +362,7 @@ function playGame() {
 																					if (computerCards.length === 0) {
 																						openModal("Congrats you won!!");
 																					}
-																					nextComputerCard();
+																					computerMove();
 																				}
 																			}, 0.1);
 																		}, 1000);
@@ -396,7 +396,7 @@ function playGame() {
 													if (computerCards.length === 0) {
 														openModal("Congrats you won!!");
 													}
-													nextComputerCard();
+													computerMove();
 												}
 											}, 0.1);
 										}, 1000);
@@ -413,7 +413,7 @@ function playGame() {
 
 // this code is for when i defeat the computer and its the computers turn
 
-function nextComputerCard() {
+function computerMove() {
 	let playerCard = document.querySelector(".player-battle > img");
 	let playerDeck = document.querySelectorAll(".player-card > img");
 	if (computerCards.length) {
