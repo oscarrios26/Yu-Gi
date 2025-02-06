@@ -212,7 +212,7 @@ nav{
 
 @media(max-width:932px){
 
-  .container{
+  body{
    rotate: 90deg;
   }
 
@@ -259,4 +259,10 @@ nav{
 .modal{
   top: 45%;
 }
+}
+
+@media (orientation: landscape) {
+  body {
+    rotate: 0deg;
+  }
 }
