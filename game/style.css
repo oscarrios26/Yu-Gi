@@ -211,7 +211,12 @@ nav{
 
 
 @media(max-width:932px){
- .computer-card, .player-card {
+
+  .container{
+   rotate: 90deg;
+  }
+
+.computer-card, .player-card {
   width: 150px;
   height: 200px;
   padding: 10px 10px;
