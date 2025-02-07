@@ -269,6 +269,6 @@ nav{
 
 @media (orientation: landscape) {
   body {
-    rotate: 0deg;
+    rotate: 270deg;
   }
 }
