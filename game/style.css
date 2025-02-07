@@ -212,20 +212,11 @@ nav{
 
 @media(max-width:932px){
 
-body {
-  margin:0;
-  overflow:hidden;
-  height: 100vh;
-  margin: 0;
-  padding: 0;
-}
   main{
     transform: rotate(90deg) translateY(-100%);
   transform-origin:top left;
   height: 100vw;
-  min-width: 1900px;
-  margin: 0;
-  padding: 0;
+ width: 1900px;
   }
 
 .computer-card, .player-card {
