@@ -266,5 +266,16 @@ nav{
     main{
       transform: rotate(0deg) translateY(0%);
   }
+  .computer-card, .player-card {
+  width: 150px;
+  height: 250px;
+
+}
+
+.player-battle, .computer-battle{
+  width: 150px;
+  height: 250px;
+}
+
 
 }
