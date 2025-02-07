@@ -216,20 +216,22 @@ nav{
     transform: rotate(90deg) translateY(-100%);
   transform-origin:top left;
   /* height: 80vw; */
- width: 1900px;
+ width: 100vw;
   }
 
+
+
 .computer-card, .player-card {
-  width: 150px;
-  height: 200px;
+  width: 250px;
+  height: 300px;
   padding: 10px 10px;
   background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='white' stroke-width='8' stroke-dasharray='6%2c 14' stroke-dashoffset='13' stroke-linecap='square'/%3e%3c/svg%3e");
   margin: 5px;
 }
 
 .player-battle, .computer-battle{
-  width: 150px;
-  height: 200px;
+  width: 250px;
+  height: 300px;
   padding: 7px 10px 0px 10px;
   background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='white' stroke-width='8' stroke-dasharray='6%2c 14' stroke-dashoffset='13' stroke-linecap='square'/%3e%3c/svg%3e");
 }
