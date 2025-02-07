@@ -212,7 +212,7 @@ nav{
 
 @media(max-width:932px){
 
-  .container{
+  body{
    rotate: 90deg;
   }
 
