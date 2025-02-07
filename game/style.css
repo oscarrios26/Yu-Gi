@@ -212,9 +212,11 @@ nav{
 
 @media(max-width:932px){
 
-  body{
-   rotate: 90deg;
-   min-height: 1200px;
+
+  main{
+    rotate: 90deg;
+    object-fit: cover;
+    min-width: 800px;
   }
 
 .computer-card, .player-card {
@@ -262,8 +264,8 @@ nav{
 }
 }
 
-@media (orientation: landscape) {
+/* @media (orientation: landscape) {
   body {
     rotate: 0deg;
   }
-}
+} */
