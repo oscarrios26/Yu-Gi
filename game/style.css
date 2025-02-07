@@ -214,6 +214,12 @@ nav{
 
   body{
    rotate: 90deg;
+  width:1250px;
+min-height:756px;
+  }
+
+  main{
+    min-height: 1100px;
   }
 
 .computer-card, .player-card {
