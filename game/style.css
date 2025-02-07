@@ -262,8 +262,11 @@ nav{
 }
 }
 
-/* @media (orientation: landscape) {
-  body {
-    rotate: 0deg;
+@media (orientation: landscape) {
+    main{
+    transform: rotate(0deg) translateY(100%);
+    transform-origin:top left;
+    width: 100vw;
   }
-} */
+
+}
