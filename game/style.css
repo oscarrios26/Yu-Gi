@@ -277,5 +277,13 @@ nav{
   height: 250px;
 }
 
+.player-battle > img{
+  height: 210px;
+}
+
+.computer-battle> img{
+  height: 150px;
+}
+
 
 }
