@@ -213,23 +213,11 @@ nav{
 @media(max-width:932px){
 
   body{
-   /* rotate: 90deg; */
-/* display: block;
-    right: 0;
-    left: 367px;
-    height:100%;
-    top: -4px; */
+   rotate: 90deg;
   }
 
   main{
-    rotate: 90deg;
-    width:1250px;
-min-height:956px;
-/* display: block;
-    right: 0;
-    left: 367px;
-    height:100%;
-    top: -4px; */
+    min-height: 1200px;
   }
 
 .computer-card, .player-card {
