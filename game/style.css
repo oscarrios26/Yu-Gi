@@ -222,7 +222,7 @@ nav{
     transform: rotate(90deg) translateY(-100%);
     transform-origin:top left;
     max-width: 768px;
-    max-height: 1024px;
+    max-height: 600px;
     margin: auto;
     display: block;
   }
