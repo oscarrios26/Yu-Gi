@@ -211,11 +211,20 @@ nav{
 
 
 @media(max-width:932px){
-
+/* 
   main{
     transform: rotate(90deg) translateY(-100%);
     transform-origin:top left;
     width: 100vw;
+  } */
+
+  main{
+    transform: rotate(90deg) translateY(-100%);
+    transform-origin:top left;
+    max-width: 768px;
+    max-height: 1024px;
+    margin: auto;
+    display: block;
   }
 
 .computer-card, .player-card {
