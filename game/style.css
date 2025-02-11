@@ -177,9 +177,9 @@ opacity: 0;
   background-color: #d8d3d3;
 }
 
-.hidden{
+/* .hidden{
   display: none;
-}
+} */
 
 nav{
   display: flex;
@@ -246,13 +246,16 @@ img{
 }
 
 .modal{
-  top: 45%;
+  width: 300px;
+  height: 250px;
+  top: 20;
 }
 
 .player-atk-div, .computer-atk-div{
   padding: 0px;
   font-size: 8px;
 }
+
 }
 
 @media screen and (orientation: landscape) {
