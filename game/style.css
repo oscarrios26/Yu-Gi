@@ -255,22 +255,21 @@ img{
       min-height: 100vh;
   }
   .computer-card, .player-card {
-  width: 150px;
-  height: 150px;
-
+  width: 110px;
+  height: 120px;
 }
 
 .player-battle, .computer-battle{
-  width: 150px;
-  height: 150px;
+  width: 110px;
+  height: 120px;
 }
 
 .player-battle > img{
-  height: 115px;
+  height: 85px;
 }
 
 .computer-battle> img{
-  height: 115px;
+  height: 85px;
 }
 
 
