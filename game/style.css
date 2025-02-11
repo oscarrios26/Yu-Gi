@@ -220,6 +220,10 @@ nav{
     display: block;
   }
 
+  .computer-sect, .player-sect, .battle-sect{
+  justify-content:center
+}
+
 .computer-card, .player-card {
   width: 150px;
   height: 200px;
@@ -248,11 +252,11 @@ img{
 }
 
 .player-battle > img{
-  height: 250px;
+  height: 155px;
 }
 
 .computer-battle> img{
-  height: 250px;
+  height: 155px;
 }
 
 nav{
