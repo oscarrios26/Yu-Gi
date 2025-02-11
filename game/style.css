@@ -204,14 +204,11 @@ nav{
 
 
 @media(max-width:932px){
-body{
-  transform: rotate(90deg) translateY(-100%);
-  transform-origin:top left;
-}
 
 main{
   margin: 0;
-  
+  transform: rotate(90deg) translateY(-100%);
+  transform-origin:top left;
   min-width: 100vh;
   min-height: 100vw;
 }
