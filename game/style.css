@@ -226,6 +226,7 @@ main{
   width: 100px;
   height: 120px;
   padding: 8px;
+  margin: 3px;
 }
 
 img{
@@ -251,7 +252,7 @@ img{
 
 .player-atk-div, .computer-atk-div{
   padding: 0px;
-  font-size: 5px;
+  font-size: 8px;
 }
 }
 
