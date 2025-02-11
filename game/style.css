@@ -249,7 +249,7 @@ img{
 }
 }
 
-/* @media (orientation: landscape) {
+@media (orientation: landscape) {
     main{
       transform: rotate(0deg) translateY(0%);
   }
@@ -273,4 +273,4 @@ img{
 }
 
 
-}  */
+} 
