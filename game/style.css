@@ -169,8 +169,8 @@ opacity: 0;
 }
 
 .home-btn{
-  width: 150px;
-  margin-top: 5px;
+  /* width: 150px;
+  margin-top: 5px; */
   cursor: pointer;
 }
 
@@ -185,7 +185,7 @@ opacity: 0;
 nav{
   display: flex;
   justify-content: end;
-  min-width: 100%;
+  /* min-width: 100%; */
 }
 
 .home-link{
@@ -193,8 +193,8 @@ nav{
   font-size: 1.5rem;
   cursor: pointer;
   text-decoration: none;
-  padding-right: 35px;
-  padding-top: 10px;
+  /* padding-right: 35px;
+  padding-top: 10px; */
 }
 
 .home-link:hover{
