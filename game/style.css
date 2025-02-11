@@ -225,6 +225,7 @@ main{
 .player-battle, .computer-battle{
   width: 100px;
   height: 120px;
+  padding: 8px;
 }
 
 img{
@@ -237,40 +238,26 @@ img{
 }
 
 .player-battle > img{
-  height: 85px;
+  height: 100px;
 }
 
 .computer-battle> img{
-  height: 85px;
+  height: 100px;
 }
 
 .modal{
   top: 45%;
 }
+
+.player-atk-div, .computer-atk-div{
+  padding: 0px;
+  font-size: 5px;
+}
 }
 
-@media (orientation: landscape) {
+@media screen and (orientation: landscape) {
   main{
       transform: rotate(0deg) translateY(0%);
       min-height: 100vh;
   }
-  .computer-card, .player-card {
-  width: 110px;
-  height: 120px;
-}
-
-.player-battle, .computer-battle{
-  width: 110px;
-  height: 120px;
-}
-
-.player-battle > img{
-  height: 85px;
-}
-
-.computer-battle> img{
-  height: 85px;
-}
-
-
 } 
