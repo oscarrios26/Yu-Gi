@@ -209,7 +209,8 @@ nav{
 
 
 main{
-  overflow-x: hidden;
+  overflow-y: scroll !important;
+-webkit-overflow-scrolling: touch;
   margin: 0;
   transform: rotate(90deg) translateY(-100%);
   transform-origin:top left;
