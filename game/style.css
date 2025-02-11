@@ -217,13 +217,13 @@ main{
 
 
 .computer-card, .player-card {
-  width: 150px;
+  width: 100px;
   height: 120px;
   padding: 10px 10px;
 }
 
 .player-battle, .computer-battle{
-  width: 150px;
+  width: 100px;
   height: 120px;
 }
 
@@ -232,11 +232,7 @@ img{
   height: 100%;
 }
 
-.computer-atk-div{
-  font-size: 10px;
-}
-
-.player-atk-div{
+.player-atk-div, .computer-atk-div{
   font-size: 10px;
 }
 
