@@ -177,9 +177,9 @@ opacity: 0;
   background-color: #d8d3d3;
 }
 
-/* .hidden{
+.hidden{
   display: none;
-} */
+}
 
 nav{
   display: flex;
@@ -247,7 +247,7 @@ img{
 
 .modal{
   width: 300px;
-  height: 250px;
+  height: 150px;
   top: 20;
 }
 
