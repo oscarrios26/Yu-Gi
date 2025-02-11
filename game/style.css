@@ -209,7 +209,7 @@ nav{
 
 
 main{
-  overflow-y: hidden;
+  overflow-x: hidden;
   margin: 0;
   transform: rotate(90deg) translateY(-100%);
   transform-origin:top left;
