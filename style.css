@@ -36,7 +36,7 @@ main {
   text-decoration: underline;
 }
 
-@media (max-width: 363px) {
+@media (max-width:932px) {
   .btn-container{
     display: flex;
     flex-direction: column;
