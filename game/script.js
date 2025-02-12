@@ -1,14 +1,7 @@
-async function fetchApi() {
-	try {
-		const resp = await axios.get(
-			"https://db.ygoprodeck.com/api/v7/cardinfo.php"
-		);
-		randomizedCards(resp.data.data);
-	} catch (error) {
-		throw error;
-	}
-}
-fetchApi();
+const home = document.querySelector(".start-home-btn");
+const startGame = document.querySelector(".start-btn");
+const startModal = document.querySelector(".start-modal");
+const overlayStart = document.querySelector(".overlay-start");
 
 const playerCard1 = document.querySelector(".player-card1");
 const playerCard2 = document.querySelector(".player-card2");
@@ -54,6 +47,10 @@ let computerCardProfile = {
 		this.def = card.def;
 	},
 };
+
+home.addEventListener("click", () => {
+	window.open("../index.html", "_self");
+});
 
 const openModal = (text) => {
 	const playAgainBtn = document.querySelector(".play-btn");
@@ -479,5 +476,22 @@ function computerMove() {
 				}, 0.1);
 			}, 2000);
 		}
+	}
+}
+
+startGame.addEventListener("click", async () => {
+	startModal.classList.add("hidden-modal");
+	overlayStart.classList.add("hidden");
+	fetchApi();
+});
+
+async function fetchApi() {
+	try {
+		const resp = await axios.get(
+			"https://db.ygoprodeck.com/api/v7/cardinfo.php"
+		);
+		randomizedCards(resp.data.data);
+	} catch (error) {
+		throw error;
 	}
 }
