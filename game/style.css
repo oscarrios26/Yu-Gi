@@ -309,6 +309,12 @@ img{
   top: 40%;
 }
 
+nav{
+  display: flex;
+  justify-content: end;
+  margin-top: 0px;
+  margin-bottom: 40px;
+}
 
 }
 
