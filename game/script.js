@@ -492,6 +492,11 @@ async function fetchApi() {
 		);
 		randomizedCards(resp.data.data);
 	} catch (error) {
-		throw error;
+		const parentElement = document.querySelector("main");
+		const childrenToSelect = parentElement.querySelectorAll(':not(.error-div)')
+		childrenToSelect.forEach(node => node.innerText = '')
+		childrenToSelect.innerText = ''
+		document.querySelector(".error-div > h1").innerText = '500 - Server Error'
+		document.querySelector(".error-div > p").innerText = 'Sorry please try again later.'
 	}
 }
