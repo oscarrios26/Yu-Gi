@@ -175,9 +175,14 @@ select{
     width: 350px;
   }
 
-  img{
+  /* img{
     width: 185px;
     height: 250px;
+  } */
+
+  img{
+    width: 150px;
+    height: 220px;
   }
 }
 
