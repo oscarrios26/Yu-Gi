@@ -189,8 +189,7 @@ opacity: 0;
 nav{
   display: flex;
   justify-content: end;
-  margin-top: -80px;
-  margin-bottom: 50px;
+  margin-right: 300px;
 }
 
 .home-link{
