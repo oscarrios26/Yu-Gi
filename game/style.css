@@ -188,8 +188,10 @@ opacity: 0;
 
 nav{
   display: flex;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
   justify-content: end;
-  margin-right: 300px;
 }
 
 .home-link{
