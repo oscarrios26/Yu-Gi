@@ -255,6 +255,7 @@ main{
   transform-origin:top left;
   min-width: 100vh;
   min-height: 100vw;
+  overflow: hidden;
 }
 
 
