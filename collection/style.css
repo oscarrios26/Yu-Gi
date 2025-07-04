@@ -5,13 +5,13 @@
 }
 
 .container{
+  min-width: 100vw;
+  min-height: 100vh;
   background-image: url("https://wallpaper.dog/large/11025363.jpg");
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-size: cover;
-  min-width: 100vw;
-  min-height: 100vh;
 }
 
 .search-container{
@@ -113,7 +113,8 @@ nav{
   right: 0;
   height: 200px;
   margin: 0 auto;
-  background-color: white;
+  background-color: rgb(45, 82, 229);
+  color: white;
   border-radius: 15px;
   z-index: 2;
 }
@@ -145,6 +146,10 @@ button{
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.modal button{
+  cursor: pointer;
+}
+
 .sort{
   display: flex;
   justify-content: center;
@@ -157,13 +162,22 @@ select{
   min-width: 5px;
 }
 
+.error-div{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  margin-top: 20px;
+}
+
 @media(max-width:932px){
   .modal{
     width: 350px;
   }
 
   img{
-    max-width: 185px;
+    width: 150px;
+    height: 200px;
   }
 }
 

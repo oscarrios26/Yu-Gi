@@ -9,18 +9,6 @@ const overlay = document.querySelector(".overlay");
 const deleteButton = document.querySelector(".delete-btn");
 const cancelButton = document.querySelector(".cancel-btn");
 
-async function getCards() {
-	try {
-		const res = await axios.get(
-			"https://db.ygoprodeck.com/api/v7/cardinfo.php"
-		);
-		searchCards(res.data.data);
-	} catch (error) {
-		throw error;
-	}
-}
-getCards();
-
 const getLocalStorage = () => JSON.parse(localStorage.getItem("myCard"));
 
 function toggleSelect() {
@@ -225,3 +213,21 @@ select.addEventListener("change", (e) => {
 			break;
 	}
 });
+
+
+async function getCards() {
+	try {
+		const res = await axios.get(
+			"https://db.ygoprodeck.com/api/v7/cardinfo.php"
+		);
+		searchCards(res.data.data);
+	} catch (error) {
+		const parentElement = document.querySelector('.container');
+		const childrenToSelect = parentElement.querySelectorAll(':not(.error-div)')
+		childrenToSelect.forEach(node => node.innerText = '')
+		childrenToSelect.innerText = ''
+		document.querySelector(".error-div > h1").innerText = '500 - Server Error'
+		document.querySelector(".error-div > p").innerText = 'Sorry please try again later.'
+	}
+}
+getCards();
