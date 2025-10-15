@@ -17,54 +17,56 @@ main {
   padding-bottom: 25px;
 }
 
-.computer-sect{
+.computer-sect {
   display: flex;
   justify-content: space-around;
   max-width: 100%;
   margin: 0 auto;
 }
 
-.player-sect{
+.player-sect {
   display: flex;
   justify-content: space-around;
   max-width: 100%;
   margin: 0 auto;
 }
 
-.battle-sect{
+.battle-sect {
   display: flex;
   justify-content: space-around;
   margin: 0 auto;
 }
 
-.computer-card, .player-card {
+.computer-card,
+.player-card {
   width: 250px;
   height: 284px;
   padding: 15px 15px;
   background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='white' stroke-width='8' stroke-dasharray='6%2c 14' stroke-dashoffset='13' stroke-linecap='square'/%3e%3c/svg%3e");
 }
 
-.player-battle, .computer-battle{
+.player-battle,
+.computer-battle {
   width: 250px;
   height: 323px;
   padding: 15px 15px;
   background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='white' stroke-width='8' stroke-dasharray='6%2c 14' stroke-dashoffset='13' stroke-linecap='square'/%3e%3c/svg%3e");
 }
 
-img{
+img {
   width: 100%;
   height: 100%
 }
 
-.player-card img:hover{
+.player-card img:hover {
   border: solid white;
 }
 
-.battle-sect img{
+.battle-sect img {
   height: 270px;
 }
 
-.player-battle{
+.player-battle {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -72,7 +74,7 @@ img{
   font-weight: 300;
 }
 
-.computer-battle{
+.computer-battle {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -80,28 +82,28 @@ img{
   font-weight: 300;
 }
 
-.disabled{
+.disabled {
   pointer-events: none;
 }
 
 
-.player-atk-div{
+.player-atk-div {
   padding-bottom: 5px;
 }
 
-.computer-atk-div{
+.computer-atk-div {
   padding-bottom: 5px;
 }
 
-.computer-div-display{
+.computer-div-display {
   display: none;
 }
 
-.computer-battle img{
+.computer-battle img {
   animation: fadeIn 1s;
 }
 
-.player-battle img{
+.player-battle img {
   animation: fadeIn 1s;
 }
 
@@ -113,15 +115,15 @@ img{
   100% {
     opacity: 1;
   }
-} 
+}
 
-.fade-out{
+.fade-out {
   transition: opacity 1s ease-in-out;
   opacity: 0;
 }
 
-.in-attack{
-opacity: 0;
+.in-attack {
+  opacity: 0;
 }
 
 .modal {
@@ -154,39 +156,41 @@ opacity: 0;
   z-index: 1;
 }
 
-.modal-title{
+.modal-title {
   font-size: 2.5rem;
   padding-bottom: 20px;
-  font-family:Georgia, 'Times New Roman', Times, serif
+  font-family: Georgia, 'Times New Roman', Times, serif
 }
 
-.play-btn{
+.play-btn {
   width: 150px;
   cursor: pointer;
 }
 
-.play-btn:hover{
+.play-btn:hover {
   background-color: #d8d3d3;
 }
 
-.start-btn, .home-btn, .start-home-btn{
+.start-btn,
+.home-btn,
+.start-home-btn {
   width: 150px;
   cursor: pointer;
 }
 
-.home-btn:hover{
+.home-btn:hover {
   background-color: #d8d3d3;
 }
 
-.hidden{
+.hidden {
   display: none;
 }
 
-.hidden-modal{
+.hidden-modal {
   display: none !important
 }
 
-nav{
+nav {
   display: flex;
   width: 100%;
   max-width: 1200px;
@@ -194,7 +198,7 @@ nav{
   justify-content: end;
 }
 
-.home-link{
+.home-link {
   color: white;
   font-size: 1.5rem;
   cursor: pointer;
@@ -203,12 +207,12 @@ nav{
   padding-top: 10px;
 }
 
-.home-link:hover{
+.home-link:hover {
   text-decoration: underline;
-} 
+}
 
 
-.start-modal{
+.start-modal {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -220,13 +224,13 @@ nav{
   height: 150px;
   position: absolute;
   top: 20%;
-  background-color: rgb(124, 121, 121);
+  background-color: rgb(168, 55, 32);
   color: white;
   border-radius: 15px;
   z-index: 2;
 }
 
-.overlay-start{
+.overlay-start {
   position: fixed;
   top: 0;
   bottom: 0;
@@ -239,7 +243,7 @@ nav{
   z-index: 1;
 }
 
-.error-div{
+.error-div {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -247,83 +251,87 @@ nav{
   margin-top: 20px;
 }
 
-@media(max-width:932px){
+@media(max-width:932px) {
 
-main{
-  margin: 0;
-  transform: rotate(90deg) translateY(-100%);
-  transform-origin:top left;
-  min-width: 100vh;
-  min-height: 100vw;
-  overflow: hidden;
-}
+  main {
+    margin: 0;
+    transform: rotate(90deg) translateY(-100%);
+    transform-origin: top left;
+    min-width: 100vh;
+    min-height: 100vw;
+    overflow: hidden;
+  }
 
 
-.computer-card, .player-card {
-  width: 100px;
-  height: 120px;
-  padding: 10px 10px;
-  margin: 3px;
-}
+  .computer-card,
+  .player-card {
+    width: 100px;
+    height: 120px;
+    padding: 10px 10px;
+    margin: 3px;
+  }
 
-.player-battle, .computer-battle{
-  width: 100px;
-  height: 120px;
-  padding: 8px;
-  margin: 3px;
-}
+  .player-battle,
+  .computer-battle {
+    width: 100px;
+    height: 120px;
+    padding: 8px;
+    margin: 3px;
+  }
 
-img{
-  width: 100%;
-  height: 100%;
-}
+  img {
+    width: 100%;
+    height: 100%;
+  }
 
-.player-atk-div, .computer-atk-div{
-  font-size: 5px;
-}
+  .player-atk-div,
+  .computer-atk-div {
+    font-size: 5px;
+  }
 
-.player-battle > img{
-  height: 93px;
-}
+  .player-battle>img {
+    height: 93px;
+  }
 
-.computer-battle> img{
-  height: 93px;
-}
+  .computer-battle>img {
+    height: 93px;
+  }
 
-.modal{
-  width: 300px;
-  height: 200px;
-  top: 20;
-}
+  .modal {
+    width: 300px;
+    height: 200px;
+    top: 20;
+  }
 
-.modal-title{
-  font-size: 1.5rem;
-}
+  .modal-title {
+    font-size: 1.5rem;
+  }
 
-.player-atk-div, .computer-atk-div{
-  padding: 0px;
-  font-size: 8px;
-}
+  .player-atk-div,
+  .computer-atk-div {
+    padding: 0px;
+    font-size: 8px;
+  }
 
-.start-modal{
-  width: 250px;
-  height: 100px;
-  top: 40%;
-}
+  .start-modal {
+    width: 250px;
+    height: 100px;
+    top: 40%;
+  }
 
-nav{
-  display: flex;
-  justify-content: end;
-  width: 100%;
-  max-width: 700px;
-  margin: 0 auto;
-}
+  nav {
+    display: flex;
+    justify-content: end;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+  }
 
 }
 
 @media screen and (orientation: landscape) {
-  main{
-      transform: rotate(0deg) translateY(0%);
-      min-height: 100vh;
+  main {
+    transform: rotate(0deg) translateY(0%);
+    min-height: 100vh;
   }
-} 
+}
