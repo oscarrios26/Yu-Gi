@@ -1,10 +1,10 @@
-*{
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-.container{
+.container {
   min-width: 100vw;
   min-height: 100vh;
   background-image: url("https://wallpaper.dog/large/11025363.jpg");
@@ -14,7 +14,7 @@
   background-size: cover;
 }
 
-.search-container{
+.search-container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -26,27 +26,27 @@
   margin: 0 auto;
 }
 
-.active{
+.active {
   background-color: #fff;
   min-width: 100%;
 }
 
-.autocomplete{
-  overflow-y: scroll; 
+.autocomplete {
+  overflow-y: scroll;
   border-radius: 5px;
   cursor: pointer;
 }
 
-.autocomplete li{
+.autocomplete li {
   list-style: none;
   padding: 2px 10px
 }
 
-.autocomplete li:hover{
+.autocomplete li:hover {
   background-color: gainsboro;
 }
 
-.input-text{
+.input-text {
   border-radius: 5px;
   font-size: 18px;
   width: 100%;
@@ -55,18 +55,18 @@
   margin-top: 30px;
 }
 
-img{
+img {
   width: 240px;
   min-width: 5px;
   height: 270px;
   cursor: pointer;
 }
 
-img:hover{
+img:hover {
   border: solid #fff;
 }
 
-.cards-sect{
+.cards-sect {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -77,14 +77,14 @@ img:hover{
   min-height: 600px;
 }
 
-nav{
+nav {
   display: flex;
   justify-content: end;
   max-width: 2000px;
   margin: 0 auto;
 }
 
-.home-link{
+.home-link {
   color: white;
   font-size: 1.5rem;
   cursor: pointer;
@@ -93,9 +93,9 @@ nav{
   margin-top: 10px;
 }
 
-.home-link:hover{
+.home-link:hover {
   text-decoration: underline;
-} 
+}
 
 .modal {
   display: flex;
@@ -113,7 +113,7 @@ nav{
   right: 0;
   height: 200px;
   margin: 0 auto;
-  background-color: rgb(45, 82, 229);
+  background-color: rgb(115, 115, 115);
   color: white;
   border-radius: 15px;
   z-index: 2;
@@ -136,21 +136,21 @@ nav{
   display: none;
 }
 
-button{
+button {
   width: 250px;
 }
 
-.modal-title{
+.modal-title {
   padding-bottom: 10px;
   font-size: 1.5rem;
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.modal button{
+.modal button {
   cursor: pointer;
 }
 
-.sort{
+.sort {
   display: flex;
   justify-content: center;
   max-width: 840px;
@@ -158,11 +158,11 @@ button{
   margin-bottom: 30px;
 }
 
-select{
+select {
   min-width: 5px;
 }
 
-.error-div{
+.error-div {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -170,19 +170,19 @@ select{
   margin-top: 20px;
 }
 
-@media(max-width:932px){
-  .modal{
+@media(max-width:932px) {
+  .modal {
     width: 350px;
   }
 
-  img{
+  img {
     width: 150px;
     height: 200px;
   }
 }
 
-@media(min-width:431px) and (max-width:932px){
-  .modal{
+@media(min-width:431px) and (max-width:932px) {
+  .modal {
     top: 20%;
   }
 }
