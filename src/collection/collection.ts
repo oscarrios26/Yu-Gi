@@ -239,17 +239,22 @@ const cancelButton = document.querySelector<HTMLButtonElement>(".cancel-btn");
 async function getCards() {
   try {
     const res = await axios.get(
-      "https://db.ygoprodeck.com/api/v7/cardinfo.php"
+      "https://db.ygoprodeck.com/api/v7/cardinfo.phpo"
     );
     // searchCards(res.data.data);
     console.log(res)
   } catch (error) {
-    // const parentElement = document.querySelector('.container');
-    // const childrenToSelect = parentElement.querySelectorAll(':not(.error-div)')
-    // childrenToSelect.forEach(node => node.innerText = '')
-    // childrenToSelect.innerText = ''
-    // document.querySelector(".error-div > h1").innerText = '500 - Server Error'
-    // document.querySelector(".error-div > p").innerText = 'Sorry please try again later.'
+    const parentElement = document.querySelector<HTMLElement>('.container');
+    const errorHeading = document.querySelector<HTMLHeadingElement>(".error-div > h1");
+    const errorText = document.querySelector<HTMLParagraphElement>(".error-div > p");
+
+    if (parentElement) {
+      const childrenToSelect = parentElement.querySelectorAll<HTMLElement>(':not(.error-div)');
+      childrenToSelect.forEach(node => node.innerText = '');
+    }
+
+    if (errorHeading) errorHeading.innerText = '500 - Server Error';
+    if (errorText) errorText.innerText = 'Sorry please try again later.';
   }
 }
 getCards();

@@ -200,17 +200,22 @@ const cancelButton = document.querySelector(".cancel-btn");
 // });
 async function getCards() {
     try {
-        const res = await axios.get("https://db.ygoprodeck.com/api/v7/cardinfo.php");
+        const res = await axios.get("https://db.ygoprodeck.com/api/v7/cardinfo.phpo");
         // searchCards(res.data.data);
         console.log(res);
     }
     catch (error) {
-        // const parentElement = document.querySelector('.container');
-        // const childrenToSelect = parentElement.querySelectorAll(':not(.error-div)')
-        // childrenToSelect.forEach(node => node.innerText = '')
-        // childrenToSelect.innerText = ''
-        // document.querySelector(".error-div > h1").innerText = '500 - Server Error'
-        // document.querySelector(".error-div > p").innerText = 'Sorry please try again later.'
+        const parentElement = document.querySelector('.container');
+        const errorHeading = document.querySelector(".error-div > h1");
+        const errorText = document.querySelector(".error-div > p");
+        if (parentElement) {
+            const childrenToSelect = parentElement.querySelectorAll(':not(.error-div)');
+            childrenToSelect.forEach(node => node.innerText = '');
+        }
+        if (errorHeading)
+            errorHeading.innerText = '500 - Server Error';
+        if (errorText)
+            errorText.innerText = 'Sorry please try again later.';
     }
 }
 getCards();
