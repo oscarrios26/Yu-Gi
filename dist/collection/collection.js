@@ -1,14 +1,12 @@
-"use strict";
-// const searchContainer = document.querySelector(".search-container");
-// const textBox = document.querySelector(".input-text");
-// const autoComplete = document.querySelector(".autocomplete");
-// const cardSect = document.querySelector(".cards-sect");
-// const select = document.querySelector("select");
-Object.defineProperty(exports, "__esModule", { value: true });
-// const modal = document.querySelector(".modal");
-// const overlay = document.querySelector(".overlay");
-// const deleteButton = document.querySelector(".delete-btn");
-// const cancelButton = document.querySelector(".cancel-btn");
+const searchContainer = document.querySelector(".search-container");
+const textBox = document.querySelector(".input-text");
+const autoComplete = document.querySelector(".autocomplete");
+const cardSect = document.querySelector(".cards-sect");
+const select = document.querySelector("select");
+const modal = document.querySelector(".modal");
+const overlay = document.querySelector(".overlay");
+const deleteButton = document.querySelector(".delete-btn");
+const cancelButton = document.querySelector(".cancel-btn");
 // const getLocalStorage = () => JSON.parse(localStorage.getItem("myCard"));
 // function toggleSelect() {
 //   if (localStorage.getItem("myCard") === "[]") {
@@ -200,20 +198,21 @@ Object.defineProperty(exports, "__esModule", { value: true });
 //       break;
 //   }
 // });
-// async function getCards() {
-//   try {
-//     const res = await axios.get(
-//       "https://db.ygoprodeck.com/api/v7/cardinfo.php"
-//     );
-//     searchCards(res.data.data);
-//   } catch (error) {
-//     const parentElement = document.querySelector('.container');
-//     const childrenToSelect = parentElement.querySelectorAll(':not(.error-div)')
-//     childrenToSelect.forEach(node => node.innerText = '')
-//     childrenToSelect.innerText = ''
-//     document.querySelector(".error-div > h1").innerText = '500 - Server Error'
-//     document.querySelector(".error-div > p").innerText = 'Sorry please try again later.'
-//   }
-// }
-// getCards();
+async function getCards() {
+    try {
+        const res = await axios.get("https://db.ygoprodeck.com/api/v7/cardinfo.php");
+        // searchCards(res.data.data);
+        console.log(res);
+    }
+    catch (error) {
+        // const parentElement = document.querySelector('.container');
+        // const childrenToSelect = parentElement.querySelectorAll(':not(.error-div)')
+        // childrenToSelect.forEach(node => node.innerText = '')
+        // childrenToSelect.innerText = ''
+        // document.querySelector(".error-div > h1").innerText = '500 - Server Error'
+        // document.querySelector(".error-div > p").innerText = 'Sorry please try again later.'
+    }
+}
+getCards();
+export {};
 //# sourceMappingURL=collection.js.map

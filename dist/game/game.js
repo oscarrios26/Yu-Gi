@@ -1,9 +1,8 @@
-"use strict";
 // const home = document.querySelector(".start-home-btn");
 // const startGame = document.querySelector(".start-btn");
 // const startModal = document.querySelector(".start-modal");
 // const overlayStart = document.querySelector(".overlay-start");
-Object.defineProperty(exports, "__esModule", { value: true });
+export {};
 // const playerCard1 = document.querySelector(".player-card1");
 // const playerCard2 = document.querySelector(".player-card2");
 // const playerCard3 = document.querySelector(".player-card3");

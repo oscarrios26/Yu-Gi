@@ -1,5 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 const playBtn = document.querySelector(".btn-play");
 if (playBtn) {
     playBtn.addEventListener("click", () => {
@@ -12,4 +10,5 @@ if (collectBtn) {
         window.open("./collection/index.html", "_self");
     });
 }
+export {};
 //# sourceMappingURL=index.js.map
