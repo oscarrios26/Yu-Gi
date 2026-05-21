@@ -36,18 +36,17 @@ const getLocalStorage = (): YuGiOhCard[] => {
 };
 
 function toggleSelect(): void {
-  if (!select) return;
-  if (localStorage.getItem("myCard") === "[]") {
-    select.classList.add("hidden");
+  if (!getLocalStorage().length) {
+    select!.classList.add("hidden");
   } else {
-    select.classList.remove("hidden");
+    select!.classList.remove("hidden");
   }
 }
 
 toggleSelect();
 
 function getLocalStorageCards(): void {
-  if (localStorage.getItem("myCard")) {
+  if (getLocalStorage().length) {
     const parseCards = getLocalStorage();
     parseCards.forEach((card) => {
       if (card.card_images?.[0]) {
@@ -62,8 +61,6 @@ getLocalStorageCards();
 
 window.document.addEventListener("click", (e: Event) => {
   const target = e.target as HTMLElement;
-  console.log(target)
-  console.log(searchContainer)
   if (searchContainer && !searchContainer.contains(target)) {
     autoComplete?.classList.remove("active");
     if (autoComplete) autoComplete.innerHTML = "";

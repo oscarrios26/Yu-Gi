@@ -1,13 +1,7 @@
-const playBtn = document.querySelector<HTMLButtonElement>(".btn-play");
-if (playBtn) {
-  playBtn.addEventListener("click", (): void => {
-    window.open("./game/index.html", "_self");
-  });
+function setupNavButton(selector: string, url: string): void {
+  const btn = document.querySelector<HTMLButtonElement>(selector);
+  btn?.addEventListener("click", () => window.open(url, "_self"));
 }
 
-const collectBtn = document.querySelector<HTMLButtonElement>(".btn-collect");
-if (collectBtn) {
-  collectBtn.addEventListener("click", (): void => {
-    window.open("./collection/index.html", "_self");
-  });
-}
+setupNavButton(".btn-play", "./game/index.html");
+setupNavButton(".btn-collect", "./collection/index.html");

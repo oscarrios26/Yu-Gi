@@ -12,9 +12,7 @@ const getLocalStorage = () => {
     return data ? JSON.parse(data) : [];
 };
 function toggleSelect() {
-    if (!select)
-        return;
-    if (localStorage.getItem("myCard") === "[]") {
+    if (!getLocalStorage().length) {
         select.classList.add("hidden");
     }
     else {
@@ -23,7 +21,7 @@ function toggleSelect() {
 }
 toggleSelect();
 function getLocalStorageCards() {
-    if (localStorage.getItem("myCard")) {
+    if (getLocalStorage().length) {
         const parseCards = getLocalStorage();
         parseCards.forEach((card) => {
             if (card.card_images?.[0]) {
@@ -37,8 +35,6 @@ function getLocalStorageCards() {
 getLocalStorageCards();
 window.document.addEventListener("click", (e) => {
     const target = e.target;
-    console.log(target);
-    console.log(searchContainer);
     if (searchContainer && !searchContainer.contains(target)) {
         autoComplete?.classList.remove("active");
         if (autoComplete)
