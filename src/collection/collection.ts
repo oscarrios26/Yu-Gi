@@ -17,7 +17,7 @@ interface YuGiOhCard {
 }
 
 declare const axios: {
-  get: <T>(url: T) => Promise<{ data: { data: T } }>;
+  get: <T>(url: string) => Promise<{ data: { data: T } }>;
 };
 
 const searchContainer = document.querySelector<HTMLDivElement>(".search-container");
@@ -30,26 +30,32 @@ const overlay = document.querySelector<HTMLDivElement>(".overlay");
 const deleteButton = document.querySelector<HTMLButtonElement>(".delete-btn");
 const cancelButton = document.querySelector<HTMLButtonElement>(".cancel-btn");
 
-// const getLocalStorage = () => JSON.parse(localStorage.getItem("myCard"));
+const getLocalStorage = (): YuGiOhCard[] => {
+  const data = localStorage.getItem("myCard");
+  return data ? JSON.parse(data) : [];
+};
 
-// function toggleSelect() {
-//   if (localStorage.getItem("myCard") === "[]") {
-//     select.classList.add("hidden");
-//   } else {
-//     select.classList.remove("hidden");
-//   }
-// }
+function toggleSelect() {
+  if (!select) return;
+  if (localStorage.getItem("myCard") === "[]") {
+    select.classList.add("hidden");
+  } else {
+    select.classList.remove("hidden");
+  }
+}
 
-// toggleSelect();
+toggleSelect();
 
-// if (localStorage.getItem("myCard")) {
-//   const parseCards = getLocalStorage();
-//   parseCards.forEach((card) => {
-//     const imgTag = document.createElement("img");
-//     imgTag.src = card.card_images[0].image_url;
-//     cardSect.appendChild(imgTag);
-//   });
-// }
+if (localStorage.getItem("myCard")) {
+  const parseCards = getLocalStorage();
+  parseCards.forEach((card) => {
+    if (card.card_images?.[0]) {
+      const imgTag = document.createElement("img");
+      imgTag.src = card.card_images[0].image_url;
+      if (cardSect) cardSect.appendChild(imgTag);
+    }
+  });
+}
 
 // document.addEventListener("click", (e) => {
 //   if (e.target.nodeName !== searchContainer) {
@@ -59,49 +65,63 @@ const cancelButton = document.querySelector<HTMLButtonElement>(".cancel-btn");
 //   }
 // });
 
-// function searchCards(cards) {
-//   textBox.addEventListener("keyup", (e) => {
-//     const userInput = e.target.value.toLowerCase();
-//     if (userInput) {
-//       const filteredNames = cards
-//         .filter((card) => card.name.toLowerCase().startsWith(userInput))
-//         .map((card) => `<li>${card.name}</li>`)
-//         .join("");
-//       autoComplete.innerHTML = filteredNames;
-//       autoComplete.classList.add("active");
-//       saveLocalStorage(cards);
-//     } else if (userInput === "") {
-//       autoComplete.classList.remove("active");
-//       autoComplete.innerHTML = "";
-//     }
-//   });
-// }
+function searchCards(cards: YuGiOhCard[]): void {
+  textBox?.addEventListener("keyup", (e: Event) => {
+    const target = e.target as HTMLInputElement;
+    const userInput = target.value.toLowerCase();
 
-// function saveLocalStorage(cards) {
-//   const cardArray = [];
-//   const list = document.querySelectorAll(".autocomplete li");
-//   list.forEach((li) => {
-//     li.addEventListener("click", (e) => {
-//       const currentCard = cards.find((card) => card.name === e.target.innerText);
-//       if (localStorage.getItem("myCard")) {
-//         const parseCards = getLocalStorage();
-//         parseCards.forEach((card) => {
-//           cardArray.push(card);
-//         });
-//       }
-//       cardArray.push(currentCard);
-//       localStorage.setItem("myCard", JSON.stringify(cardArray));
-//       const img = document.createElement("img");
-//       img.src = currentCard.card_images[0].image_url;
-//       cardSect.append(img);
-//       textBox.value = "";
-//       autoComplete.classList.remove("active");
-//       autoComplete.innerHTML = "";
-//       toggleSelect();
-//       deleteCard();
-//     });
-//   });
-// }
+    if (!autoComplete) return;
+
+    if (userInput) {
+      const filteredNames = cards
+        .filter((card) => card.name.toLowerCase().startsWith(userInput))
+        .map((card) => `<li>${card.name}</li>`)
+        .join("");
+
+      autoComplete.innerHTML = filteredNames;
+      autoComplete.classList.add("active");
+      saveLocalStorage(cards);
+    } else {
+      autoComplete.classList.remove("active");
+      autoComplete.innerHTML = "";
+    }
+  });
+}
+
+
+function saveLocalStorage(cards: YuGiOhCard[]): void {
+  const cardArray: YuGiOhCard[] = [];
+  const list = document.querySelectorAll<HTMLLIElement>(".autocomplete li");
+  list.forEach((li) => {
+    li.addEventListener("click", (e: Event) => {
+      const target = e.target as HTMLLIElement;
+      const currentCard = cards.find((card) => card.name === target.innerText);
+
+      const parseCards = getLocalStorage();
+      parseCards.forEach((card: YuGiOhCard) => {
+        cardArray.push(card);
+      });
+      if (currentCard) {
+        cardArray.push(currentCard);
+
+        localStorage.setItem("myCard", JSON.stringify(cardArray));
+        if (currentCard && currentCard.card_images?.[0]) {
+          const img = document.createElement("img");
+          img.src = currentCard.card_images[0].image_url;
+          cardSect?.append(img);
+        }
+
+        if (textBox) textBox.value = "";
+        if (autoComplete) {
+          autoComplete.classList.remove("active");
+          autoComplete.innerHTML = "";
+        }
+        toggleSelect();
+        // deleteCard();
+      }
+    });
+  });
+}
 
 // const closeModal = () => {
 //   modal.classList.add("hidden");
@@ -238,11 +258,8 @@ const cancelButton = document.querySelector<HTMLButtonElement>(".cancel-btn");
 
 async function getCards() {
   try {
-    const res = await axios.get(
-      "https://db.ygoprodeck.com/api/v7/cardinfo.phpo"
-    );
-    // searchCards(res.data.data);
-    console.log(res)
+    const res = await axios.get<YuGiOhCard[]>("https://db.ygoprodeck.com/api/v7/cardinfo.php");
+    searchCards(res.data.data);
   } catch (error) {
     const parentElement = document.querySelector<HTMLElement>('.container');
     const errorHeading = document.querySelector<HTMLHeadingElement>(".error-div > h1");

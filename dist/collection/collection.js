@@ -7,23 +7,32 @@ const modal = document.querySelector(".modal");
 const overlay = document.querySelector(".overlay");
 const deleteButton = document.querySelector(".delete-btn");
 const cancelButton = document.querySelector(".cancel-btn");
-// const getLocalStorage = () => JSON.parse(localStorage.getItem("myCard"));
-// function toggleSelect() {
-//   if (localStorage.getItem("myCard") === "[]") {
-//     select.classList.add("hidden");
-//   } else {
-//     select.classList.remove("hidden");
-//   }
-// }
-// toggleSelect();
-// if (localStorage.getItem("myCard")) {
-//   const parseCards = getLocalStorage();
-//   parseCards.forEach((card) => {
-//     const imgTag = document.createElement("img");
-//     imgTag.src = card.card_images[0].image_url;
-//     cardSect.appendChild(imgTag);
-//   });
-// }
+const getLocalStorage = () => {
+    const data = localStorage.getItem("myCard");
+    return data ? JSON.parse(data) : [];
+};
+function toggleSelect() {
+    if (!select)
+        return;
+    if (localStorage.getItem("myCard") === "[]") {
+        select.classList.add("hidden");
+    }
+    else {
+        select.classList.remove("hidden");
+    }
+}
+toggleSelect();
+if (localStorage.getItem("myCard")) {
+    const parseCards = getLocalStorage();
+    parseCards.forEach((card) => {
+        if (card.card_images?.[0]) {
+            const imgTag = document.createElement("img");
+            imgTag.src = card.card_images[0].image_url;
+            if (cardSect)
+                cardSect.appendChild(imgTag);
+        }
+    });
+}
 // document.addEventListener("click", (e) => {
 //   if (e.target.nodeName !== searchContainer) {
 //     autoComplete.classList.remove("active");
@@ -31,48 +40,58 @@ const cancelButton = document.querySelector(".cancel-btn");
 //     textBox.value = "";
 //   }
 // });
-// function searchCards(cards) {
-//   textBox.addEventListener("keyup", (e) => {
-//     const userInput = e.target.value.toLowerCase();
-//     if (userInput) {
-//       const filteredNames = cards
-//         .filter((card) => card.name.toLowerCase().startsWith(userInput))
-//         .map((card) => `<li>${card.name}</li>`)
-//         .join("");
-//       autoComplete.innerHTML = filteredNames;
-//       autoComplete.classList.add("active");
-//       saveLocalStorage(cards);
-//     } else if (userInput === "") {
-//       autoComplete.classList.remove("active");
-//       autoComplete.innerHTML = "";
-//     }
-//   });
-// }
-// function saveLocalStorage(cards) {
-//   const cardArray = [];
-//   const list = document.querySelectorAll(".autocomplete li");
-//   list.forEach((li) => {
-//     li.addEventListener("click", (e) => {
-//       const currentCard = cards.find((card) => card.name === e.target.innerText);
-//       if (localStorage.getItem("myCard")) {
-//         const parseCards = getLocalStorage();
-//         parseCards.forEach((card) => {
-//           cardArray.push(card);
-//         });
-//       }
-//       cardArray.push(currentCard);
-//       localStorage.setItem("myCard", JSON.stringify(cardArray));
-//       const img = document.createElement("img");
-//       img.src = currentCard.card_images[0].image_url;
-//       cardSect.append(img);
-//       textBox.value = "";
-//       autoComplete.classList.remove("active");
-//       autoComplete.innerHTML = "";
-//       toggleSelect();
-//       deleteCard();
-//     });
-//   });
-// }
+function searchCards(cards) {
+    textBox?.addEventListener("keyup", (e) => {
+        const target = e.target;
+        const userInput = target.value.toLowerCase();
+        if (!autoComplete)
+            return;
+        if (userInput) {
+            const filteredNames = cards
+                .filter((card) => card.name.toLowerCase().startsWith(userInput))
+                .map((card) => `<li>${card.name}</li>`)
+                .join("");
+            autoComplete.innerHTML = filteredNames;
+            autoComplete.classList.add("active");
+            saveLocalStorage(cards);
+        }
+        else {
+            autoComplete.classList.remove("active");
+            autoComplete.innerHTML = "";
+        }
+    });
+}
+function saveLocalStorage(cards) {
+    const cardArray = [];
+    const list = document.querySelectorAll(".autocomplete li");
+    list.forEach((li) => {
+        li.addEventListener("click", (e) => {
+            const target = e.target;
+            const currentCard = cards.find((card) => card.name === target.innerText);
+            const parseCards = getLocalStorage();
+            parseCards.forEach((card) => {
+                cardArray.push(card);
+            });
+            if (currentCard) {
+                cardArray.push(currentCard);
+                localStorage.setItem("myCard", JSON.stringify(cardArray));
+                if (currentCard && currentCard.card_images?.[0]) {
+                    const img = document.createElement("img");
+                    img.src = currentCard.card_images[0].image_url;
+                    cardSect?.append(img);
+                }
+                if (textBox)
+                    textBox.value = "";
+                if (autoComplete) {
+                    autoComplete.classList.remove("active");
+                    autoComplete.innerHTML = "";
+                }
+                toggleSelect();
+                // deleteCard();
+            }
+        });
+    });
+}
 // const closeModal = () => {
 //   modal.classList.add("hidden");
 //   overlay.classList.add("hidden");
@@ -200,9 +219,8 @@ const cancelButton = document.querySelector(".cancel-btn");
 // });
 async function getCards() {
     try {
-        const res = await axios.get("https://db.ygoprodeck.com/api/v7/cardinfo.phpo");
-        // searchCards(res.data.data);
-        console.log(res);
+        const res = await axios.get("https://db.ygoprodeck.com/api/v7/cardinfo.php");
+        searchCards(res.data.data);
     }
     catch (error) {
         const parentElement = document.querySelector('.container');
