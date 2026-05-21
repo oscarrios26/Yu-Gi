@@ -130,9 +130,10 @@ const ZA = (arr) => arr.sort((a, b) => b.name.localeCompare(a.name));
 const ascending = (arr) => [...arr].sort((a, b) => (a.atk ?? 0) - (b.atk ?? 0));
 const descending = (arr) => [...arr].sort((a, b) => (b.atk ?? 0) - (a.atk ?? 0));
 select.addEventListener("change", (e) => {
+    const target = e.target;
     const cards = document.querySelectorAll(".cards-sect img");
     const parseCards = getLocalStorage();
-    switch (e.target.value) {
+    switch (target.value) {
         case "name-ascending":
             const sortedAZ = AZ(parseCards);
             cards.forEach((e) => e.remove());

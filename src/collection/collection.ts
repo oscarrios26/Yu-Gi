@@ -170,17 +170,18 @@ const descending = (arr: YuGiOhCard[]): YuGiOhCard[] =>
   [...arr].sort((a, b) => (b.atk ?? 0) - (a.atk ?? 0));
 
 
-select.addEventListener("change", (e) => {
+select!.addEventListener("change", (e) => {
+  const target = e.target as HTMLSelectElement;
   const cards = document.querySelectorAll(".cards-sect img");
   const parseCards = getLocalStorage();
-  switch (e.target.value) {
+  switch (target.value) {
     case "name-ascending":
       const sortedAZ = AZ(parseCards);
       cards.forEach((e) => e.remove());
       sortedAZ.forEach((e) => {
         const img = document.createElement("img");
-        img.src = e.card_images[0].image_url;
-        cardSect.appendChild(img);
+        img.src = e.card_images[0]!.image_url;
+        cardSect!.appendChild(img);
       });
       deleteCard();
       break;
@@ -189,8 +190,8 @@ select.addEventListener("change", (e) => {
       cards.forEach((e) => e.remove());
       sortedZA.forEach((e) => {
         const img = document.createElement("img");
-        img.src = e.card_images[0].image_url;
-        cardSect.appendChild(img);
+        img.src = e.card_images[0]!.image_url;
+        cardSect!.appendChild(img);
       });
       deleteCard();
       break;
@@ -202,8 +203,8 @@ select.addEventListener("change", (e) => {
       cards.forEach((e) => e.remove());
       spellAZ.forEach((e) => {
         const img = document.createElement("img");
-        img.src = e.card_images[0].image_url;
-        cardSect.appendChild(img);
+        img.src = e.card_images[0]!.image_url;
+        cardSect!.appendChild(img);
       });
       deleteCard();
       break;
@@ -215,8 +216,8 @@ select.addEventListener("change", (e) => {
       cards.forEach((e) => e.remove());
       trapAZ.forEach((e) => {
         const img = document.createElement("img");
-        img.src = e.card_images[0].image_url;
-        cardSect.appendChild(img);
+        img.src = e.card_images[0]!.image_url;
+        cardSect!.appendChild(img);
       });
       deleteCard();
       break;
@@ -231,8 +232,8 @@ select.addEventListener("change", (e) => {
       cards.forEach((e) => e.remove());
       monsterAsc.forEach((e) => {
         const img = document.createElement("img");
-        img.src = e.card_images[0].image_url;
-        cardSect.appendChild(img);
+        img.src = e.card_images[0]!.image_url;
+        cardSect!.appendChild(img);
       });
       deleteCard();
       break;
@@ -247,8 +248,8 @@ select.addEventListener("change", (e) => {
       cards.forEach((e) => e.remove());
       monsterDesc.forEach((e) => {
         const img = document.createElement("img");
-        img.src = e.card_images[0].image_url;
-        cardSect.appendChild(img);
+        img.src = e.card_images[0]!.image_url;
+        cardSect!.appendChild(img);
       });
       deleteCard();
       break;
@@ -256,8 +257,8 @@ select.addEventListener("change", (e) => {
       cards.forEach((e) => e.remove());
       parseCards.forEach((e) => {
         const img = document.createElement("img");
-        img.src = e.card_images[0].image_url;
-        cardSect.appendChild(img);
+        img.src = e.card_images[0]!.image_url;
+        cardSect!.appendChild(img);
       });
       deleteCard();
       break;
