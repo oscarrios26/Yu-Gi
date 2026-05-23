@@ -20,13 +20,13 @@ declare const axios: {
   get: <T>(url: string) => Promise<{ data: { data: T } }>;
 };
 
-const searchContainer = document.querySelector<HTMLDivElement>(".search-container");
+const searchContainer = document.querySelector<HTMLElement>(".search-container");
 const textBox = document.querySelector<HTMLInputElement>(".input-text");
-const autoComplete = document.querySelector<HTMLDivElement>(".autocomplete");
-const cardSect = document.querySelector<HTMLDivElement>(".cards-sect");
+const autoComplete = document.querySelector<HTMLElement>(".autocomplete");
+const cardSect = document.querySelector<HTMLElement>(".cards-sect");
 const select = document.querySelector<HTMLSelectElement>("select");
-const modal = document.querySelector<HTMLDivElement>(".modal");
-const overlay = document.querySelector<HTMLDivElement>(".overlay");
+const modal = document.querySelector<HTMLElement>(".modal");
+const overlay = document.querySelector<HTMLElement>(".overlay");
 const deleteButton = document.querySelector<HTMLButtonElement>(".delete-btn");
 const cancelButton = document.querySelector<HTMLButtonElement>(".cancel-btn");
 
@@ -156,6 +156,17 @@ function deleteCard(): void {
 }
 deleteCard();
 
+function sortCards() {
+  const cards = document.querySelectorAll(".cards-sect img");
+  cards.forEach((e) => e.remove());
+  sortedAZ.forEach((e) => {
+        const img = document.createElement("img");
+        img.src = e.card_images[0]!.image_url;
+        cardSect!.appendChild(img);
+      });
+    deleteCard();
+}
+
 const AZ = (arr: YuGiOhCard[]): YuGiOhCard[] => arr.sort((a, b) => a.name.localeCompare(b.name));
 
 const ZA = (arr: YuGiOhCard[]): YuGiOhCard[] => arr.sort((a, b) => b.name.localeCompare(a.name));
@@ -169,54 +180,25 @@ const descending = (arr: YuGiOhCard[]): YuGiOhCard[] =>
 
 select!.addEventListener("change", (e) => {
   const target = e.target as HTMLSelectElement;
-  const cards = document.querySelectorAll(".cards-sect img");
   const parseCards = getLocalStorage();
   switch (target.value) {
     case "name-ascending":
       const sortedAZ = AZ(parseCards);
-      cards.forEach((e) => e.remove());
-      sortedAZ.forEach((e) => {
-        const img = document.createElement("img");
-        img.src = e.card_images[0]!.image_url;
-        cardSect!.appendChild(img);
-      });
-      deleteCard();
       break;
     case "name-descending":
       const sortedZA = ZA(parseCards);
-      cards.forEach((e) => e.remove());
-      sortedZA.forEach((e) => {
-        const img = document.createElement("img");
-        img.src = e.card_images[0]!.image_url;
-        cardSect!.appendChild(img);
-      });
-      deleteCard();
       break;
     case "spell-card":
       const spellCards = parseCards.filter((card) => {
         return card.type === "Spell Card";
       });
       const spellAZ = AZ(spellCards);
-      cards.forEach((e) => e.remove());
-      spellAZ.forEach((e) => {
-        const img = document.createElement("img");
-        img.src = e.card_images[0]!.image_url;
-        cardSect!.appendChild(img);
-      });
-      deleteCard();
       break;
     case "trap-card":
       const trapCards = parseCards.filter((card) => {
         return card.type === "Trap Card";
       });
       const trapAZ = AZ(trapCards);
-      cards.forEach((e) => e.remove());
-      trapAZ.forEach((e) => {
-        const img = document.createElement("img");
-        img.src = e.card_images[0]!.image_url;
-        cardSect!.appendChild(img);
-      });
-      deleteCard();
       break;
     case "atk-ascending":
       let monsterCardAsc = parseCards.filter((card) => {
@@ -226,13 +208,6 @@ select!.addEventListener("change", (e) => {
         return card.type !== "Spell Card";
       });
       const monsterAsc = ascending(monsterCardAsc);
-      cards.forEach((e) => e.remove());
-      monsterAsc.forEach((e) => {
-        const img = document.createElement("img");
-        img.src = e.card_images[0]!.image_url;
-        cardSect!.appendChild(img);
-      });
-      deleteCard();
       break;
     case "atk-descending":
       let monsterCardDesc = parseCards.filter((card) => {
@@ -242,16 +217,9 @@ select!.addEventListener("change", (e) => {
         return card.type !== "Spell Card";
       });
       const monsterDesc = descending(monsterCardDesc);
-      cards.forEach((e) => e.remove());
-      monsterDesc.forEach((e) => {
-        const img = document.createElement("img");
-        img.src = e.card_images[0]!.image_url;
-        cardSect!.appendChild(img);
-      });
-      deleteCard();
+      8
       break;
     case "default":
-      cards.forEach((e) => e.remove());
       parseCards.forEach((e) => {
         const img = document.createElement("img");
         img.src = e.card_images[0]!.image_url;

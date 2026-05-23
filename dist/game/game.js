@@ -1,25 +1,24 @@
-// const home = document.querySelector(".start-home-btn");
-// const startGame = document.querySelector(".start-btn");
-// const startModal = document.querySelector(".start-modal");
-// const overlayStart = document.querySelector(".overlay-start");
-export {};
-// const playerCard1 = document.querySelector(".player-card1");
-// const playerCard2 = document.querySelector(".player-card2");
-// const playerCard3 = document.querySelector(".player-card3");
-// const playerCard4 = document.querySelector(".player-card4");
-// const playerCard5 = document.querySelector(".player-card5");
-// const computerBattleDiv = document.querySelector(".computer-battle");
-// const playerChosenCard = document.querySelector(".player-battle");
-// const playerAtk = document.querySelector(".player-atk");
-// const playerDef = document.querySelector(".player-def");
-// const computerAtk = document.querySelector(".computer-atk");
-// const computerDef = document.querySelector(".computer-def");
-// const points = document.querySelector(".player-atk-div");
-// const modal = document.querySelector(".modal");
-// const modalTitle = document.querySelector(".modal-title");
-// const overlay = document.querySelector(".overlay");
-// const playBtn = document.querySelector(".play-btn");
-// const homeBtn = document.querySelector(".home-btn");
+const home = document.querySelector(".start-home-btn");
+const startGame = document.querySelector(".start-btn");
+const startModal = document.querySelector(".start-modal");
+const overlayStart = document.querySelector(".overlay-start");
+const playerCard1 = document.querySelector(".player-card1");
+const playerCard2 = document.querySelector(".player-card2");
+const playerCard3 = document.querySelector(".player-card3");
+const playerCard4 = document.querySelector(".player-card4");
+const playerCard5 = document.querySelector(".player-card5");
+const computerBattleDiv = document.querySelector(".computer-battle");
+const playerChosenCard = document.querySelector(".player-battle");
+const playerAtk = document.querySelector(".player-atk");
+const playerDef = document.querySelector(".player-def");
+const computerAtk = document.querySelector(".computer-atk");
+const computerDef = document.querySelector(".computer-def");
+const points = document.querySelector(".player-atk-div");
+const modal = document.querySelector(".modal");
+const modalTitle = document.querySelector(".modal-title");
+const overlay = document.querySelector(".overlay");
+const playBtn = document.querySelector(".play-btn");
+const homeBtn = document.querySelector(".home-btn");
 // const playerCards = [];
 // const computerCards = [];
 // const playerCardProfile = {
@@ -42,9 +41,9 @@ export {};
 //     this.def = card.def;
 //   },
 // };
-// home.addEventListener("click", () => {
-//   window.open("../index.html", "_self");
-// });
+home.addEventListener("click", () => {
+    window.open("../index.html", "_self");
+});
 // const openModal = (text) => {
 //   const playAgainBtn = document.querySelector(".play-btn");
 //   const homeBtn = document.querySelector(".home-btn");
@@ -460,24 +459,24 @@ export {};
 //     }
 //   }
 // }
-// startGame.addEventListener("click", async () => {
-//   startModal.classList.add("hidden-modal");
-//   overlayStart.classList.add("hidden");
-//   fetchApi();
-// });
-// async function fetchApi() {
-//   try {
-//     const resp = await axios.get(
-//       "https://db.ygoprodeck.com/api/v7/cardinfo.php"
-//     );
-//     randomizedCards(resp.data.data);
-//   } catch (error) {
-//     const parentElement = document.querySelector("main");
-//     const childrenToSelect = parentElement.querySelectorAll(':not(.error-div)')
-//     childrenToSelect.forEach(node => node.innerText = '')
-//     childrenToSelect.innerText = ''
-//     document.querySelector(".error-div > h1").innerText = '500 - Server Error'
-//     document.querySelector(".error-div > p").innerText = 'Sorry please try again later.'
-//   }
-// }
+startGame.addEventListener("click", async () => {
+    startModal.classList.add("hidden-modal");
+    overlayStart.classList.add("hidden");
+    await fetchApi();
+});
+async function fetchApi() {
+    try {
+        const resp = await axios.get("https://db.ygoprodeck.com/api/v7/cardinfo.php");
+        randomizedCards(resp.data.data);
+    }
+    catch (error) {
+        const parentElement = document.querySelector("main");
+        const childrenToSelect = parentElement.querySelectorAll(':not(.error-div)');
+        childrenToSelect.forEach(node => node.innerText = '');
+        childrenToSelect.innerText = '';
+        document.querySelector(".error-div > h1").innerText = '500 - Server Error';
+        document.querySelector(".error-div > p").innerText = 'Sorry please try again later.';
+    }
+}
+export {};
 //# sourceMappingURL=game.js.map
