@@ -35,7 +35,7 @@ const getLocalStorage = (): YuGiOhCard[] => {
   return data ? JSON.parse(data) : [];
 };
 
-function toggleSelect(): void {
+function setToggleSelect(): void {
   if (!getLocalStorage().length) {
     select!.classList.add("hidden");
   } else {
@@ -43,7 +43,7 @@ function toggleSelect(): void {
   }
 }
 
-toggleSelect();
+setToggleSelect();
 
 function getLocalStorageCards(): void {
   if (getLocalStorage().length) {
@@ -68,7 +68,7 @@ window.document.addEventListener("click", (e: Event) => {
   }
 });
 
-function searchCards(cards: YuGiOhCard[]): void {
+function getCards(cards: YuGiOhCard[]): void {
   textBox?.addEventListener("keyup", (e: Event) => {
     const target = e.target as HTMLInputElement;
     const userInput = target.value.toLowerCase();
@@ -83,7 +83,7 @@ function searchCards(cards: YuGiOhCard[]): void {
 
       autoComplete.innerHTML = filteredNames;
       autoComplete.classList.add("active");
-      saveLocalStorage(cards);
+      setLocalStorage(cards);
     } else {
       autoComplete.classList.remove("active");
       autoComplete.innerHTML = "";
@@ -92,7 +92,7 @@ function searchCards(cards: YuGiOhCard[]): void {
 }
 
 
-function saveLocalStorage(cards: YuGiOhCard[]): void {
+function setLocalStorage(cards: YuGiOhCard[]): void {
   const cardArray: YuGiOhCard[] = [];
   const list = document.querySelectorAll<HTMLLIElement>(".autocomplete li");
   list.forEach((li) => {
@@ -119,7 +119,7 @@ function saveLocalStorage(cards: YuGiOhCard[]): void {
           autoComplete.classList.remove("active");
           autoComplete.innerHTML = "";
         }
-        toggleSelect();
+        setToggleSelect();
         deleteCard();
       }
     });
@@ -145,7 +145,7 @@ function deleteCard(): void {
         localStorageArray.splice(index, 1);
         localStorage.setItem("myCard", JSON.stringify(localStorageArray));
         card.remove();
-        toggleSelect();
+        setToggleSelect();
         closeModal();
       });
       cancelButton?.addEventListener("click", () => {
@@ -156,15 +156,15 @@ function deleteCard(): void {
 }
 deleteCard();
 
-function sortCards() {
+function sortCards(sortedCard?: YuGiOhCard[]): void {
   const cards = document.querySelectorAll(".cards-sect img");
   cards.forEach((e) => e.remove());
-  sortedAZ.forEach((e) => {
-        const img = document.createElement("img");
-        img.src = e.card_images[0]!.image_url;
-        cardSect!.appendChild(img);
-      });
-    deleteCard();
+  sortedCard?.forEach((e) => {
+    const img = document.createElement("img");
+    img.src = e.card_images[0]!.image_url;
+    cardSect!.appendChild(img);
+  });
+  deleteCard();
 }
 
 const AZ = (arr: YuGiOhCard[]): YuGiOhCard[] => arr.sort((a, b) => a.name.localeCompare(b.name));
@@ -184,21 +184,25 @@ select!.addEventListener("change", (e) => {
   switch (target.value) {
     case "name-ascending":
       const sortedAZ = AZ(parseCards);
+      sortCards(sortedAZ);
       break;
     case "name-descending":
       const sortedZA = ZA(parseCards);
+      sortCards(sortedZA);
       break;
     case "spell-card":
       const spellCards = parseCards.filter((card) => {
         return card.type === "Spell Card";
       });
       const spellAZ = AZ(spellCards);
+      sortCards(spellAZ);
       break;
     case "trap-card":
       const trapCards = parseCards.filter((card) => {
         return card.type === "Trap Card";
       });
       const trapAZ = AZ(trapCards);
+      sortCards(trapAZ);
       break;
     case "atk-ascending":
       let monsterCardAsc = parseCards.filter((card) => {
@@ -208,6 +212,7 @@ select!.addEventListener("change", (e) => {
         return card.type !== "Spell Card";
       });
       const monsterAsc = ascending(monsterCardAsc);
+      sortCards(monsterAsc);
       break;
     case "atk-descending":
       let monsterCardDesc = parseCards.filter((card) => {
@@ -217,24 +222,20 @@ select!.addEventListener("change", (e) => {
         return card.type !== "Spell Card";
       });
       const monsterDesc = descending(monsterCardDesc);
-      8
+      sortCards(monsterDesc);
       break;
     case "default":
-      parseCards.forEach((e) => {
-        const img = document.createElement("img");
-        img.src = e.card_images[0]!.image_url;
-        cardSect!.appendChild(img);
-      });
+      sortCards(parseCards);
       deleteCard();
       break;
   }
 });
 
 
-async function getCards(): Promise<void> {
+async function fetchCards(): Promise<void> {
   try {
     const res = await axios.get<YuGiOhCard[]>("https://db.ygoprodeck.com/api/v7/cardinfo.php");
-    searchCards(res.data.data);
+    getCards(res.data.data);
   } catch (error) {
     const parentElement = document.querySelector<HTMLElement>('.container');
     const errorHeading = document.querySelector<HTMLHeadingElement>(".error-div > h1");
@@ -249,4 +250,4 @@ async function getCards(): Promise<void> {
     if (errorText) errorText.innerText = 'Sorry please try again later.';
   }
 }
-getCards();
+fetchCards();
