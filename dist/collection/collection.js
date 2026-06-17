@@ -11,19 +11,17 @@ const getLocalStorage = () => {
     const data = localStorage.getItem("myCard");
     return data ? JSON.parse(data) : [];
 };
-function toggleSelect() {
-    if (!select)
-        return;
-    if (localStorage.getItem("myCard") === "[]") {
+function setToggleSelect() {
+    if (!getLocalStorage().length) {
         select.classList.add("hidden");
     }
     else {
         select.classList.remove("hidden");
     }
 }
-toggleSelect();
+setToggleSelect();
 function getLocalStorageCards() {
-    if (localStorage.getItem("myCard")) {
+    if (getLocalStorage().length) {
         const parseCards = getLocalStorage();
         parseCards.forEach((card) => {
             if (card.card_images?.[0]) {
@@ -37,8 +35,6 @@ function getLocalStorageCards() {
 getLocalStorageCards();
 window.document.addEventListener("click", (e) => {
     const target = e.target;
-    console.log(target);
-    console.log(searchContainer);
     if (searchContainer && !searchContainer.contains(target)) {
         autoComplete?.classList.remove("active");
         if (autoComplete)
@@ -47,7 +43,7 @@ window.document.addEventListener("click", (e) => {
             textBox.value = "";
     }
 });
-function searchCards(cards) {
+function getCards(cards) {
     textBox?.addEventListener("keyup", (e) => {
         const target = e.target;
         const userInput = target.value.toLowerCase();
@@ -60,7 +56,7 @@ function searchCards(cards) {
                 .join("");
             autoComplete.innerHTML = filteredNames;
             autoComplete.classList.add("active");
-            saveLocalStorage(cards);
+            setLocalStorage(cards);
         }
         else {
             autoComplete.classList.remove("active");
@@ -68,7 +64,7 @@ function searchCards(cards) {
         }
     });
 }
-function saveLocalStorage(cards) {
+function setLocalStorage(cards) {
     const cardArray = [];
     const list = document.querySelectorAll(".autocomplete li");
     list.forEach((li) => {
@@ -93,7 +89,7 @@ function saveLocalStorage(cards) {
                     autoComplete.classList.remove("active");
                     autoComplete.innerHTML = "";
                 }
-                toggleSelect();
+                setToggleSelect();
                 deleteCard();
             }
         });
@@ -115,7 +111,7 @@ function deleteCard() {
                 localStorageArray.splice(index, 1);
                 localStorage.setItem("myCard", JSON.stringify(localStorageArray));
                 card.remove();
-                toggleSelect();
+                setToggleSelect();
                 closeModal();
             });
             cancelButton?.addEventListener("click", () => {
@@ -125,60 +121,45 @@ function deleteCard() {
     });
 }
 deleteCard();
+function sortCards(sortedCard) {
+    const cards = document.querySelectorAll(".cards-sect img");
+    cards.forEach((e) => e.remove());
+    sortedCard?.forEach((e) => {
+        const img = document.createElement("img");
+        img.src = e.card_images[0].image_url;
+        cardSect.appendChild(img);
+    });
+    deleteCard();
+}
 const AZ = (arr) => arr.sort((a, b) => a.name.localeCompare(b.name));
 const ZA = (arr) => arr.sort((a, b) => b.name.localeCompare(a.name));
 const ascending = (arr) => [...arr].sort((a, b) => (a.atk ?? 0) - (b.atk ?? 0));
 const descending = (arr) => [...arr].sort((a, b) => (b.atk ?? 0) - (a.atk ?? 0));
 select.addEventListener("change", (e) => {
     const target = e.target;
-    const cards = document.querySelectorAll(".cards-sect img");
     const parseCards = getLocalStorage();
     switch (target.value) {
         case "name-ascending":
             const sortedAZ = AZ(parseCards);
-            cards.forEach((e) => e.remove());
-            sortedAZ.forEach((e) => {
-                const img = document.createElement("img");
-                img.src = e.card_images[0].image_url;
-                cardSect.appendChild(img);
-            });
-            deleteCard();
+            sortCards(sortedAZ);
             break;
         case "name-descending":
             const sortedZA = ZA(parseCards);
-            cards.forEach((e) => e.remove());
-            sortedZA.forEach((e) => {
-                const img = document.createElement("img");
-                img.src = e.card_images[0].image_url;
-                cardSect.appendChild(img);
-            });
-            deleteCard();
+            sortCards(sortedZA);
             break;
         case "spell-card":
             const spellCards = parseCards.filter((card) => {
                 return card.type === "Spell Card";
             });
             const spellAZ = AZ(spellCards);
-            cards.forEach((e) => e.remove());
-            spellAZ.forEach((e) => {
-                const img = document.createElement("img");
-                img.src = e.card_images[0].image_url;
-                cardSect.appendChild(img);
-            });
-            deleteCard();
+            sortCards(spellAZ);
             break;
         case "trap-card":
             const trapCards = parseCards.filter((card) => {
                 return card.type === "Trap Card";
             });
             const trapAZ = AZ(trapCards);
-            cards.forEach((e) => e.remove());
-            trapAZ.forEach((e) => {
-                const img = document.createElement("img");
-                img.src = e.card_images[0].image_url;
-                cardSect.appendChild(img);
-            });
-            deleteCard();
+            sortCards(trapAZ);
             break;
         case "atk-ascending":
             let monsterCardAsc = parseCards.filter((card) => {
@@ -188,13 +169,7 @@ select.addEventListener("change", (e) => {
                 return card.type !== "Spell Card";
             });
             const monsterAsc = ascending(monsterCardAsc);
-            cards.forEach((e) => e.remove());
-            monsterAsc.forEach((e) => {
-                const img = document.createElement("img");
-                img.src = e.card_images[0].image_url;
-                cardSect.appendChild(img);
-            });
-            deleteCard();
+            sortCards(monsterAsc);
             break;
         case "atk-descending":
             let monsterCardDesc = parseCards.filter((card) => {
@@ -204,29 +179,18 @@ select.addEventListener("change", (e) => {
                 return card.type !== "Spell Card";
             });
             const monsterDesc = descending(monsterCardDesc);
-            cards.forEach((e) => e.remove());
-            monsterDesc.forEach((e) => {
-                const img = document.createElement("img");
-                img.src = e.card_images[0].image_url;
-                cardSect.appendChild(img);
-            });
-            deleteCard();
+            sortCards(monsterDesc);
             break;
         case "default":
-            cards.forEach((e) => e.remove());
-            parseCards.forEach((e) => {
-                const img = document.createElement("img");
-                img.src = e.card_images[0].image_url;
-                cardSect.appendChild(img);
-            });
+            sortCards(parseCards);
             deleteCard();
             break;
     }
 });
-async function getCards() {
+async function fetchCards() {
     try {
         const res = await axios.get("https://db.ygoprodeck.com/api/v7/cardinfo.php");
-        searchCards(res.data.data);
+        getCards(res.data.data);
     }
     catch (error) {
         const parentElement = document.querySelector('.container');
@@ -242,6 +206,6 @@ async function getCards() {
             errorText.innerText = 'Sorry please try again later.';
     }
 }
-getCards();
+fetchCards();
 export {};
 //# sourceMappingURL=collection.js.map
