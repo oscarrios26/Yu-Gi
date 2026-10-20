@@ -166,95 +166,15 @@ function sortCards(sortedCard?: YuGiOhCard[]): void {
 }
 
 
+const AZ = (arr: YuGiOhCard[]): YuGiOhCard[] => arr.sort((a, b) => a.name.localeCompare(b.name));
 
-const alphabeticalQuicksort = (arr: YuGiOhCard[], isAZ: boolean): YuGiOhCard[] => {
-  if (arr.length <= 1) return arr;
-  const pivot = arr[0];
-  if (!pivot) return arr;
+const ZA = (arr: YuGiOhCard[]): YuGiOhCard[] => arr.sort((a, b) => b.name.localeCompare(a.name));
 
-  const pivotName = pivot.name;
+const ascending = (arr: YuGiOhCard[]): YuGiOhCard[] =>
+  [...arr].sort((a, b) => (a.atk ?? 0) - (b.atk ?? 0));
 
-  const left: YuGiOhCard[] = [];
-  const middle: YuGiOhCard[] = [];
-  const right: YuGiOhCard[] = [];
-
-  for (const card of arr) {
-    const comparison = card.name.localeCompare(pivotName);
-
-    if (comparison === 0) {
-      middle.push(card);
-    } else if (isAZ ? comparison < 0 : comparison > 0) {
-      left.push(card);
-    } else {
-      right.push(card);
-    }
-  }
-
-  return [
-    ...alphabeticalQuicksort(left, isAZ),
-    ...middle,
-    ...alphabeticalQuicksort(right, isAZ)
-  ];
-};
-
-
-const AZ = (arr: YuGiOhCard[]): YuGiOhCard[] => alphabeticalQuicksort(arr, true);
-
-const ZA = (arr: YuGiOhCard[]): YuGiOhCard[] => alphabeticalQuicksort(arr, false);
-
-
-
-const quicksortHelper = (arr: (YuGiOhCard | undefined)[], low: number, high: number, isAscending: boolean): void => {
-  if (low < high) {
-    const pivotIndex = partition(arr, low, high, isAscending);
-    quicksortHelper(arr, low, pivotIndex - 1, isAscending);
-    quicksortHelper(arr, pivotIndex + 1, high, isAscending);
-  }
-};
-
-const partition = (arr: (YuGiOhCard | undefined)[], low: number, high: number, isAscending: boolean): number => {
-  const pivot = arr[high];
-  if (!pivot) return high;
-
-  const pivotAtk = pivot.atk ?? 0;
-  let i = low - 1;
-
-  for (let j = low; j < high; j++) {
-    const current = arr[j];
-
-    const currentAtk = current!.atk ?? 0;
-    const shouldSwap = isAscending
-      ? currentAtk <= pivotAtk
-      : currentAtk >= pivotAtk;
-
-    if (shouldSwap) {
-      i++;
-      const temp = arr[i];
-      arr[i] = current;
-      arr[j] = temp;
-    }
-  }
-
-  const finalTemp = arr[i + 1];
-  arr[i + 1] = arr[high];
-  arr[high] = finalTemp;
-
-  return i + 1;
-};
-
-
-const ascending = (arr: YuGiOhCard[]): YuGiOhCard[] => {
-  const copy = [...arr] as (YuGiOhCard | undefined)[];
-  quicksortHelper(copy, 0, copy.length - 1, true);
-  return copy as YuGiOhCard[];
-};
-
-const descending = (arr: YuGiOhCard[]): YuGiOhCard[] => {
-  const copy = [...arr] as (YuGiOhCard | undefined)[];
-  quicksortHelper(copy, 0, copy.length - 1, false);
-  return copy as YuGiOhCard[];
-};
-
+const descending = (arr: YuGiOhCard[]): YuGiOhCard[] =>
+  [...arr].sort((a, b) => (b.atk ?? 0) - (a.atk ?? 0));
 
 
 select!.addEventListener("change", (e) => {

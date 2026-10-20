@@ -608,7 +608,7 @@ startGame?.addEventListener("click", async (): Promise<void> => {
 async function fetchApi(): Promise<void> {
   try {
     const resp = await axios.get<YuGiOhCard[]>(
-      "https://db.ygoprodeck.com/api/v7/cardinfo.php?type=Normal%20Monster"
+      "https://db.ygoprodeck.com/api/v7/cardinfo.php?type=Normal%20Monster&def=gte10"
     );
     randomizedCards(resp.data.data);
   } catch (error) {
