@@ -1,0 +1,365 @@
+$bg-image: 'https://static.vecteezy.com/system/resources/thumbnails/001/944/116/original/red-fire-smoke-with-flying-particle-embers-looping-background-free-video.jpg';
+$svg-card-border: "data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='white' stroke-width='8' stroke-dasharray='6%2c 14' stroke-dashoffset='13' stroke-linecap='square'/%3e%3c/svg%3e";
+$color-white: white;
+$color-modal-bg: rgba(20, 20, 22, 0.75);
+$color-btn-hover: #d8d3d3;
+$color-overlay: rgba(0, 0, 0, 0.65);
+
+$card-width: 250px;
+$card-height: 284px;
+$battle-width: 250px;
+$battle-height: 323px;
+
+$font-title: Georgia, 'Times New Roman', Times, serif;
+$transition-fade: opacity 1s ease-in-out;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100vw;
+  min-height: 100vh;
+  background-image: url(#{$bg-image});
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding-bottom: 25px;
+}
+
+.computer-sect {
+  display: flex;
+  justify-content: space-around;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.player-sect {
+  display: flex;
+  justify-content: space-around;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.battle-sect {
+  display: flex;
+  justify-content: space-around;
+  margin: 0 auto;
+
+  img {
+    height: 270px;
+  }
+}
+
+.computer-card,
+.player-card {
+  width: $card-width;
+  height: $card-height;
+  padding: 15px 15px;
+  background-image: url('#{$svg-card-border}');
+}
+
+.player-battle,
+.computer-battle {
+  width: $battle-width;
+  height: $battle-height;
+  padding: 15px 15px;
+  background-image: url('#{$svg-card-border}');
+}
+
+img {
+  width: 100%;
+  height: 100%;
+}
+
+.player-card {
+  img:hover {
+    border: solid $color-white;
+  }
+}
+
+.player-battle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: $color-white;
+  font-weight: 300;
+
+  img {
+    animation: fadeIn 1s;
+  }
+}
+
+.computer-battle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: $color-white;
+  font-weight: 300;
+
+  img {
+    animation: fadeIn 1s;
+  }
+}
+
+.disabled {
+  pointer-events: none;
+}
+
+.player-atk-div {
+  padding-bottom: 5px;
+}
+
+.computer-atk-div {
+  padding-bottom: 5px;
+}
+
+.computer-div-display {
+  display: none;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.fade-out {
+  transition: $transition-fade;
+  opacity: 0;
+}
+
+.in-attack {
+  opacity: 0;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  gap: 0.4rem;
+  width: 450px;
+  padding: 1.3rem;
+  height: 250px;
+  position: absolute;
+  top: 20%;
+  background-color: $color-modal-bg;
+  color: $color-white;
+  border-radius: 15px;
+  z-index: 2;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: $color-overlay;
+  backdrop-filter: blur(4px);
+  z-index: 1;
+}
+
+.modal-title {
+  font-size: 2.5rem;
+  padding-bottom: 20px;
+  font-family: $font-title;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.play-btn {
+  width: 150px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color-btn-hover;
+  }
+}
+
+.start-btn,
+.home-btn,
+.start-home-btn {
+  width: 150px;
+  cursor: pointer;
+}
+
+.home-btn {
+  &:hover {
+    background-color: $color-btn-hover;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.hidden-modal {
+  display: none !important;
+}
+
+nav {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  justify-content: end;
+}
+
+.home-link {
+  color: $color-white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  text-decoration: none;
+  padding-right: 35px;
+  padding-top: 10px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.start-modal {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  gap: 0.4rem;
+  width: 350px;
+  padding: 1.3rem;
+  height: 150px;
+  position: absolute;
+  top: 20%;
+  background-color: $color-modal-bg;
+  color: $color-white;
+  border-radius: 15px;
+  z-index: 2;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+}
+
+.overlay-start {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: $color-overlay;
+  backdrop-filter: blur(4px);
+  z-index: 1;
+}
+
+.error-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: $color-white;
+  margin-top: 20px;
+}
+
+@media(max-width: 932px) {
+  main {
+    margin: 0;
+    transform: rotate(90deg) translateY(-100%);
+    transform-origin: top left;
+    min-width: 100vh;
+    min-height: 100vw;
+    overflow: hidden;
+  }
+
+  .computer-card,
+  .player-card {
+    width: 100px;
+    height: 120px;
+    padding: 10px 10px;
+    margin: 3px;
+  }
+
+  .player-battle,
+  .computer-battle {
+    width: 100px;
+    height: 120px;
+    padding: 8px;
+    margin: 3px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .player-atk-div,
+  .computer-atk-div {
+    font-size: 5px;
+  }
+
+  .player-battle {
+    >img {
+      height: 93px;
+    }
+  }
+
+  .computer-battle {
+    >img {
+      height: 93px;
+    }
+  }
+
+  .modal {
+    width: 300px;
+    height: 200px;
+    top: 20;
+  }
+
+  .modal-title {
+    font-size: 1.5rem;
+  }
+
+  .player-atk-div,
+  .computer-atk-div {
+    padding: 0px;
+    font-size: 8px;
+  }
+
+  .start-modal {
+    width: 250px;
+    height: 100px;
+    top: 40%;
+  }
+
+  nav {
+    display: flex;
+    justify-content: end;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+}
+
+@media screen and (orientation: landscape) {
+  main {
+    transform: rotate(0deg) translateY(0%);
+    min-height: 100vh;
+  }
+}

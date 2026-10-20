@@ -1,0 +1,47 @@
+$bg-image: url('https://images6.alphacoders.com/499/499121.jpg');
+$font-stack: Arial, Helvetica, sans-serif;
+$mobile-breakpoint: 932px;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  height: 100vh;
+  min-height: 900px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: $bg-image no-repeat center / cover;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+
+  @media (max-width: $mobile-breakpoint) {
+    flex-direction: column;
+  }
+}
+
+.btn {
+  max-width: 200px;
+  min-width: 5px;
+  font-family: $font-stack;
+  font-weight: 550;
+  padding: 2px 45px;
+  font-size: 25px;
+  border-radius: 5px;
+
+  &:hover {
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    font-size: 20px;
+  }
+}

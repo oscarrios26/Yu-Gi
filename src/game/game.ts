@@ -1,3 +1,5 @@
+import "./style.scss";
+
 interface CardImage {
   id: number;
   image_url: string;
@@ -10,16 +12,16 @@ interface YuGiOhCard {
   name: string;
   type: string;
   desc: string;
-  atk?: number;
-  def?: number;
+  atk: number;
+  def: number;
   race: string;
   card_images: CardImage[];
 }
 
 interface CardProfile {
   alias: string;
-  atk: number | undefined
-  def: number | undefined
+  atk: number
+  def: number
   getCard: (card: YuGiOhCard) => void;
 }
 
@@ -46,19 +48,14 @@ const points = document.querySelector<HTMLElement>(".player-atk-div");
 const modal = document.querySelector<HTMLElement>(".modal");
 const modalTitle = document.querySelector<HTMLElement>(".modal-title");
 const overlay = document.querySelector<HTMLElement>(".overlay");
-const playBtn = document.querySelector<HTMLButtonElement>(".play-btn");
-const homeBtn = document.querySelector<HTMLButtonElement>(".home-btn");
 
-declare const axios: {
-  get: <T>(url: string) => Promise<{ data: { data: T } }>;
-};
 const playerCards: YuGiOhCard[] = [];
 const computerCards: YuGiOhCard[] = [];
 
 const playerCardProfile: CardProfile = {
   alias: "",
-  atk: undefined,
-  def: undefined,
+  atk: 0,
+  def: 0,
   getCard: function (card: YuGiOhCard) {
     this.alias = card.name;
     this.atk = card.atk;
@@ -67,8 +64,8 @@ const playerCardProfile: CardProfile = {
 };
 const computerCardProfile: CardProfile = {
   alias: "",
-  atk: undefined,
-  def: undefined,
+  atk: 0,
+  def: 0,
   getCard: function (card: YuGiOhCard) {
     this.alias = card.name;
     this.atk = card.atk;
@@ -76,9 +73,7 @@ const computerCardProfile: CardProfile = {
   },
 };
 
-
-
-home!.addEventListener("click", () => {
+home?.addEventListener("click", () => {
   window.open("../index.html", "_self");
 });
 
@@ -100,10 +95,7 @@ const openModal = (text: string) => {
   overlay?.classList.remove("hidden");
 };
 
-function randomizedCards(cards: YuGiOhCard[]) {
-  const monsterCards = cards.filter(
-    (card) => card.type === "Normal Monster" && card.atk !== 0 && card.def !== 0
-  );
+function randomizedCards(monsterCards: YuGiOhCard[]) {
   const randomIndex1 = Math.floor(Math.random() * monsterCards.length);
   const randomIndex2 = Math.floor(Math.random() * monsterCards.length);
   const randomIndex3 = Math.floor(Math.random() * monsterCards.length);
@@ -130,8 +122,6 @@ function randomizedCards(cards: YuGiOhCard[]) {
     randomIndex9,
     randomIndex10,
   ];
-
-
   getPlayerCards(monsterCards, playerIndexes, computerIndexes)
 }
 
@@ -605,6 +595,10 @@ function computerMove() {
   }
 }
 
+declare const axios: {
+  get: <T>(url: string) => Promise<{ data: { data: T } }>;
+};
+
 startGame?.addEventListener("click", async (): Promise<void> => {
   startModal?.classList.add("hidden-modal");
   overlayStart?.classList.add("hidden");
@@ -614,7 +608,7 @@ startGame?.addEventListener("click", async (): Promise<void> => {
 async function fetchApi(): Promise<void> {
   try {
     const resp = await axios.get<YuGiOhCard[]>(
-      "https://db.ygoprodeck.com/api/v7/cardinfo.php"
+      "https://db.ygoprodeck.com/api/v7/cardinfo.php?type=Normal%20Monster"
     );
     randomizedCards(resp.data.data);
   } catch (error) {
