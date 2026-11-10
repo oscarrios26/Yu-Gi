@@ -63,35 +63,6 @@ main {
 }
 
 
-
-.next-btn.ready-to-click {
-  &.ready-to-click {
-    animation: buttonFlashPulse 0.60s infinite ease-in-out;
-  }
-}
-
-@keyframes buttonFlashPulse {
-  0% {
-    filter: brightness(1);
-    box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.2);
-  }
-
-  50% {
-    filter: brightness(1.35);
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.7);
-  }
-
-  100% {
-    filter: brightness(1);
-    box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.2);
-  }
-}
-
-
-
-
-
-
 .text-box {
   position: absolute;
   top: 23%;
@@ -152,37 +123,11 @@ img {
   height: 100%;
 }
 
-
-.hover {
-  cursor: pointer;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1),
-    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.3s linear;
-
-  will-change: transform, box-shadow;
-  backface-visibility: hidden;
-  transform: translateZ(0);
-
-  &:hover {
-    transform: translateY(-12px) scale(1.06) translateZ(0);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4),
-      0 0 25px rgba(255, 140, 0, 0.5);
-
-    filter: brightness(1.08) contrast(1.03);
+.player-card {
+  img:hover {
+    border: solid $color-white;
   }
 }
-
-// .hover.disabled {
-//   pointer-events: none;
-//   // filter: grayscale(80%) brightness(60%);
-//   opacity: .7;
-//   transform: none !important;
-//   box-shadow: none !important;
-//   will-change: auto;
-// }
-
-
-
 
 .player-battle {
   display: flex;
