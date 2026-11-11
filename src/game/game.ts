@@ -101,13 +101,12 @@ const openModal = (text: string) => {
 };
 
 
-// 1. CRITICAL: Add a variable outside the function to store the active interval
 let typewriterIntervalId: number | null = null;
 
 function playTypewriter(sentence: string) {
   if (!parentElement) return;
 
-  // 2. FIXED: If a timer is already running from an old sentence, kill it instantly
+
   if (typewriterIntervalId !== null) {
     clearInterval(typewriterIntervalId);
     typewriterIntervalId = null;
@@ -121,7 +120,6 @@ function playTypewriter(sentence: string) {
     parentElement.append(myHeading);
   }
 
-  // Clear out the text completely
   myHeading.textContent = "";
 
   let currentCharacterIndex = 0;
@@ -132,13 +130,13 @@ function playTypewriter(sentence: string) {
     nextBtn.style.cursor = "not-allowed";
   }
 
-  // 3. FIXED: Assign the interval ID to your external variable
+
   typewriterIntervalId = window.setInterval(() => {
     if (currentCharacterIndex < sentence.length) {
       myHeading.textContent += sentence[currentCharacterIndex];
       currentCharacterIndex++;
     } else {
-      // Clean up when finished normally
+
       if (typewriterIntervalId !== null) {
         clearInterval(typewriterIntervalId);
         typewriterIntervalId = null;
@@ -255,8 +253,7 @@ function getComputerCards(monsterCards: YuGiOhCard[], computerIndexes: number[])
   playTypewriter(`My opponent draws ${pickedCard?.name}!`);
 
   if (pickedCard) {
-    // computerCardProfile.getCard(pickedCard);
-    computerCardProfile.getCard({ name: 'messi', atk: 1000, def: 3000 });
+    computerCardProfile.getCard(pickedCard);
     if (computerAtk) {
       computerAtk.innerText = computerCardProfile.atk?.toString() ?? "0";
     }
@@ -291,8 +288,7 @@ function pickFirstCard() {
       );
 
       if (pickedCard) {
-        // playerCardProfile.getCard(pickedCard);
-        playerCardProfile.getCard({ name: 'cr7', atk: 1000, def: 3000 });
+        playerCardProfile.getCard(pickedCard);
         if (playerAtk) {
           playerAtk.innerText = playerCardProfile.atk?.toString() ?? "0";
         }
@@ -391,8 +387,6 @@ function playGame() {
 
             playTypewriter(`oh no so close! i left you at ${computerCardProfile.def} health!`);
 
-
-            ////
             nextBtn?.addEventListener("click", () => {
 
               if (computerCardProfile.atk! >= playerCardProfile.def!) {
@@ -455,7 +449,6 @@ function playGame() {
                       playTypewriter(`nice try but my ${playerCardProfile.alias} survived!`);
                       if (playerCardProfile.atk! < computerCardProfile.def!) {
                         // If i dont defeat the computer
-                        console.log('tis is it');
                         const pointsLeft = computerCardProfile.def! - playerCardProfile.atk!;
                         nextBtn?.addEventListener("click", () => {
 
@@ -513,10 +506,6 @@ function playGame() {
                                     }, 1000);
                                   } else if (computerCardProfile.atk! < playerCardProfile.def!) {
                                     const pointsLeft = playerCardProfile.def! - computerCardProfile.atk!;
-
-
-
-
                                     // If computer doens't defeat me
 
                                     setTimeout(() => {
@@ -534,7 +523,6 @@ function playGame() {
                                           playTypewriter(`I got so lucky my ${playerCardProfile.alias} survived!`);
                                           if (playerCardProfile.atk! >= computerCardProfile.def!) {
                                             // If i defeat computer
-                                            console.log("kaka");
                                             nextBtn?.addEventListener("click", () => {
                                               setTimeout(() => {
                                                 const stopInterval = setInterval(() => {
