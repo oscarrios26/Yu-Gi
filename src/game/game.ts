@@ -315,7 +315,9 @@ function pickFirstCard() {
         playTypewriter(`I place my faith in the heart of the cards! I draw! ${playerCardProfile.alias}`);
         nextBtn?.addEventListener("click", () => {
           playTypewriter(`${playerCardProfile.alias} attack!!`);
-          playGame();
+          nextBtn?.addEventListener("click", () => {
+            playGame();
+          }, { once: true });
         }, { once: true });
       }, { once: true });
 
@@ -329,6 +331,7 @@ function playGame() {
   const computerCard = document.querySelector<HTMLImageElement>(".computer-battle > img");
   const playerCard = document.querySelector<HTMLImageElement>(".player-battle > img");
   const playerDeck = document.querySelectorAll<HTMLImageElement>(".player-card > img");
+
   if (playerCardProfile.atk && computerCardProfile.def) {
     if (playerCardProfile.atk >= computerCardProfile.def) {
       // I win in the first move
@@ -502,6 +505,9 @@ function playGame() {
                                     }, 0.1);
                                   }, 1000);
                                 } else if (computerCardProfile.atk! < playerCardProfile.def!) {
+                                  nextBtn?.addEventListener("click", () => {
+
+                                  }, { once: true });
                                   // If computer doens't defeat me
                                   const pointsLeft = playerCardProfile.def! - computerCardProfile.atk!;
                                   setTimeout(() => {
