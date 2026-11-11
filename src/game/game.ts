@@ -255,7 +255,8 @@ function getComputerCards(monsterCards: YuGiOhCard[], computerIndexes: number[])
   playTypewriter(`My opponent draws ${pickedCard?.name}!`);
 
   if (pickedCard) {
-    computerCardProfile.getCard(pickedCard);
+    // computerCardProfile.getCard(pickedCard);
+    computerCardProfile.getCard({ name: 'messi', atk: 1000, def: 3000 });
     if (computerAtk) {
       computerAtk.innerText = computerCardProfile.atk?.toString() ?? "0";
     }
@@ -290,7 +291,8 @@ function pickFirstCard() {
       );
 
       if (pickedCard) {
-        playerCardProfile.getCard(pickedCard);
+        // playerCardProfile.getCard(pickedCard);
+        playerCardProfile.getCard({ name: 'cr7', atk: 1000, def: 3000 });
         if (playerAtk) {
           playerAtk.innerText = playerCardProfile.atk?.toString() ?? "0";
         }
@@ -435,6 +437,7 @@ function playGame() {
                 }, 1000);
               }
               else if (computerCardProfile.atk! < playerCardProfile.def!) {
+
                 // If computer doens't defeat me in second move
                 const pointsLeft = playerCardProfile.def! - computerCardProfile.atk!;
                 setTimeout(() => {
@@ -452,128 +455,138 @@ function playGame() {
                       playTypewriter(`nice try but my ${playerCardProfile.alias} survived!`);
                       if (playerCardProfile.atk! < computerCardProfile.def!) {
                         // If i dont defeat the computer
+                        console.log('tis is it');
                         const pointsLeft = computerCardProfile.def! - playerCardProfile.atk!;
-                        setTimeout(() => {
-                          const stopInterval = setInterval(() => {
-                            if (computerCardProfile.def !== undefined) {
-                              --computerCardProfile.def;
-                            }
-                            if (computerDef) {
-                              computerDef.innerText = computerCardProfile.def?.toString() ?? "0";
-                            }
-                            computerCard?.classList.toggle("in-attack");
-                            if (computerCardProfile.def === pointsLeft) {
-                              computerCard?.classList.remove("in-attack");
-                              clearInterval(stopInterval);
-                              playTypewriter(`I was so close but your ${computerCardProfile.alias} survived! with ${computerCardProfile.def} points left`);
-                              nextBtn?.addEventListener("click", () => {
-                                if (computerCardProfile.atk! >= playerCardProfile.def!) {
-                                  // If computer defeats me
-                                  setTimeout(() => {
-                                    const stopInterval = setInterval(() => {
-                                      if (playerCardProfile.def !== undefined) {
-                                        --playerCardProfile.def;
-                                      }
-                                      if (playerDef) {
-                                        playerDef.innerText = playerCardProfile.def?.toString() ?? "0";
-                                      }
-                                      playerCard?.classList.toggle("in-attack");
-                                      if (playerCardProfile.def === 0) {
-                                        const indexCard = playerCards.findIndex(
-                                          (card) =>
-                                            card.name === playerCardProfile.alias
-                                        );
-                                        playerCards.splice(indexCard, 1);
-                                        playerCard?.classList.add("fade-out");
-                                        playerCard?.classList.remove("in-attack");
-                                        if (playerAtk) {
-                                          playerAtk.innerText = "0";
+                        nextBtn?.addEventListener("click", () => {
+
+
+                          setTimeout(() => {
+                            const stopInterval = setInterval(() => {
+                              if (computerCardProfile.def !== undefined) {
+                                --computerCardProfile.def;
+                              }
+                              if (computerDef) {
+                                computerDef.innerText = computerCardProfile.def?.toString() ?? "0";
+                              }
+                              computerCard?.classList.toggle("in-attack");
+                              if (computerCardProfile.def === pointsLeft) {
+                                computerCard?.classList.remove("in-attack");
+                                clearInterval(stopInterval);
+                                playTypewriter(`I was so close but your ${computerCardProfile.alias} survived! with ${computerCardProfile.def} points left`);
+                                nextBtn?.addEventListener("click", () => {
+                                  if (computerCardProfile.atk! >= playerCardProfile.def!) {
+                                    // If computer defeats me
+                                    setTimeout(() => {
+                                      const stopInterval = setInterval(() => {
+                                        if (playerCardProfile.def !== undefined) {
+                                          --playerCardProfile.def;
                                         }
                                         if (playerDef) {
-                                          playerDef.innerText = "0";
+                                          playerDef.innerText = playerCardProfile.def?.toString() ?? "0";
                                         }
-                                        playerCard?.remove();
-                                        playerDeck.forEach((card) => {
-                                          card.classList.remove("disabled");
-                                        });
-                                        clearInterval(stopInterval);
-                                        playTypewriter(`No!! your ${computerCardProfile.alias} has defeated me!`);
-                                        if (playerCards.length === 0) {
-                                          openModal("Sorry you lost!");
+                                        playerCard?.classList.toggle("in-attack");
+                                        if (playerCardProfile.def === 0) {
+                                          const indexCard = playerCards.findIndex(
+                                            (card) =>
+                                              card.name === playerCardProfile.alias
+                                          );
+                                          playerCards.splice(indexCard, 1);
+                                          playerCard?.classList.add("fade-out");
+                                          playerCard?.classList.remove("in-attack");
+                                          if (playerAtk) {
+                                            playerAtk.innerText = "0";
+                                          }
+                                          if (playerDef) {
+                                            playerDef.innerText = "0";
+                                          }
+                                          playerCard?.remove();
+                                          playerDeck.forEach((card) => {
+                                            card.classList.remove("disabled");
+                                          });
+                                          clearInterval(stopInterval);
+                                          playTypewriter(`No!! your ${computerCardProfile.alias} has defeated me!`);
+                                          if (playerCards.length === 0) {
+                                            openModal("Sorry you lost!");
+                                          }
                                         }
-                                      }
-                                    }, 0.1);
-                                  }, 1000);
-                                } else if (computerCardProfile.atk! < playerCardProfile.def!) {
-                                  nextBtn?.addEventListener("click", () => {
+                                      }, 0.1);
+                                    }, 1000);
+                                  } else if (computerCardProfile.atk! < playerCardProfile.def!) {
+                                    const pointsLeft = playerCardProfile.def! - computerCardProfile.atk!;
 
-                                  }, { once: true });
-                                  // If computer doens't defeat me
-                                  const pointsLeft = playerCardProfile.def! - computerCardProfile.atk!;
-                                  setTimeout(() => {
-                                    const stopInterval = setInterval(() => {
-                                      if (playerCardProfile.def !== undefined) {
-                                        --playerCardProfile.def;
-                                      }
-                                      if (playerDef) {
-                                        playerDef.innerText = playerCardProfile.def?.toString() ?? "0";
-                                      }
-                                      playerCard?.classList.toggle("in-attack");
-                                      if (playerCardProfile.def === pointsLeft) {
-                                        playerCard?.classList.remove("in-attack");
-                                        clearInterval(stopInterval);
-                                        playTypewriter(`I got so lucky my ${playerCardProfile.alias} survived!`);
-                                        if (playerCardProfile.atk! >= computerCardProfile.def!) {
-                                          // If i defeat computer
-                                          setTimeout(() => {
-                                            const stopInterval = setInterval(() => {
-                                              if (computerCardProfile.def !== undefined) {
-                                                --computerCardProfile.def;
-                                              }
-                                              if (computerDef) {
-                                                computerDef.innerText = computerCardProfile.def?.toString() ?? "0";
-                                              }
-                                              computerCard?.classList.toggle("in-attack");
-                                              if (computerCardProfile.def === 0) {
-                                                const indexCard =
-                                                  computerCards.findIndex(
-                                                    (card) =>
-                                                      card.name ===
-                                                      computerCardProfile.alias
-                                                  );
-                                                computerCards.splice(indexCard, 1);
-                                                computerCard?.classList.add(
-                                                  "fade-out"
-                                                );
-                                                computerCard?.classList.remove(
-                                                  "in-attack"
-                                                );
-                                                computerCard?.remove();
-                                                if (computerAtk) {
-                                                  computerAtk.innerText = "0";
-                                                }
-                                                if (computerDef) {
-                                                  computerDef.innerText = "0";
-                                                }
-                                                clearInterval(stopInterval);
-                                                playTypewriter(`Yes i defeated your ${computerCardProfile.alias}!`);
-                                                if (computerCards.length === 0) {
-                                                  openModal("Congrats you won!!");
-                                                }
-                                                computerMove();
-                                              }
-                                            }, 0.1);
-                                          }, 1000);
-                                        }
-                                      }
-                                    }, 0.1);
-                                  }, 1000);
-                                }
-                              }, { once: true });
 
-                            }
-                          }, 0.1);
-                        }, 1000);
+
+
+                                    // If computer doens't defeat me
+
+                                    setTimeout(() => {
+                                      const stopInterval = setInterval(() => {
+                                        if (playerCardProfile.def !== undefined) {
+                                          --playerCardProfile.def;
+                                        }
+                                        if (playerDef) {
+                                          playerDef.innerText = playerCardProfile.def?.toString() ?? "0";
+                                        }
+                                        playerCard?.classList.toggle("in-attack");
+                                        if (playerCardProfile.def === pointsLeft) {
+                                          playerCard?.classList.remove("in-attack");
+                                          clearInterval(stopInterval);
+                                          playTypewriter(`I got so lucky my ${playerCardProfile.alias} survived!`);
+                                          if (playerCardProfile.atk! >= computerCardProfile.def!) {
+                                            // If i defeat computer
+                                            console.log("kaka");
+                                            nextBtn?.addEventListener("click", () => {
+                                              setTimeout(() => {
+                                                const stopInterval = setInterval(() => {
+                                                  if (computerCardProfile.def !== undefined) {
+                                                    --computerCardProfile.def;
+                                                  }
+                                                  if (computerDef) {
+                                                    computerDef.innerText = computerCardProfile.def?.toString() ?? "0";
+                                                  }
+                                                  computerCard?.classList.toggle("in-attack");
+                                                  if (computerCardProfile.def === 0) {
+                                                    const indexCard =
+                                                      computerCards.findIndex(
+                                                        (card) =>
+                                                          card.name ===
+                                                          computerCardProfile.alias
+                                                      );
+                                                    computerCards.splice(indexCard, 1);
+                                                    computerCard?.classList.add(
+                                                      "fade-out"
+                                                    );
+                                                    computerCard?.classList.remove(
+                                                      "in-attack"
+                                                    );
+                                                    computerCard?.remove();
+                                                    if (computerAtk) {
+                                                      computerAtk.innerText = "0";
+                                                    }
+                                                    if (computerDef) {
+                                                      computerDef.innerText = "0";
+                                                    }
+                                                    clearInterval(stopInterval);
+                                                    playTypewriter(`Yes i defeated your ${computerCardProfile.alias}!`);
+                                                    if (computerCards.length === 0) {
+                                                      openModal("Congrats you won!!");
+                                                    }
+                                                    computerMove();
+                                                  }
+                                                }, 0.1);
+                                              }, 1000);
+                                            }, { once: true });
+                                          }
+                                        }
+                                      }, 0.1);
+                                    }, 1000);
+                                  }
+                                }, { once: true });
+
+                              }
+                            }, 0.1);
+                          }, 1000);
+                        }, { once: true });
                       }
                       if (playerCardProfile.atk! >= computerCardProfile.def!) {
                         // If i defeat computer
