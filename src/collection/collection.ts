@@ -33,7 +33,7 @@ const getLocalStorage = (): YuGiOhCard[] => {
   return data ? JSON.parse(data) : [];
 };
 
-function setToggleSelect(): void {
+function setToggleSelect() {
   if (!getLocalStorage().length) {
     select!.classList.add("hidden");
   } else {
@@ -43,7 +43,7 @@ function setToggleSelect(): void {
 
 setToggleSelect();
 
-function getLocalStorageCards(): void {
+function getLocalStorageCards() {
   if (getLocalStorage().length) {
     const parseCards = getLocalStorage();
     parseCards.forEach((card) => {
@@ -66,7 +66,7 @@ window.document.addEventListener("click", (e: Event) => {
   }
 });
 
-function getCards(cards: YuGiOhCard[]): void {
+function getCards(cards: YuGiOhCard[]) {
   textBox?.addEventListener("keyup", (e: Event) => {
     const target = e.target as HTMLInputElement;
     const userInput = target.value.toLowerCase();
@@ -90,7 +90,7 @@ function getCards(cards: YuGiOhCard[]): void {
 }
 
 
-function setLocalStorage(cards: YuGiOhCard[]): void {
+function setLocalStorage(cards: YuGiOhCard[]) {
   const cardArray: YuGiOhCard[] = [];
   const list = document.querySelectorAll<HTMLLIElement>(".autocomplete li");
   list.forEach((li) => {
@@ -124,12 +124,12 @@ function setLocalStorage(cards: YuGiOhCard[]): void {
   });
 }
 
-const closeModal = (): void => {
+const closeModal = () => {
   modal?.classList.add("hidden");
   overlay?.classList.add("hidden");
 };
 
-function deleteCard(): void {
+function deleteCard() {
   const currentCards = document.querySelectorAll<HTMLImageElement>(".cards-sect > img");
   currentCards.forEach((card) => {
     card.addEventListener("click", () => {
@@ -154,7 +154,7 @@ function deleteCard(): void {
 }
 deleteCard();
 
-function sortCards(sortedCard?: YuGiOhCard[]): void {
+function sortCards(sortedCard?: YuGiOhCard[]) {
   const cards = document.querySelectorAll(".cards-sect img");
   cards.forEach((e) => e.remove());
   sortedCard?.forEach((e) => {
