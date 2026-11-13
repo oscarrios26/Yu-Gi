@@ -2,7 +2,6 @@ $bg-image: "../Yugi’s Fiery Duel Stance.png";
 $svg-card-border: "data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='white' stroke-width='8' stroke-dasharray='6%2c 14' stroke-dashoffset='13' stroke-linecap='square'/%3e%3c/svg%3e";
 
 
-
 $color-white: white;
 $color-modal-bg: rgba(20, 20, 22, 0.75);
 $color-btn-hover: #d8d3d3;
@@ -91,7 +90,6 @@ main {
   padding: 20px;
 }
 
-/* Desktop wrapper for all 3 card rows */
 .section-parent {
   display: flex;
   flex-direction: column;
@@ -182,9 +180,6 @@ img {
   }
 }
 
-.disabled {
-  pointer-events: none;
-}
 
 .player-atk-div {
   padding-bottom: 5px;
@@ -352,12 +347,6 @@ nav {
     padding: 12px;
   }
 
-
-
-  // .text-box {
-  //   width: 260px;
-  //   font-size: 22px;
-  // }
 }
 
 @media (max-width: 1732px) {
@@ -380,10 +369,6 @@ nav {
     height: 220px;
   }
 
-  // .text-box {
-  //   width: 240px;
-  //   font-size: 20px;
-  // }
 }
 
 @media (max-width: 1670px) {
@@ -410,13 +395,9 @@ nav {
     height: 200px;
   }
 
-  // .text-box {
-  //   width: 220px;
-  //   font-size: 18px;
-  // }
 }
 
-/* Shared mobile styles for BOTH Portrait and Landscape */
+
 @media screen and (max-width: 932px) {
 
   html,
@@ -440,7 +421,6 @@ nav {
     display: none;
   }
 
-  /* Centers the two card hands and shifts them to the right */
   .section-parent {
     display: flex;
     flex-direction: column;
@@ -480,7 +460,6 @@ nav {
     }
   }
 
-  /* Selected Battle Cards pinned to the Lower-Left Corner */
   .battle-sect {
     position: absolute;
     bottom: 12px;
@@ -571,7 +550,6 @@ nav {
 
 }
 
-/* Portrait Only: Rotates main 90deg to match Landscape */
 @media screen and (max-width: 932px) and (orientation: portrait) {
   main {
     width: 100dvh;
@@ -614,7 +592,7 @@ nav {
 
 }
 
-/* Landscape Only: Fills screen naturally without rotation */
+
 @media screen and (max-width: 932px) and (orientation: landscape) {
   main {
     width: 100vw;
@@ -658,8 +636,4 @@ nav {
     padding: 5px;
     font-size: 16px;
   }
-
-
-
-
 }

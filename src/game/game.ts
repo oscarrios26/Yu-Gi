@@ -90,12 +90,10 @@ function playTypewriter(sentence: string, isBtn: boolean, didLose: boolean = fal
 
   }
 
-
-  nextBtn!.style.display = "block";
-  nextBtn!.disabled = false;
-
-  nextBtn!.disabled = true;
-  nextBtn!.style.cursor = "not-allowed";
+  if (isBtn) {
+    nextBtn!.style.display = "block";
+    nextBtn!.disabled = false;
+  }
 
 
   if (typewriterInterval !== null) {
@@ -120,8 +118,6 @@ function playTypewriter(sentence: string, isBtn: boolean, didLose: boolean = fal
     if (currentCharacterIndex < sentence.length) {
       myHeading.textContent += sentence[currentCharacterIndex];
       currentCharacterIndex++;
-      nextBtn!.style.display = "block";
-      nextBtn!.disabled = false;
     } else {
       if (typewriterInterval !== null) {
         clearInterval(typewriterInterval);
@@ -129,7 +125,6 @@ function playTypewriter(sentence: string, isBtn: boolean, didLose: boolean = fal
       }
     }
   }, typingSpeed);
-
 
 
 }
