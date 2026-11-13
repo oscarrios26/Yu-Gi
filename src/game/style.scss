@@ -1,6 +1,8 @@
 $bg-image: "../Yugi’s Fiery Duel Stance.png";
 $svg-card-border: "data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='white' stroke-width='8' stroke-dasharray='6%2c 14' stroke-dashoffset='13' stroke-linecap='square'/%3e%3c/svg%3e";
 
+
+
 $color-white: white;
 $color-modal-bg: rgba(20, 20, 22, 0.75);
 $color-btn-hover: #d8d3d3;
@@ -40,27 +42,38 @@ main {
   background-size: 100% 100%;
 }
 
+
+
 .next-btn {
   display: none;
   position: absolute;
-  top: 33%;
+  top: 38%;
   left: 10%;
   transform: translate(-50%, -50%);
-  padding: 10px 20px;
-  font-size: 16px;
+  padding: 8px 60px;
+  font-size: 20px;
   cursor: pointer;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 600;
   color: #ffffff;
-  background: linear-gradient(135deg, #dc2626 0%, #111827 100%);
-  border: 1px solid #7f1d1d;
-
+  background: linear-gradient(135deg, #f97316 0%, #111827 100%);
+  border: 1px solid #9a3412;
   border-radius: 8px;
-  box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 6px -1px rgba(249, 115, 22, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 
+  &:hover {
+    background: linear-gradient(135deg, #fb923c 0%, #1f2937 100%);
+    border-color: #f97316;
+    box-shadow: 0 0 16px rgba(249, 115, 22, 0.65), 0 6px 12px rgba(0, 0, 0, 0.6);
+    transform: translate(-50%, -50%) scale(1.05);
+  }
 
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  &:active {
+    transform: translate(-50%, -50%) scale(0.97);
+  }
 }
+
 
 
 .text-box {
@@ -68,13 +81,23 @@ main {
   top: 23%;
   left: 10%;
   transform: translate(-50%, -50%);
-
+  color: $color-white;
   width: 280px;
-  font-size: 24px;
+  font-size: 30px;
   font-style: italic;
-  font-weight: 600;
   white-space: pre-wrap;
   text-align: center;
+  background-color: $color-modal-bg;
+  padding: 20px;
+}
+
+/* Desktop wrapper for all 3 card rows */
+.section-parent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 .computer-sect {
@@ -124,10 +147,16 @@ img {
 }
 
 .player-card {
-  img:hover {
-    border: solid $color-white;
+  img {
+    transition: transform 0.2s ease;
+
+    &:hover {
+      cursor: pointer;
+      transform: scale(1.08);
+    }
   }
 }
+
 
 .player-battle {
   display: flex;
@@ -165,9 +194,6 @@ img {
   padding-bottom: 5px;
 }
 
-.computer-div-display {
-  display: none;
-}
 
 @keyframes fadeIn {
   0% {
@@ -230,34 +256,11 @@ img {
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
-.play-btn {
-  width: 150px;
-  cursor: pointer;
-
-  &:hover {
-    background-color: $color-btn-hover;
-  }
-}
 
 .start-btn,
-.home-btn,
 .start-home-btn {
   width: 150px;
   cursor: pointer;
-}
-
-.home-btn {
-  &:hover {
-    background-color: $color-btn-hover;
-  }
-}
-
-.hidden {
-  display: none;
-}
-
-.hidden-modal {
-  display: none !important;
 }
 
 
@@ -325,6 +328,13 @@ nav {
   margin-top: 20px;
 }
 
+.hidden {
+  display: none;
+}
+
+.hidden-modal {
+  display: none;
+}
 
 @media (max-width: 2275px) {
 
@@ -342,14 +352,12 @@ nav {
     padding: 12px;
   }
 
-  .battle-sect img {
-    height: 245px;
-  }
 
-  .text-box {
-    width: 260px;
-    font-size: 22px;
-  }
+
+  // .text-box {
+  //   width: 260px;
+  //   font-size: 22px;
+  // }
 }
 
 @media (max-width: 1732px) {
@@ -372,10 +380,10 @@ nav {
     height: 220px;
   }
 
-  .text-box {
-    width: 240px;
-    font-size: 20px;
-  }
+  // .text-box {
+  //   width: 240px;
+  //   font-size: 20px;
+  // }
 }
 
 @media (max-width: 1670px) {
@@ -402,50 +410,58 @@ nav {
     height: 200px;
   }
 
-  .text-box {
-    width: 220px;
-    font-size: 18px;
-  }
+  // .text-box {
+  //   width: 220px;
+  //   font-size: 18px;
+  // }
 }
 
-@media screen and (max-width: 932px) and (orientation: portrait) {
+/* Shared mobile styles for BOTH Portrait and Landscape */
+@media screen and (max-width: 932px) {
 
   html,
   body {
     overflow: hidden;
     width: 100%;
-    height: 100vh;
+    height: 100dvh;
     background-color: #000;
   }
 
   main {
-    width: 100vh;
-    height: 100vw;
-    min-width: 100vh;
-    min-height: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 10px;
+    box-sizing: border-box;
+  }
 
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -45%) rotate(90deg);
-    transform-origin: center center;
-    padding-bottom: 100px;
+  .error-div {
+    display: none;
+  }
 
-
+  /* Centers the two card hands and shifts them to the right */
+  .section-parent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-left: 200px;
+    margin-top: 10px;
+    box-sizing: border-box;
+    gap: 12px;
   }
 
   .computer-sect,
-  .player-sect,
-  .battle-sect {
+  .player-sect {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    width: 95%;
+    width: 100%;
     max-width: 100%;
     margin: 0 auto;
     gap: 8px;
-    margin-left: 100px;
   }
 
   .computer-card,
@@ -453,9 +469,36 @@ nav {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: calc(#{$card-width} * 0.4) !important;
-    height: calc(#{$card-height} * 0.5) !important;
-    padding: 2px;
+    width: calc(#{$card-width} * 0.42) !important;
+    height: calc(#{$card-height} * 0.45) !important;
+    padding: 3px;
+    box-sizing: border-box;
+
+    img {
+      width: 94%;
+      height: 94%;
+    }
+  }
+
+  /* Selected Battle Cards pinned to the Lower-Left Corner */
+  .battle-sect {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    z-index: 0;
+
+    img {
+      height: 94%;
+      width: 94%;
+
+    }
   }
 
   .player-battle,
@@ -463,42 +506,160 @@ nav {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: calc(#{$battle-width} * 0.45) !important;
-    height: calc(#{$battle-height} * 0.4) !important;
-    padding: 2px;
-  }
-
-  .battle-sect {
-    gap: 30px;
-
-    img {
-      height: 95%
-    }
+    width: calc(#{$battle-width} * 0.44) !important;
+    height: calc(#{$battle-height} * 0.41) !important;
+    padding: 3px;
+    box-sizing: border-box;
   }
 
   .text-box {
-    width: 100px;
-    font-size: 10px;
+    width: 150px;
+    font-size: 17px;
     line-height: 1.2;
+    top: 20%;
+    left: 12%;
+    background-color: $color-modal-bg;
+    padding: 10px;
+  }
+
+  .next-btn {
+    top: 45%;
+    left: 60px;
+    font-size: 12px;
+    padding: 4px 20px;
   }
 
   nav {
-    display: flex !important;
-    position: absolute;
-    top: 8px;
-    right: 15px;
-    z-index: 10;
+    position: static;
+    width: auto;
   }
 
   .home-link {
+    position: absolute;
+    top: 10px;
+    left: 15px;
     font-size: 1rem;
     color: $color-white;
     padding: 0;
     text-decoration: none;
+    z-index: 10;
   }
 
   .player-atk-div,
   .computer-atk-div {
     display: none;
   }
+
+  .start-modal,
+  .modal {
+    width: 240px;
+    height: auto;
+    min-height: 110px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 12px;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .hidden-modal {
+    display: none;
+  }
+
+}
+
+/* Portrait Only: Rotates main 90deg to match Landscape */
+@media screen and (max-width: 932px) and (orientation: portrait) {
+  main {
+    width: 100dvh;
+    height: 100vw;
+    min-width: 100dvh;
+    min-height: 100vw;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+  }
+
+  .section-parent {
+    margin-top: 70px;
+  }
+
+  .computer-card,
+  .player-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(#{$card-width} * 0.39) !important;
+    height: calc(#{$card-height} * 0.42) !important;
+    padding: 3px;
+    box-sizing: border-box;
+  }
+
+  .player-battle,
+  .computer-battle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(#{$battle-width} * 0.41) !important;
+    height: calc(#{$battle-height} * 0.38) !important;
+    padding: 3px;
+    box-sizing: border-box;
+  }
+
+
+}
+
+/* Landscape Only: Fills screen naturally without rotation */
+@media screen and (max-width: 932px) and (orientation: landscape) {
+  main {
+    width: 100vw;
+    height: 100dvh;
+    min-width: 100vw;
+    min-height: 100dvh;
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+  }
+
+  .section-parent {
+    margin-top: 10px;
+  }
+
+  .computer-card,
+  .player-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(#{$card-width} * 0.415) !important;
+    height: calc(#{$card-height} * 0.445) !important;
+    padding: 3px;
+    box-sizing: border-box;
+  }
+
+  .player-battle,
+  .computer-battle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(#{$battle-width} * 0.435) !important;
+    height: calc(#{$battle-height} * 0.405) !important;
+    padding: 3px;
+    box-sizing: border-box;
+  }
+
+
+  .text-box {
+    padding: 5px;
+    font-size: 16px;
+  }
+
+
+
+
 }
