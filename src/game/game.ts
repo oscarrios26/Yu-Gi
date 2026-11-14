@@ -80,28 +80,20 @@ home?.addEventListener("click", () => {
 
 let typewriterInterval: number | null = null;
 
-function playTypewriter(sentence: string, isBtn: boolean, didLose: boolean = false) {
+function playTypewriter(sentence: string, didLose: boolean = false) {
   if (!parentElement) return;
+  let myHeading = parentElement.querySelector(".text-box") as HTMLHeadingElement;
 
   if (didLose) {
     defaultCardsPlay.forEach((card) => {
       (card as HTMLElement).style.pointerEvents = "";
     });
-
   }
-
-  if (isBtn) {
-    nextBtn!.style.display = "block";
-    nextBtn!.disabled = false;
-  }
-
 
   if (typewriterInterval !== null) {
     clearInterval(typewriterInterval);
     typewriterInterval = null;
   }
-
-  let myHeading = parentElement.querySelector(".text-box") as HTMLHeadingElement;
 
   if (!myHeading) {
     myHeading = document.createElement("h2");
@@ -125,8 +117,6 @@ function playTypewriter(sentence: string, isBtn: boolean, didLose: boolean = fal
       }
     }
   }, typingSpeed);
-
-
 }
 
 
@@ -164,46 +154,33 @@ function endGamePhrases(didWin: boolean) {
     window.location.reload();
   }, { once: true });
 
-  playTypewriter(selectedMessage, true);
+  playTypewriter(selectedMessage);
 
 }
 
 
 
 function randomizedCards(monsterCards: YuGiOhCard[]) {
-  const randomIndex1 = Math.floor(Math.random() * monsterCards.length);
-  const randomIndex2 = Math.floor(Math.random() * monsterCards.length);
-  const randomIndex3 = Math.floor(Math.random() * monsterCards.length);
-  const randomIndex4 = Math.floor(Math.random() * monsterCards.length);
-  const randomIndex5 = Math.floor(Math.random() * monsterCards.length);
 
-  const randomIndex6 = Math.floor(Math.random() * monsterCards.length);
-  const randomIndex7 = Math.floor(Math.random() * monsterCards.length);
-  const randomIndex8 = Math.floor(Math.random() * monsterCards.length);
-  const randomIndex9 = Math.floor(Math.random() * monsterCards.length);
-  const randomIndex10 = Math.floor(Math.random() * monsterCards.length);
+  const uniqueIndexes = new Set<number>();
 
-  const playerIndexes = [
-    randomIndex1,
-    randomIndex2,
-    randomIndex3,
-    randomIndex4,
-    randomIndex5,
-  ];
-  const computerIndexes = [
-    randomIndex6,
-    randomIndex7,
-    randomIndex8,
-    randomIndex9,
-    randomIndex10,
-  ];
+  while (uniqueIndexes.size < 10) {
+    const randomIndex = Math.floor(Math.random() * monsterCards.length);
+    uniqueIndexes.add(randomIndex);
+  }
+
+  const allIndexes = Array.from(uniqueIndexes);
+  const playerIndexes = allIndexes.slice(0, 5);
+  const computerIndexes = allIndexes.slice(5, 10);
+
+
 
   defaultCardsPlay.forEach((card) => {
     (card as HTMLElement).style.pointerEvents = "none";
   });
 
 
-  const shortYugiohPhrases = [
+  const introPhrases = [
     "Duel Disks ready! Draw your cards, summon your monsters, and let’s duel!",
     "Welcome to the arena! Trust the Heart of the Cards and fight!",
     "It’s time to duel! Draw your destiny and unleash your beasts!",
@@ -212,7 +189,7 @@ function randomizedCards(monsterCards: YuGiOhCard[]) {
     "The duel begins! Draw your cards and take the field!",
     "Ready your deck! Draw five and let the match begin!"
   ];
-  playTypewriter(shortYugiohPhrases[Math.floor(Math.random() * shortYugiohPhrases.length)] ?? "Ready your deck! Draw five and let the match begin!", true);
+  playTypewriter(introPhrases[Math.floor(Math.random() * introPhrases.length)] ?? "Ready your deck! Draw five and let the match begin!");
 
   nextBtn?.addEventListener("click", () => {
     const duelistStartPhrases: string[] = [
@@ -223,7 +200,7 @@ function randomizedCards(monsterCards: YuGiOhCard[]) {
       "Opening hand locked! I’ll protect my Life Points and claim this duel!",
       "My deck and I fight as one! Five cards ready—it’s time to duel!"
     ];
-    playTypewriter(duelistStartPhrases[Math.floor(Math.random() * duelistStartPhrases.length)] ?? "My hand is complete! Five monsters stand ready to defend my honor. Let the battle phase begin!", true);
+    playTypewriter(duelistStartPhrases[Math.floor(Math.random() * duelistStartPhrases.length)] ?? "My hand is complete! Five monsters stand ready to defend my honor. Let the battle phase begin!");
 
     getPlayerCards(monsterCards, playerIndexes, computerIndexes)
   }, { once: true });
@@ -231,9 +208,6 @@ function randomizedCards(monsterCards: YuGiOhCard[]) {
 
 function getPlayerCards(monsterCards: YuGiOhCard[], playerIndexes: number[], computerIndexes: number[]) {
 
-  if (new Set(playerIndexes).size !== 5) {
-    randomizedCards(monsterCards);
-  }
   playerIndexes.forEach((i) => {
     if (monsterCards[i]) {
       playerCards.push(monsterCards[i]);
@@ -287,17 +261,14 @@ function getComputerCards(monsterCards: YuGiOhCard[], computerIndexes: number[])
     `Trouble! I watch my rival draw ${pickedCard?.name}!`,
     `${pickedCard?.name} is in his hand now—I need a counter fast!`
   ];
-  playTypewriter(opponentDrawFirstPersonPhrases(pickedCard)[Math.floor(Math.random() * opponentDrawFirstPersonPhrases(pickedCard).length)] ?? `My opponent draws ${pickedCard?.name}!`, true);
+  playTypewriter(opponentDrawFirstPersonPhrases(pickedCard)[Math.floor(Math.random() * opponentDrawFirstPersonPhrases(pickedCard).length)] ?? `My opponent draws ${pickedCard?.name}!`);
 
-  if (pickedCard) {
+  if (pickedCard && computerAtk && computerDef) {
     computerCardProfile.getCard(pickedCard);
-    if (computerAtk) {
-      computerAtk.innerText = computerCardProfile.atk?.toString() ?? "0";
-    }
-    if (computerDef) {
-      computerDef.innerText = computerCardProfile.def?.toString() ?? "0";
-    }
+    computerAtk.innerText = computerCardProfile.atk?.toString() ?? "0";
+    computerDef.innerText = computerCardProfile.def?.toString() ?? "0";
   }
+
 
   if (computerDivDisplay) {
     computerDivDisplay.classList.remove("div-display");
@@ -317,7 +288,7 @@ function getComputerCards(monsterCards: YuGiOhCard[], computerIndexes: number[])
       "My turn begins! Let's turn the tables!",
     ];
 
-    playTypewriter(playerTurnChoosePhrases[Math.floor(Math.random() * playerTurnChoosePhrases.length)] ?? `Now it's my turn! I choose!`, true);
+    playTypewriter(playerTurnChoosePhrases[Math.floor(Math.random() * playerTurnChoosePhrases.length)] ?? `Now it's my turn! I choose!`);
 
     pickFirstCard();
   }, { once: true });
@@ -334,14 +305,10 @@ function pickFirstCard() {
         (e) => e.card_images[0]?.image_url === card.src
       );
 
-      if (pickedCard) {
+      if (pickedCard && playerAtk && playerDef) {
         playerCardProfile.getCard(pickedCard);
-        if (playerAtk) {
-          playerAtk.innerText = playerCardProfile.atk?.toString() ?? "0";
-        }
-        if (playerDef) {
-          playerDef.innerText = playerCardProfile.def?.toString() ?? "0";
-        }
+        playerAtk.innerText = playerCardProfile.atk?.toString() ?? "0";
+        playerDef.innerText = playerCardProfile.def?.toString() ?? "0";
 
       }
       if (playerDivDisplay) {
@@ -366,9 +333,9 @@ function pickFirstCard() {
           `The heart of the cards guides my hand! I draw! ${playerCardProfile.alias}`
         ];
 
-        playTypewriter(playerDrawAliasPhrases(playerCardProfile)[Math.floor(Math.random() * playerDrawAliasPhrases(playerCardProfile).length)] ?? `I place my faith in the heart of the cards! I draw! ${playerCardProfile.alias}`, true);
+        playTypewriter(playerDrawAliasPhrases(playerCardProfile)[Math.floor(Math.random() * playerDrawAliasPhrases(playerCardProfile).length)] ?? `I place my faith in the heart of the cards! I draw! ${playerCardProfile.alias}`);
         nextBtn?.addEventListener("click", () => {
-          playTypewriter(`${playerCardProfile.alias} attack!!`, true);
+          playTypewriter(`${playerCardProfile.alias} attack!!`);
           nextBtn?.addEventListener("click", () => {
             playGame();
           }, { once: true });
@@ -419,7 +386,7 @@ function playGame() {
               `Your ${computerCardProfile.alias} is finished! My victory draws closer!`,
             ];
 
-            playTypewriter(destroyOpponentCardPhrases(computerCardProfile)[Math.floor(Math.random() * destroyOpponentCardPhrases(computerCardProfile).length)] ?? `Your ${computerCardProfile.alias} has been destroyed! Send it straight to the Graveyard!`, true);
+            playTypewriter(destroyOpponentCardPhrases(computerCardProfile)[Math.floor(Math.random() * destroyOpponentCardPhrases(computerCardProfile).length)] ?? `Your ${computerCardProfile.alias} has been destroyed! Send it straight to the Graveyard!`);
             nextBtn?.addEventListener("click", () => {
               if (computerCards.length === 0) {
                 endGamePhrases(true);
@@ -457,7 +424,7 @@ function playGame() {
             ];
 
             const randomPhrase = nearMissPhrases(computerCardProfile)[Math.floor(Math.random() * nearMissPhrases(computerCardProfile).length)];
-            playTypewriter(randomPhrase ?? "So close! You barely survived!", true);
+            playTypewriter(randomPhrase ?? "So close! You barely survived!");
 
             nextBtn?.addEventListener("click", () => {
 
@@ -497,7 +464,7 @@ function playGame() {
                       const randomPhrase = playerMonsterDefeatedPhrases(playerCardProfile)[
                         Math.floor(Math.random() * playerMonsterDefeatedPhrases(playerCardProfile).length)
                       ];
-                      playTypewriter(randomPhrase ?? `Oh no! You defeated my ${playerCardProfile.alias}!`, true, true);
+                      playTypewriter(randomPhrase ?? `Oh no! You defeated my ${playerCardProfile.alias}!`, true);
                       if (playerCards.length === 0) {
                         endGamePhrases(false);
                       }
@@ -521,7 +488,7 @@ function playGame() {
                     if (playerCardProfile.def === pointsLeft) {
                       playerCard?.classList.remove("in-attack");
                       clearInterval(stopInterval);
-                      playTypewriter(`nice try but my ${playerCardProfile.alias} survived!`, true);
+                      playTypewriter(`nice try but my ${playerCardProfile.alias} survived!`);
                       if (playerCardProfile.atk! < computerCardProfile.def!) {
                         // If i dont defeat the computer
                         const pointsLeft = computerCardProfile.def! - playerCardProfile.atk!;
@@ -538,7 +505,7 @@ function playGame() {
                               if (computerCardProfile.def === pointsLeft) {
                                 computerCard?.classList.remove("in-attack");
                                 clearInterval(stopInterval);
-                                playTypewriter(`I was so close but your ${computerCardProfile.alias} survived! with ${computerCardProfile.def} points left`, true);
+                                playTypewriter(`I was so close but your ${computerCardProfile.alias} survived! with ${computerCardProfile.def} points left`);
                                 nextBtn?.addEventListener("click", () => {
                                   if (computerCardProfile.atk! >= playerCardProfile.def!) {
                                     // If computer defeats me
@@ -564,7 +531,7 @@ function playGame() {
                                           }
                                           playerCard?.remove();
                                           clearInterval(stopInterval);
-                                          playTypewriter(`No!! your ${computerCardProfile.alias} has defeated me!`, true);
+                                          playTypewriter(`No!! your ${computerCardProfile.alias} has defeated me!`);
                                           if (playerCards.length === 0) {
                                             endGamePhrases(false);
                                           }
@@ -587,7 +554,7 @@ function playGame() {
                                         if (playerCardProfile.def === pointsLeft) {
                                           playerCard?.classList.remove("in-attack");
                                           clearInterval(stopInterval);
-                                          playTypewriter(`I got so lucky my ${playerCardProfile.alias} survived!`, true);
+                                          playTypewriter(`I got so lucky my ${playerCardProfile.alias} survived!`);
                                           if (playerCardProfile.atk! >= computerCardProfile.def!) {
                                             // If i defeat computer
                                             nextBtn?.addEventListener("click", () => {
@@ -617,7 +584,7 @@ function playGame() {
                                                       computerDef.innerText = "0";
                                                     }
                                                     clearInterval(stopInterval);
-                                                    playTypewriter(`Yes i defeated your ${computerCardProfile.alias}!`, true);
+                                                    playTypewriter(`Yes i defeated your ${computerCardProfile.alias}!`);
                                                     if (computerCards.length === 0) {
                                                       endGamePhrases(true);
                                                     }
@@ -662,7 +629,7 @@ function playGame() {
                                 computerDef.innerText = "0";
                               }
                               clearInterval(stopInterval);
-                              playTypewriter(`I defeated your ${computerCardProfile.alias}!`, true);
+                              playTypewriter(`I defeated your ${computerCardProfile.alias}!`);
 
                               if (computerCards.length === 0) {
                                 endGamePhrases(true);
@@ -701,7 +668,7 @@ function computerMove() {
     );
     if (pickedCard) {
       computerCardProfile.getCard(pickedCard);
-      playTypewriter(`Nice pick ${pickedCard.name}`, true);
+      playTypewriter(`Nice pick ${pickedCard.name}`);
     }
     if (computerAtk) {
       computerAtk.innerText = computerCardProfile.atk?.toString() ?? "0";
@@ -739,7 +706,7 @@ function computerMove() {
                 playerDef.innerText = "0";
               }
               clearInterval(stopInterval);
-              playTypewriter(`No!! your ${computerCardProfile.alias} has defeated me!`, true, true);
+              playTypewriter(`No!! your ${computerCardProfile.alias} has defeated me!`, true);
 
               if (playerCards.length === 0) {
                 endGamePhrases(false);
@@ -765,7 +732,7 @@ function computerMove() {
             if (playerCardProfile.def === pointsLeft) {
               playerCard?.classList.remove("in-attack");
               clearInterval(stopInterval);
-              playTypewriter(`So close but my ${playerCardProfile.alias} survived!`, true);
+              playTypewriter(`So close but my ${playerCardProfile.alias} survived!`);
               nextBtn?.addEventListener("click", () => {
                 playGame();
               }, { once: true });

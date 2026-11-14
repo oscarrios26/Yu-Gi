@@ -44,7 +44,6 @@ main {
 
 
 .next-btn {
-  display: none;
   position: absolute;
   top: 38%;
   left: 10%;
@@ -331,57 +330,54 @@ nav {
   display: none;
 }
 
-@media (max-width: 2275px) {
 
-  .computer-card,
-  .player-card {
-    width: calc(#{$card-width} * 0.9);
-    height: calc(#{$card-height} * 0.9);
-    padding: 12px;
+/* =========================================================
+
+   ========================================================= */
+@media screen and (min-width: 933px) and (max-width: 2160px) {
+
+
+
+  /* Locks the Home button in place starting at 2160px */
+  nav {
+    position: absolute;
+    top: 20px; // Adjust this px value up or down to match your >2160px height
+    right: 35px;
+    width: auto;
+    margin: 0;
+    z-index: 10;
   }
 
-  .player-battle,
-  .computer-battle {
-    width: calc(#{$battle-width} * 0.9);
-    height: calc(#{$battle-height} * 0.9);
-    padding: 12px;
+  .home-link {
+    padding: 0;
   }
 
-}
-
-@media (max-width: 1732px) {
-
-  .computer-card,
-  .player-card {
-    width: calc(#{$card-width} * 0.85);
-    height: calc(#{$card-height} * 0.85);
-    padding: 10px;
-  }
-
-  .player-battle,
-  .computer-battle {
-    width: calc(#{$battle-width} * 0.85);
-    height: calc(#{$battle-height} * 0.85);
-    padding: 10px;
-  }
-
-  .battle-sect img {
-    height: 220px;
-  }
-
-}
-
-@media (max-width: 1670px) {
-  main {
-    width: 1670px;
-    min-width: 1670px;
+  .section-parent {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    margin-top: -300px;
+    gap: 16px;
   }
 
   .computer-card,
   .player-card {
-    width: calc(#{$card-width} * 0.8);
-    height: calc(#{$card-height} * 0.8);
-    padding: 10px;
+    width: calc(#{$card-width} * 0.90);
+    height: calc(#{$card-height} * 0.90);
+    padding: 15px;
+  }
+
+  /* Move the 2 battle cards to the lower-left corner */
+  .battle-sect {
+    position: absolute;
+    bottom: 200px;
+    left: 100px;
+    margin: 0;
+    gap: 12px;
+    z-index: 1;
+
+    img {
+      height: 200px;
+    }
   }
 
   .player-battle,
@@ -391,11 +387,87 @@ nav {
     padding: 10px;
   }
 
-  .battle-sect img {
-    height: 200px;
+  /* Keep text-box & next-btn above the lower-left battle cards */
+  .text-box {
+    top: 18%;
+    left: 14%;
+    width: 240px;
+    font-size: 24px;
+    padding: 14px;
   }
 
+  .next-btn {
+    top: 34%;
+    left: 14%;
+    padding: 8px 44px;
+    font-size: 18px;
+  }
 }
+
+@media screen and (min-width: 933px) and (max-width: 2120px) {
+  .battle-sect {
+    flex-direction: column; // Stacks the 2 battle cards vertically
+    gap: 10px;
+    bottom: 100px;
+    left: 60px;
+
+    img {
+      height: 155px;
+    }
+  }
+
+  .player-battle,
+  .computer-battle {
+    width: calc(#{$battle-width} * 0.95);
+    height: calc(#{$battle-height} * 1.00);
+    padding: 8px;
+
+    img {
+      height: 93%;
+    }
+  }
+
+  /* Reclaim horizontal space now that battle cards are stacked */
+  .section-parent {
+    margin-left: 160px;
+    width: calc(100% - 160px);
+  }
+
+  /* Keep text-box & next-btn clear above the taller vertical stack */
+  .text-box {
+    top: 12%;
+    left: 11%;
+    width: 210px;
+    font-size: 20px;
+    padding: 10px;
+  }
+
+  .next-btn {
+    top: 24%;
+    left: 11%;
+    padding: 6px 36px;
+    font-size: 16px;
+  }
+}
+
+/* =========================================================
+   3. LOCK SIZE AT 1750px (933px to 1750px)
+   ========================================================= */
+@media screen and (min-width: 933px) and (max-width: 1750px) {
+
+  html,
+  body {
+    overflow-x: auto; // Allows horizontal scrolling instead of squishing
+  }
+
+  main {
+    width: 1750px;
+    min-width: 1750px;
+  }
+}
+
+
+
 
 
 @media screen and (max-width: 932px) {
@@ -462,7 +534,7 @@ nav {
 
   .battle-sect {
     position: absolute;
-    bottom: 12px;
+    bottom: 60px;
     left: 12px;
     width: auto;
     display: flex;
@@ -573,7 +645,7 @@ nav {
     justify-content: center;
     align-items: center;
     width: calc(#{$card-width} * 0.39) !important;
-    height: calc(#{$card-height} * 0.42) !important;
+    height: calc(#{$card-height} * 0.50) !important;
     padding: 3px;
     box-sizing: border-box;
   }
@@ -583,8 +655,8 @@ nav {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: calc(#{$battle-width} * 0.41) !important;
-    height: calc(#{$battle-height} * 0.38) !important;
+    width: calc(#{$battle-width} * 0.39) !important;
+    height: calc(#{$battle-height} * 0.43) !important;
     padding: 3px;
     box-sizing: border-box;
   }
@@ -636,4 +708,5 @@ nav {
     padding: 5px;
     font-size: 16px;
   }
+
 }
