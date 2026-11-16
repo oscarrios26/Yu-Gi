@@ -1,4 +1,3 @@
-import "./style.scss";
 
 interface CardImage {
   id: number;
@@ -34,14 +33,14 @@ const getLocalStorage = (): YuGiOhCard[] => {
 };
 
 function setToggleSelect() {
-  if (!getLocalStorage().length) {
-    select!.classList.add("hidden");
-  } else {
-    select!.classList.remove("hidden");
-  }
+  if (!select) return;
+  const hasCards = getLocalStorage().length > 0;
+  select.classList.toggle("hidden", !hasCards);
 }
 
 setToggleSelect();
+
+
 
 function getLocalStorageCards() {
   if (getLocalStorage().length) {
