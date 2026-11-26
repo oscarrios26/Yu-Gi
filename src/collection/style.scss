@@ -2,6 +2,7 @@ $primary-white: #ffffff76;
 $font-sans: Arial, Helvetica, sans-serif;
 $color-modal-bg: rgba(20, 20, 22, 0.75);
 $color-white: white;
+$bg-image: "https://wallpaper.dog/large/11025363.jpg";
 
 * {
   margin: 0;
@@ -12,8 +13,8 @@ $color-white: white;
 .container {
   min-width: 100vw;
   min-height: 100vh;
-  background-image: url("https://wallpaper.dog/large/11025363.jpg");
-  background-position: center;
+  background-image: url(#{$bg-image});
+  background-position: center top;
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-size: cover;
@@ -71,7 +72,6 @@ nav {
   cursor: pointer;
   background-color: white;
   z-index: 10;
-
 
   li {
     list-style: none;
@@ -148,8 +148,10 @@ select {
   width: 450px;
   padding: 1.3rem;
   height: 250px;
-  position: absolute;
-  top: 20%;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   background-color: $color-modal-bg;
   color: $color-white;
   border-radius: 15px;
@@ -170,9 +172,7 @@ select {
     &:hover {
       cursor: pointer;
     }
-
   }
-
 
   .modal-title {
     padding-bottom: 10px;
@@ -185,18 +185,59 @@ select {
   display: none;
 }
 
-@media (max-width: 932px) {
-  .modal {
-    width: 350px;
-    height: 200px;
+
+@media screen and (max-width: 1024px) {
+  .container {
+    background-attachment: scroll;
+    background-position: center top;
   }
 
-  .delete-btn,
-  .cancel-btn {
-    width: 250px;
-    padding: 3px;
-    margin: 5px;
-    font-size: 15px;
+  .search-container {
+    height: 210px;
+    padding-top: 25px;
+    max-width: 300px;
+  }
+
+  img {
+    width: 185px;
+    height: 235px;
+  }
+
+  .cards-sect {
+    gap: 12px;
+    padding: 0 20px 30px;
+    align-content: flex-start;
+  }
+
+  .modal {
+    width: 380px;
+    height: 220px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  nav {
+    .home-link {
+      font-size: 1.25rem;
+      padding-right: 16px;
+      margin-top: 12px;
+    }
+  }
+
+  .search-container {
+    height: 180px;
+    padding-top: 15px;
+    max-width: 260px;
+  }
+
+  .input-text {
+    font-size: 16px;
+    padding: 6px 12px;
+    margin-top: 20px;
+  }
+
+  .sort {
+    margin-bottom: 20px;
   }
 
   img {
@@ -205,14 +246,26 @@ select {
   }
 
   .cards-sect {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
     gap: 8px;
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-left: 10px;
+    padding-right: 10px;
     padding-bottom: 30px;
-    min-height: 600px;
+    min-height: 500px;
     align-content: flex-start;
+  }
+
+  .modal {
+    width: 90%;
+    max-width: 340px;
+    height: 200px;
+    padding: 1rem;
+
+    .delete-btn,
+    .cancel-btn {
+      width: 220px;
+      padding: 6px;
+      margin: 4px;
+      font-size: 15px;
+    }
   }
 }
