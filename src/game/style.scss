@@ -239,9 +239,9 @@ img {
 
 .start-btn,
 .start-home-btn {
-  width: 160px;
-  min-height: 40px;
+  width: 200px;
   font-size: 1rem;
+  padding: 2px 40px;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -349,31 +349,34 @@ nav {
 }
 
 @media screen and (min-width: 1367px) and (max-width: 2120px) {
-  .battle-sect {
+  .section-parent {
+    margin-left: 160px;
+    margin-top: -90px;
+    width: calc(100% - 160px);
+    display: flex;
     flex-direction: column;
-    gap: 10px;
-    bottom: 100px;
-    left: 60px;
+    align-items: center;
+    gap: 16px;
+  }
 
-    img {
-      height: 155px;
-    }
+  .battle-sect {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin: 0 auto;
   }
 
   .player-battle,
   .computer-battle {
-    width: calc(#{$battle-width} * 0.95);
-    height: calc(#{$battle-height} * 1.00);
+    width: calc(#{$battle-width} * 0.85);
+    height: calc(#{$battle-height} * 0.85);
     padding: 8px;
 
     img {
-      height: 93%;
+      height: 90%;
     }
-  }
-
-  .section-parent {
-    margin-left: 160px;
-    width: calc(100% - 160px);
   }
 
   .text-box {
@@ -391,6 +394,7 @@ nav {
     font-size: 16px;
   }
 }
+
 
 @media screen and (min-width: 1367px) and (max-width: 1750px) {
 
@@ -582,6 +586,15 @@ nav {
     top: 0;
     left: 0;
     transform: none;
+  }
+
+  .text-box {
+    top: 5%;
+  }
+
+  .next-btn {
+    top: 25%;
+    left: 10%;
   }
 }
 
