@@ -587,6 +587,15 @@ nav {
     left: 0;
     transform: none;
   }
+
+  .text-box {
+    top: 5%;
+  }
+
+  .next-btn {
+    top: 25%;
+    left: 10%;
+  }
 }
 
 @media screen and (max-width: 767px) and (orientation: portrait),
