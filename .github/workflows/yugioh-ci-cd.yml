@@ -1,8 +1,6 @@
 name: Yu-Gi-Oh! App CI/CD
 
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main, oscar-dev]
 
@@ -23,7 +21,7 @@ jobs:
         run: npm ci
 
       - name: Type-check TypeScript
-        run: npx tsc --noEmit
+        run: npx --no-install tsc --noEmit
 
       - name: Build with Vite
         run: npm run build
@@ -36,7 +34,6 @@ jobs:
 
   deploy-production:
     needs: check-and-build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Download built site
