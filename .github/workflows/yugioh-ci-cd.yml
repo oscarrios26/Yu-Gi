@@ -59,8 +59,13 @@ jobs:
         run: |
           TOKEN=$(printf '%s' "$NETLIFY_AUTH_TOKEN" | tr -d '[:space:]')
           SITE_ID=$(printf '%s' "$NETLIFY_SITE_ID" | tr -d '[:space:]')
+          API_HOST="https://netlify.com"
           HTTP_CODE=$(curl -s -o /tmp/site.json -w "%{http_code}" \
             -H "Authorization: Bearer $TOKEN" \
-            "https://netlify.com")
+            "https://${API_HOST}/api/v1/sites/${SITE_ID}")
           echo "Netlify API HTTP status: $HTTP_CODE"
+          if [ "$HTTP_CODE" != "200" ]; then
+            cat /tmp/site.json
+            echo ""
+          fi
           npx --yes netlify-cli deploy --prod --no-build --dir site-output --site "$SITE_ID" --auth "$TOKEN"
