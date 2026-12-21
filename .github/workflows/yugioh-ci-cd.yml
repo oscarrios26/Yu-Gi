@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, osc-dev]
+    branches: [main, oscar-dev]
 
 jobs:
   check-and-build:
