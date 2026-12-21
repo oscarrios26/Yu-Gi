@@ -7,6 +7,8 @@ on:
 jobs:
   check-and-build:
     runs-on: ubuntu-latest
+    outputs:
+      out-dir: ${{ steps.detect-outdir.outputs.dir }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -26,11 +28,18 @@ jobs:
       - name: Build with Vite
         run: npm run build
 
+      - name: Detect Vite output folder
+        id: detect-outdir
+        run: |
+          OUT_DIR=$(node -e "const fs = require('fs'); const cfg = fs.existsSync('vite.config.ts') ? fs.readFileSync('vite.config.ts', 'utf8') : fs.existsSync('vite.config.js') ? fs.readFileSync('vite.config.js', 'utf8') : ''; const m = cfg.match(/outDir\s*:\s*['\"]([^'\"]+)['\"]/); console.log(m ? m[1] : 'dist');")
+          echo "Detected output folder: $OUT_DIR"
+          echo "dir=$OUT_DIR" >> "$GITHUB_OUTPUT"
+
       - name: Upload built site
         uses: actions/upload-artifact@v6
         with:
           name: site-bundle
-          path: build
+          path: ${{ steps.detect-outdir.outputs.dir }}
           if-no-files-found: error
 
   deploy-production:
@@ -41,10 +50,10 @@ jobs:
         uses: actions/download-artifact@v6
         with:
           name: site-bundle
-          path: build
+          path: site-output
 
       - name: Deploy production to Netlify
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-        run: npx --yes netlify-cli deploy --prod --dir build
+        run: npx --yes netlify-cli deploy --prod --dir site-output
