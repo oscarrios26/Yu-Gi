@@ -1,71 +1,44 @@
-name: Yu-Gi-Oh! App CI/CD
+name: Yu-Gi-Oh CI/CD
 
 on:
   push:
-    branches: [main, oscar-dev]
+    branches:
+      - oscar-dev
+      - main
+  pull_request:
+    branches:
+      - oscar-dev
+      - main
 
 jobs:
-  check-and-build:
+  build-and-deploy:
     runs-on: ubuntu-latest
-    outputs:
-      out-dir: ${{ steps.detect-outdir.outputs.dir }}
+
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 20
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
       - name: Type-check TypeScript
-        run: npx --no-install tsc --noEmit
+        run: npx tsc --noEmit
 
-      - name: Build with Vite
+      - name: Build Vite app
         run: npm run build
 
-      - name: Detect Vite output folder
-        id: detect-outdir
-        run: |
-          OUT_DIR=$(node -e "const fs = require('fs'); const cfg = fs.existsSync('vite.config.ts') ? fs.readFileSync('vite.config.ts', 'utf8') : fs.existsSync('vite.config.js') ? fs.readFileSync('vite.config.js', 'utf8') : ''; const m = cfg.match(/outDir\s*:\s*['\"]([^'\"]+)['\"]/); console.log(m ? m[1] : 'dist');")
-          echo "Detected output folder: $OUT_DIR"
-          echo "dir=$OUT_DIR" >> "$GITHUB_OUTPUT"
-
-      - name: Upload built site
-        uses: actions/upload-artifact@v6
-        with:
-          name: site-bundle
-          path: ${{ steps.detect-outdir.outputs.dir }}
-          if-no-files-found: error
-
-  deploy-production:
-    needs: check-and-build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download built site
-        uses: actions/download-artifact@v6
-        with:
-          name: site-bundle
-          path: site-output
-
-      - name: Deploy production to Netlify
+      - name: Deploy to Netlify (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
         run: |
           TOKEN=$(printf '%s' "$NETLIFY_AUTH_TOKEN" | tr -d '[:space:]')
           SITE_ID=$(printf '%s' "$NETLIFY_SITE_ID" | tr -d '[:space:]')
-          API_HOST="https://netlify.com"
-          HTTP_CODE=$(curl -s -o /tmp/site.json -w "%{http_code}" \
-            -H "Authorization: Bearer $TOKEN" \
-            "https://${API_HOST}/api/v1/sites/${SITE_ID}")
-          echo "Netlify API HTTP status: $HTTP_CODE"
-          if [ "$HTTP_CODE" != "200" ]; then
-            cat /tmp/site.json
-            echo ""
-          fi
           npx --yes netlify-cli deploy --prod --no-build --dir site-output --site "$SITE_ID" --auth "$TOKEN"
