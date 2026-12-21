@@ -56,4 +56,10 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-        run: npx --yes netlify-cli deploy --prod --no-build --dir site-output --site "$NETLIFY_SITE_ID"
+        run: |
+          echo "Token length: ${#NETLIFY_AUTH_TOKEN}, Site ID length: ${#NETLIFY_SITE_ID}"
+          HTTP_CODE=$(curl -s -o /tmp/site.json -w "%{http_code}" \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            "https://netlify.com")
+          echo "Netlify API HTTP status: $HTTP_CODE"
+          npx --yes netlify-cli deploy --prod --no-build --dir site-output --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"
