@@ -596,6 +596,7 @@ nav {
     top: 25%;
     left: 10%;
   }
+
 }
 
 @media screen and (max-width: 767px) and (orientation: portrait),
@@ -665,7 +666,6 @@ screen and (max-width: 932px) and (orientation: landscape) {
     position: absolute;
     bottom: 12px;
     left: 12px;
-    width: auto;
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
@@ -675,9 +675,9 @@ screen and (max-width: 932px) and (orientation: landscape) {
     z-index: 4;
 
     img {
-      height: 94%;
-      width: auto;
-      object-fit: contain;
+      height: 90%;
+      width: 90%;
+      object-fit: fill;
     }
   }
 
@@ -781,6 +781,26 @@ screen and (max-width: 932px) and (orientation: landscape) {
     height: calc(#{$battle-height} * 0.38);
     padding: 3px;
   }
+
+  .battle-sect {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    z-index: 4;
+
+    img {
+      height: 95%;
+      width: 94%;
+      object-fit: fill;
+    }
+  }
+
 }
 
 @media screen and (max-width: 932px) and (orientation: landscape) {
@@ -811,11 +831,13 @@ screen and (max-width: 932px) and (orientation: landscape) {
   .computer-battle {
     width: calc(#{$battle-width} * 0.435);
     height: calc(#{$battle-height} * 0.405);
-    padding: 3px;
+    padding: 0px;
   }
 
   .text-box {
     padding: 5px;
     font-size: 15px;
   }
+
+
 }
