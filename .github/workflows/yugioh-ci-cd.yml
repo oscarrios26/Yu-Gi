@@ -3,7 +3,7 @@ name: Yu-Gi-Oh CI/CD
 on:
   push:
     branches:
-      - main
+      - osc-dev
   pull_request:
     branches:
       - main
