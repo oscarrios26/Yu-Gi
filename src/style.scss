@@ -1,5 +1,6 @@
 $bg-image: url('https://images6.alphacoders.com/499/499121.jpg');
 $font-stack: Arial, Helvetica, sans-serif;
+$tablet-breakpoint: 1366px;
 $mobile-breakpoint: 932px;
 
 * {
@@ -9,39 +10,84 @@ $mobile-breakpoint: 932px;
 }
 
 main {
-  height: 100vh;
-  min-height: 900px;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: $bg-image no-repeat center / cover;
+  background: $bg-image no-repeat center center / cover;
 }
 
 .btn-container {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 30px;
-
-  @media (max-width: $mobile-breakpoint) {
-    flex-direction: column;
-  }
 }
 
 .btn {
-  max-width: 200px;
-  min-width: 5px;
   font-family: $font-stack;
   font-weight: 550;
-  padding: 2px 45px;
+  padding: 2px 55px;
   font-size: 25px;
-  border-radius: 5px;
+  border-radius: 6px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 
   &:hover {
     cursor: pointer;
     text-decoration: underline;
   }
+}
 
-  @media (max-width: $mobile-breakpoint) {
+@media screen and (min-width: 933px) and (max-width: $tablet-breakpoint) {
+  main {
+    height: 100dvh;
+    min-height: 100dvh;
+    background-position: center top;
+  }
+
+  .btn-container {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .btn {
+    padding: 2px 55px;
+    font-size: 22px;
+  }
+}
+
+@media screen and (max-width: $mobile-breakpoint) {
+  main {
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 20px;
+  }
+
+  .btn-container {
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+  }
+
+  .btn {
+    width: 200px;
+    padding: 2px 55px;
     font-size: 20px;
+  }
+}
+
+@media screen and (max-width: $mobile-breakpoint) and (orientation: landscape) {
+  .btn-container {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .btn {
+    padding: 10px 28px;
+    font-size: 18px;
   }
 }

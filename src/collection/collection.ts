@@ -1,5 +1,3 @@
-import "./style.scss";
-
 interface CardImage {
   id: number;
   image_url: string;
@@ -12,8 +10,8 @@ interface YuGiOhCard {
   name: string;
   type: string;
   desc: string;
-  atk?: number;
-  def?: number;
+  atk?: number | null;
+  def?: number | null;
   race: string;
   card_images: CardImage[];
 }
@@ -28,22 +26,23 @@ const overlay = document.querySelector<HTMLElement>(".overlay");
 const deleteButton = document.querySelector<HTMLButtonElement>(".delete-btn");
 const cancelButton = document.querySelector<HTMLButtonElement>(".cancel-btn");
 
+let allCards: YuGiOhCard[] = [];
+let isLoading = true;
+
 const getLocalStorage = (): YuGiOhCard[] => {
   const data = localStorage.getItem("myCard");
   return data ? JSON.parse(data) : [];
 };
 
-function setToggleSelect(): void {
-  if (!getLocalStorage().length) {
-    select!.classList.add("hidden");
-  } else {
-    select!.classList.remove("hidden");
-  }
+function setToggleSelect() {
+  if (!select) return;
+  const hasCards = getLocalStorage().length > 0;
+  select.classList.toggle("hidden", !hasCards);
 }
 
 setToggleSelect();
 
-function getLocalStorageCards(): void {
+function getLocalStorageCards() {
   if (getLocalStorage().length) {
     const parseCards = getLocalStorage();
     parseCards.forEach((card) => {
@@ -66,33 +65,38 @@ window.document.addEventListener("click", (e: Event) => {
   }
 });
 
-function getCards(cards: YuGiOhCard[]): void {
-  textBox?.addEventListener("keyup", (e: Event) => {
-    const target = e.target as HTMLInputElement;
-    const userInput = target.value.toLowerCase();
+function renderAutocomplete() {
+  if (!textBox || !autoComplete) return;
+  const userInput = textBox.value.trim().toLowerCase();
 
-    if (!autoComplete) return;
+  if (!userInput) {
+    autoComplete.classList.remove("active");
+    autoComplete.innerHTML = "";
+    return;
+  }
 
-    if (userInput) {
-      const filteredNames = cards
-        .filter((card) => card.name.toLowerCase().startsWith(userInput))
-        .map((card) => `<li>${card.name}</li>`)
-        .join("");
+  if (isLoading) {
+    autoComplete.innerHTML = `<li class="loading-item">Loading...</li>`;
+    autoComplete.classList.add("active");
+    return;
+  }
 
-      autoComplete.innerHTML = filteredNames;
-      autoComplete.classList.add("active");
-      setLocalStorage(cards);
-    } else {
-      autoComplete.classList.remove("active");
-      autoComplete.innerHTML = "";
-    }
-  });
+  const filteredNames = allCards
+    .filter((card) => card.name.toLowerCase().startsWith(userInput))
+    .map((card) => `<li>${card.name}</li>`)
+    .join("");
+
+  autoComplete.innerHTML = filteredNames;
+  autoComplete.classList.add("active");
+  setLocalStorage(allCards);
 }
 
 
-function setLocalStorage(cards: YuGiOhCard[]): void {
+textBox?.addEventListener("keyup", renderAutocomplete);
+
+function setLocalStorage(cards: YuGiOhCard[]) {
   const cardArray: YuGiOhCard[] = [];
-  const list = document.querySelectorAll<HTMLLIElement>(".autocomplete li");
+  const list = document.querySelectorAll<HTMLLIElement>(".autocomplete li:not(.loading-item)");
   list.forEach((li) => {
     li.addEventListener("click", (e: Event) => {
       const target = e.target as HTMLLIElement;
@@ -124,12 +128,12 @@ function setLocalStorage(cards: YuGiOhCard[]): void {
   });
 }
 
-const closeModal = (): void => {
+const closeModal = () => {
   modal?.classList.add("hidden");
   overlay?.classList.add("hidden");
 };
 
-function deleteCard(): void {
+function deleteCard() {
   const currentCards = document.querySelectorAll<HTMLImageElement>(".cards-sect > img");
   currentCards.forEach((card) => {
     card.addEventListener("click", () => {
@@ -154,7 +158,7 @@ function deleteCard(): void {
 }
 deleteCard();
 
-function sortCards(sortedCard?: YuGiOhCard[]): void {
+function sortCards(sortedCard?: YuGiOhCard[]) {
   const cards = document.querySelectorAll(".cards-sect img");
   cards.forEach((e) => e.remove());
   sortedCard?.forEach((e) => {
@@ -165,64 +169,43 @@ function sortCards(sortedCard?: YuGiOhCard[]): void {
   deleteCard();
 }
 
-
 const AZ = (arr: YuGiOhCard[]): YuGiOhCard[] => arr.sort((a, b) => a.name.localeCompare(b.name));
-
 const ZA = (arr: YuGiOhCard[]): YuGiOhCard[] => arr.sort((a, b) => b.name.localeCompare(a.name));
-
 const ascending = (arr: YuGiOhCard[]): YuGiOhCard[] =>
   [...arr].sort((a, b) => (a.atk ?? 0) - (b.atk ?? 0));
-
 const descending = (arr: YuGiOhCard[]): YuGiOhCard[] =>
   [...arr].sort((a, b) => (b.atk ?? 0) - (a.atk ?? 0));
-
 
 select!.addEventListener("change", (e) => {
   const target = e.target as HTMLSelectElement;
   const parseCards = getLocalStorage();
   switch (target.value) {
     case "name-ascending":
-      const sortedAZ = AZ(parseCards);
-      sortCards(sortedAZ);
+      sortCards(AZ(parseCards));
       break;
     case "name-descending":
-      const sortedZA = ZA(parseCards);
-      sortCards(sortedZA);
+      sortCards(ZA(parseCards));
       break;
     case "spell-card":
-      const spellCards = parseCards.filter((card) => {
-        return card.type === "Spell Card";
-      });
-      const spellAZ = AZ(spellCards);
-      sortCards(spellAZ);
+      sortCards(AZ(parseCards.filter((card) => card.type === "Spell Card")));
       break;
     case "trap-card":
-      const trapCards = parseCards.filter((card) => {
-        return card.type === "Trap Card";
-      });
-      const trapAZ = AZ(trapCards);
-      sortCards(trapAZ);
+      sortCards(AZ(parseCards.filter((card) => card.type === "Trap Card")));
       break;
-    case "atk-ascending":
-      let monsterCardAsc = parseCards.filter((card) => {
-        return card.type !== "Trap Card";
-      });
-      monsterCardAsc = monsterCardAsc.filter((card) => {
-        return card.type !== "Spell Card";
-      });
-      const monsterAsc = ascending(monsterCardAsc);
-      sortCards(monsterAsc);
+    case "atk-ascending": {
+      const monsterCardAsc = parseCards.filter(
+        (card) => card.type !== "Trap Card" && card.type !== "Spell Card"
+      );
+      sortCards(ascending(monsterCardAsc));
       break;
-    case "atk-descending":
-      let monsterCardDesc = parseCards.filter((card) => {
-        return card.type !== "Trap Card";
-      });
-      monsterCardDesc = monsterCardDesc.filter((card) => {
-        return card.type !== "Spell Card";
-      });
-      const monsterDesc = descending(monsterCardDesc);
-      sortCards(monsterDesc);
+    }
+    case "atk-descending": {
+      const monsterCardDesc = parseCards.filter(
+        (card) => card.type !== "Trap Card" && card.type !== "Spell Card"
+      );
+      sortCards(descending(monsterCardDesc));
       break;
+    }
     case "default":
       sortCards(parseCards);
       deleteCard();
@@ -235,21 +218,28 @@ declare const axios: {
 };
 
 async function fetchCards(): Promise<void> {
+  isLoading = true;
   try {
     const res = await axios.get<YuGiOhCard[]>("https://db.ygoprodeck.com/api/v7/cardinfo.php");
-    getCards(res.data.data);
+    allCards = res.data.data;
+    isLoading = false;
+
+    if (textBox?.value.trim()) {
+      renderAutocomplete();
+    }
   } catch (error) {
-    const parentElement = document.querySelector<HTMLElement>('.container');
+    isLoading = false;
+    const parentElement = document.querySelector<HTMLElement>(".container");
     const errorHeading = document.querySelector<HTMLHeadingElement>(".error-div > h1");
     const errorText = document.querySelector<HTMLParagraphElement>(".error-div > p");
 
     if (parentElement) {
-      const childrenToSelect = parentElement.querySelectorAll<HTMLElement>(':not(.error-div)');
-      childrenToSelect.forEach(node => node.innerText = '');
+      const childrenToSelect = parentElement.querySelectorAll<HTMLElement>(":not(.error-div)");
+      childrenToSelect.forEach((node) => (node.innerText = ""));
     }
 
-    if (errorHeading) errorHeading.innerText = '500 - Server Error';
-    if (errorText) errorText.innerText = 'Sorry please try again later.';
+    if (errorHeading) errorHeading.innerText = "500 - Server Error";
+    if (errorText) errorText.innerText = "Sorry please try again later.";
   }
 }
 fetchCards();
