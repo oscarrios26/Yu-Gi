@@ -1,0 +1,52 @@
+name: Yu-Gi-Oh CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check TypeScript
+        run: npx tsc --noEmit
+
+      - name: Build Vite app
+        run: npm run build
+
+      - name: Deploy production to Netlify (main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          TOKEN=$(printf '%s' "$NETLIFY_AUTH_TOKEN" | tr -d '[:space:]')
+          SITE_ID=$(printf '%s' "$NETLIFY_SITE_ID" | tr -d '[:space:]')
+          npx --yes netlify-cli deploy --prod --no-build --dir site-output --site "$SITE_ID" --auth "$TOKEN"
+
+      - name: Deploy preview to Netlify (osc-dev and pull requests)
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/osc-dev'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          TOKEN=$(printf '%s' "$NETLIFY_AUTH_TOKEN" | tr -d '[:space:]')
+          SITE_ID=$(printf '%s' "$NETLIFY_SITE_ID" | tr -d '[:space:]')
+          npx --yes netlify-cli deploy --no-build --dir site-output --site "$SITE_ID" --auth "$TOKEN"
