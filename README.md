@@ -1,4 +1,4 @@
-Yu-Gi-Oh! Card Collector & Battle Game
+**Yu-Gi-Oh! Card Collector & Battle Game**
 
 An interactive, responsive multi-page web application deployed on Netlify that combines a Dynamic Card Battle Game with a Card Collection Manager powered by the YGOPRODeck API and browser localStorage.
 
