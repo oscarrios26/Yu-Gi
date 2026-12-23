@@ -1,20 +1,18 @@
 # **Yu-Gi-Oh! Card Collector & Battle Game**
 
-> An interactive, responsive multi-page web application deployed on **Netlify** that combines a **Dynamic Card Battle Game** with a **Card Collection Manager** powered by the YGOPRODeck API and browser `localStorage`.
+> An interactive, responsive multi-page web application built with **TypeScript** and deployed on **Netlify** that combines a **Dynamic Card Battle Game** with a **Card Collection Manager** powered by the YGOPRODeck API and browser `localStorage`.
 
 ## **Live Demo & Deployment**
 
-* **Live Application:** <a href="https://yu-gi-battle.netlify.app/" target="_blank" rel="noopener noreferrer">yu-gi-battle.netlify.app</a>
-* **Repository:** <a href="https://github.com/oscarrios26/Yu-Gi" target="_blank" rel="noopener noreferrer">github.com/oscarrios26/Yu-Gi</a>
+* **Live Application:** [yu-gi-battle.netlify.app](https://netlify.app)
+* **Repository:** [github.com/oscarrios26/Yu-Gi](https://github.com)
+* **Hosting & CI/CD:** Deployed on **Netlify** with automated builds and production deploys powered by **GitHub Actions**.
 
 ## **Screenshots**
 
 | Dynamic Card Battle Game | Card Collection Manager |
 | :---: | :---: |
-| <img src="https://github.com/user-attachments/assets/83eda57f-1f60-4a70-afdf-79e0762e704e" alt="Dynamic Card Battle Game" width="250" /> | <img src="https://github.com/user-attachments/assets/c753324b-e718-4a3c-acef-411893094a6c" alt="Card Collection Manager" width="250" /> |
-
-
-* **Hosting & CI/CD:** Deployed on **Netlify** with automated builds and production deploys powered by **GitHub Actions**.
+| <img src="https://github.com" alt="Dynamic Card Battle Game" width="250" /> | <img src="https://github.com" alt="Card Collection Manager" width="250" /> |
 
 ## **Core Features**
 
@@ -30,12 +28,13 @@
   * **Modal-Confirmed Deletion:** Click any saved card to remove it from both the UI and `localStorage` through a confirmation modal.
 
 * **Cross-Device & Deployment Highlights**
+  * **Type-Safe Architecture:** Built with TypeScript interfaces for API card payloads, stats, and DOM state management.
   * **Responsive Design:** Custom SCSS layouts and media queries optimized for desktop monitors, tablets (iPad), and mobile phones in both portrait and landscape orientations.
   * **Automated CI/CD:** Configured with GitHub Actions to build and deploy updates directly to Netlify.
 
 ## **Tech Stack**
 
-* **Frontend:** JavaScript (ES6+), HTML5, SCSS / CSS3
+* **Frontend:** TypeScript, JavaScript (ES6+), HTML5, SCSS / CSS3
 * **Build Tool:** Vite (Multi-Page Rollup Configuration)
 * **API:** YGOPRODeck API (v7)
 * **Storage:** Browser `localStorage`
@@ -54,7 +53,7 @@
 
 > This project is hosted on **Netlify** and uses **GitHub Actions** to automate the build and deployment pipeline:
 
-* **Automated Builds:** Pushing code to the repository triggers a GitHub Actions workflow that installs dependencies via `npm ci` and generates a production bundle with Vite (`npm run build`).
+* **Automated Builds:** Pushing code to the repository triggers a GitHub Actions workflow that installs dependencies via `npm ci`, compiles TypeScript, and generates a production bundle with Vite (`npm run build`).
 * **Automated Production Deploys:** Once the build succeeds, the workflow automatically deploys the production bundle to **Netlify** via `netlify-cli` using encrypted repository secrets.
 
 ## **Project Structure**
@@ -63,11 +62,12 @@
   * `index.html` — Main landing entry point
   * `game.html` — Dynamic Card Battle Game page
   * `collection.html` — Card Collection Manager page
+  * `tsconfig.json` — TypeScript compiler configuration
   * `vite.config.js` — Multi-page Vite configuration
   * `package.json` — Project scripts and dependencies
 * **Source & Automation**
   * `.github/workflows/` — GitHub Actions CI/CD deployment pipeline
-  * `src/` — JavaScript game & collection logic, API services, and SCSS stylesheets
+  * `src/` — TypeScript game & collection logic, API interfaces, and SCSS stylesheets
 
 ## **Future Improvements**
 
@@ -75,8 +75,5 @@
 * Expand battle mode to include Effect Monsters, Spell cards, and Trap cards.
 * Add sound effects and card battle animations.
 
-## **Acknowledgments**
 
-* Card data and imagery provided by the YGOPRODeck API.
-* Yu-Gi-Oh! and all related properties are trademarks of Konami Digital Entertainment.
 
