@@ -1,68 +1,74 @@
-Yu-Gi-Oh! Card Collector & Battle Game
+# **Yu-Gi-Oh! Card Collector & Battle Game**
 
-An interactive, responsive multi-page web application deployed on Netlify that combines a Dynamic Card Battle Game with a Card Collection Manager powered by the YGOPRODeck API and browser localStorage.
+> An interactive, responsive multi-page web application deployed on **Netlify** that combines a **Dynamic Card Battle Game** with a **Card Collection Manager** powered by the YGOPRODeck API and browser `localStorage`.
 
-Live Demo & Deployment
+## **Live Demo & Deployment**
 
-• Live Application: yu-gi-battle.netlify.app
-• Repository: github.com/oscarrios26/Yu-Gi
-• Hosting & CI/CD: Deployed on Netlify with automated builds and production deploys powered by GitHub Actions.
+* **Live Application:** [yu-gi-battle.netlify.app](https://netlify.app)
+* **Repository:** [https://github.com](https://github.com)
+* **Hosting & CI/CD:** Deployed on **Netlify** with automated builds and production deploys powered by **GitHub Actions**.
 
-Core Features
+## **Core Features**
 
-• 1. Dynamic Card Battle Game
-	• Turn-Based AI Duels: Draw Normal Monster cards from the API pool (type=Normal Monster, atk>=10, def>=10) and battle against a computer opponent.
-	• Real-Time Combat & Life Points: Calculates Attack vs. Defense stats, updates player and opponent Life Points dynamically, and displays contextual battle commentary.
-	• Interactive Modals & Controls: Features round-by-round state management, card click locking during opponent turns, and win/loss result modals.
-• 2. Card Collection Manager
-	• Live Search & Autocomplete: Search for official Yu-Gi-Oh! cards in real time with an autocomplete dropdown and loading state indicator.
-	• Persistent localStorage Saving: Add cards to your personal collection stored in browser localStorage so your cards remain saved across sessions.
-	• Multi-Option Sorting: Sort your saved collection alphabetically by name (A–Z / Z–A) or by Attack (ATK) points (ascending/descending), with automatic filtering for Spell and Trap cards.
-	• Modal-Confirmed Deletion: Click any saved card to remove it from both the UI and localStorage through a confirmation modal.
-• Cross-Device & Deployment Highlights
-	• Responsive Design: Custom SCSS layouts and media queries optimized for desktop monitors, tablets (iPad), and mobile phones in both portrait and landscape orientations.
-	• Automated CI/CD: Configured with GitHub Actions to build and deploy updates directly to Netlify.
+* **1. Dynamic Card Battle Game**
+  * **Turn-Based AI Duels:** Draw Normal Monster cards from the API pool (`type=Normal Monster`, `atk>=10`, `def>=10`) and battle against a computer opponent.
+  * **Real-Time Combat & Life Points:** Calculates Attack vs. Defense stats, updates player and opponent Life Points dynamically, and displays contextual battle commentary.
+  * **Interactive Modals & Controls:** Features round-by-round state management, card click locking during opponent turns, and win/loss result modals.
 
-Tech Stack
+* **2. Card Collection Manager**
+  * **Live Search & Autocomplete:** Search for official Yu-Gi-Oh! cards in real time with an autocomplete dropdown and loading state indicator.
+  * **Persistent `localStorage` Saving:** Add cards to your personal collection stored in browser `localStorage` so your cards remain saved across sessions.
+  * **Multi-Option Sorting:** Sort your saved collection alphabetically by name (A–Z / Z–A) or by Attack (ATK) points (ascending/descending), with automatic filtering for Spell and Trap cards.
+  * **Modal-Confirmed Deletion:** Click any saved card to remove it from both the UI and `localStorage` through a confirmation modal.
 
-• Frontend: JavaScript (ES6+), HTML5, SCSS / CSS3
-• Build Tool: Vite (Multi-Page Rollup Configuration)
-• API: YGOPRODeck API (v7)
-• Storage: Browser localStorage
-• Hosting & CI/CD: Netlify, GitHub Actions
+* **Cross-Device & Deployment Highlights**
+  * **Responsive Design:** Custom SCSS layouts and media queries optimized for desktop monitors, tablets (iPad), and mobile phones in both portrait and landscape orientations.
+  * **Automated CI/CD:** Configured with GitHub Actions to build and deploy updates directly to Netlify.
 
-API Integration
+## **Tech Stack**
 
-This application fetches Normal Monster card data (including ATK/DEF stats, levels, attributes, and card artwork) from the YGOPRODeck v7 API using filtered query parameters:
-GET https://db.ygoprodeck.com/api/v7/cardinfo.php?type=Normal%20Monster&def=gte10&atk=gte10
-• type=Normal Monster: Ensures retrieved cards are battle-capable Normal Monsters.
-• atk=gte10 & def=gte10: Filters out cards without valid battle stats (ATK >= 10 and DEF >= 10).
+* **Frontend:** JavaScript (ES6+), HTML5, SCSS / CSS3
+* **Build Tool:** Vite (Multi-Page Rollup Configuration)
+* **API:** YGOPRODeck API (v7)
+* **Storage:** Browser `localStorage`
+* **Hosting & CI/CD:** Netlify, GitHub Actions
 
-CI/CD & Netlify Deployment
+## **API Integration**
 
-This project is hosted on Netlify and uses GitHub Actions to automate the build and deployment pipeline:
-• Automated Builds: Pushing code to the repository triggers a GitHub Actions workflow that installs dependencies via npm ci and generates a production bundle with Vite (npm run build).
-• Automated Production Deploys: Once the build succeeds, the workflow automatically deploys the production bundle to Netlify via netlify-cli using encrypted repository secrets.
+> This application fetches Normal Monster card data (including ATK/DEF stats, levels, attributes, and card artwork) from the **YGOPRODeck v7 API** using filtered query parameters:
+>
+> `GET https://ygoprodeck.com`
 
-Project Structure
+* **`type=Normal Monster`**: Ensures retrieved cards are battle-capable Normal Monsters.
+* **`atk=gte10` & `def=gte10`**: Filters out cards without valid battle stats (`ATK >= 10` and `DEF >= 10`).
 
-• Root & Configuration
-	• index.html — Main landing entry point
-	• game.html — Dynamic Card Battle Game page
-	• collection.html — Card Collection Manager page
-	• vite.config.js — Multi-page Vite configuration
-	• package.json — Project scripts and dependencies
-• Source & Automation
-	• .github/workflows/ — GitHub Actions CI/CD deployment pipeline
-	• src/ — JavaScript game & collection logic, API services, and SCSS stylesheets
+## **CI/CD & Netlify Deployment**
 
-Future Improvements
+> This project is hosted on **Netlify** and uses **GitHub Actions** to automate the build and deployment pipeline:
 
-• Allow players to battle using the custom decks they build in the Collection Manager.
-• Expand battle mode to include Effect Monsters, Spell cards, and Trap cards.
-• Add sound effects and card battle animations.
+* **Automated Builds:** Pushing code to the repository triggers a GitHub Actions workflow that installs dependencies via `npm ci` and generates a production bundle with Vite (`npm run build`).
+* **Automated Production Deploys:** Once the build succeeds, the workflow automatically deploys the production bundle to **Netlify** via `netlify-cli` using encrypted repository secrets.
 
-Acknowledgments
+## **Project Structure**
 
-• Card data and imagery provided by the YGOPRODeck API.
-• Yu-Gi-Oh! and all related properties are trademarks of Konami Digital Entertainment.
+* **Root & Configuration**
+  * `index.html` — Main landing entry point
+  * `game.html` — Dynamic Card Battle Game page
+  * `collection.html` — Card Collection Manager page
+  * `vite.config.js` — Multi-page Vite configuration
+  * `package.json` — Project scripts and dependencies
+* **Source & Automation**
+  * `.github/workflows/` — GitHub Actions CI/CD deployment pipeline
+  * `src/` — JavaScript game & collection logic, API services, and SCSS stylesheets
+
+## **Future Improvements**
+
+* Allow players to battle using the custom decks they build in the Collection Manager.
+* Expand battle mode to include Effect Monsters, Spell cards, and Trap cards.
+* Add sound effects and card battle animations.
+
+## **Acknowledgments**
+
+* Card data and imagery provided by the YGOPRODeck API.
+* Yu-Gi-Oh! and all related properties are trademarks of Konami Digital Entertainment.
+
