@@ -36,13 +36,14 @@
 
 * **Frontend:** TypeScript, JavaScript (ES6+), HTML5, SCSS / CSS3
 * **Build Tool:** Vite (Multi-Page Rollup Configuration)
-* **API:** YGOPRODeck API (v7)
+* **API & HTTP Client:** YGOPRODeck API (v7), Axios
 * **Storage:** Browser `localStorage`
 * **Hosting & CI/CD:** Netlify, GitHub Actions
 
 ## **API Integration**
 
-> This application fetches Normal Monster card data (including ATK/DEF stats, levels, attributes, and card artwork) from the **YGOPRODeck v7 API** using filtered query parameters:
+> This application uses **Axios** with TypeScript interfaces to fetch Normal Monster card data (including ATK/DEF stats, levels, attributes, and card artwork) from the **YGOPRODeck v7 API** using filtered query parameters:
+
 >
 > `GET https://ygoprodeck.com`
 
