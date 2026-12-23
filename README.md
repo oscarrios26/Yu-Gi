@@ -10,24 +10,18 @@ Live Demo & Deployment
 
 Core Features
 
-
-1. Dynamic Card Battle Game
-
-• Turn-Based AI Duels: Draw Normal Monster cards from the API pool (type=Normal Monster, atk>=10, def>=10) and battle against a computer opponent.
-• Real-Time Combat & Life Points: Calculates Attack vs. Defense stats, updates player and opponent Life Points dynamically, and displays contextual battle commentary.
-• Interactive Modals & Controls: Features round-by-round state management, card click locking during opponent turns, and win/loss result modals.
-
-2. Card Collection Manager
-
-• Live Search & Autocomplete: Search for official Yu-Gi-Oh! cards in real time with an autocomplete dropdown and loading state indicator.
-• Persistent localStorage Saving: Add cards to your personal collection stored in browser localStorage so your cards remain saved across sessions.
-• Multi-Option Sorting: Sort your saved collection alphabetically by name (A–Z / Z–A) or by Attack (ATK) points (ascending/descending), with automatic filtering for Spell and Trap cards.
-• Modal-Confirmed Deletion: Click any saved card to remove it from both the UI and localStorage through a confirmation modal.
-
-Cross-Device & Deployment Highlights
-
-• Responsive Design: Custom SCSS layouts and media queries optimized for desktop monitors, tablets (iPad), and mobile phones in both portrait and landscape orientations.
-• Automated CI/CD: Configured with GitHub Actions to build and deploy updates directly to Netlify.
+• 1. Dynamic Card Battle Game
+	• Turn-Based AI Duels: Draw Normal Monster cards from the API pool (type=Normal Monster, atk>=10, def>=10) and battle against a computer opponent.
+	• Real-Time Combat & Life Points: Calculates Attack vs. Defense stats, updates player and opponent Life Points dynamically, and displays contextual battle commentary.
+	• Interactive Modals & Controls: Features round-by-round state management, card click locking during opponent turns, and win/loss result modals.
+• 2. Card Collection Manager
+	• Live Search & Autocomplete: Search for official Yu-Gi-Oh! cards in real time with an autocomplete dropdown and loading state indicator.
+	• Persistent localStorage Saving: Add cards to your personal collection stored in browser localStorage so your cards remain saved across sessions.
+	• Multi-Option Sorting: Sort your saved collection alphabetically by name (A–Z / Z–A) or by Attack (ATK) points (ascending/descending), with automatic filtering for Spell and Trap cards.
+	• Modal-Confirmed Deletion: Click any saved card to remove it from both the UI and localStorage through a confirmation modal.
+• Cross-Device & Deployment Highlights
+	• Responsive Design: Custom SCSS layouts and media queries optimized for desktop monitors, tablets (iPad), and mobile phones in both portrait and landscape orientations.
+	• Automated CI/CD: Configured with GitHub Actions to build and deploy updates directly to Netlify.
 
 Tech Stack
 
@@ -52,13 +46,15 @@ This project is hosted on Netlify and uses GitHub Actions to automate the build 
 
 Project Structure
 
-• .github/workflows/ — GitHub Actions CI/CD deployment pipeline
-• src/ — JavaScript game & collection logic, API services, and SCSS stylesheets
-• index.html — Main landing entry point
-• game.html — Dynamic Card Battle Game page
-• collection.html — Card Collection Manager page
-• vite.config.js — Multi-page Vite configuration
-• package.json — Project scripts and dependencies
+• Root & Configuration
+	• index.html — Main landing entry point
+	• game.html — Dynamic Card Battle Game page
+	• collection.html — Card Collection Manager page
+	• vite.config.js — Multi-page Vite configuration
+	• package.json — Project scripts and dependencies
+• Source & Automation
+	• .github/workflows/ — GitHub Actions CI/CD deployment pipeline
+	• src/ — JavaScript game & collection logic, API services, and SCSS stylesheets
 
 Future Improvements
 
