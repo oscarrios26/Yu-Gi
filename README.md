@@ -6,6 +6,7 @@
 
 * **Live Application:** <a href="https://yu-gi-battle.netlify.app/" target="_blank" rel="noopener noreferrer">yu-gi-battle.netlify.app</a>
 * **Repository:** <a href="https://github.com/oscarrios26/Yu-Gi" target="_blank" rel="noopener noreferrer">github.com/oscarrios26/Yu-Gi</a>
+
 * **Hosting & CI/CD:** Deployed on **Netlify** with automated builds and production deploys powered by **GitHub Actions**.
 
 ## **Core Features**
