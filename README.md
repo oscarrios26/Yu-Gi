@@ -4,8 +4,8 @@ An interactive, responsive multi-page web application deployed on Netlify that c
 
 Live Demo & Deployment
 
-• Live Application: [https://yu-gi-battle.netlify.app/]
-• Repository: [https://github.com/oscarrios26/Yu-Gi.git]
+• Live Application: https://yu-gi-battle.netlify.app/
+• Repository: https://github.com/oscarrios26/Yu-Gi.git
 • Hosting & CI/CD: Deployed on Netlify with automated builds and production deploys powered by GitHub Actions.
 
 Core Features
@@ -49,7 +49,7 @@ CI/CD & Netlify Deployment
 
 This project is hosted on Netlify and uses GitHub Actions to automate the build and deployment pipeline:
 • Automated Builds: Pushing code to the repository triggers a GitHub Actions workflow that installs dependencies via npm ci and generates a production bundle with Vite (npm run build).
-• Automated Production Deploys: Once the build succeeds, the workflow automatically deploys the production bundle to Netlify via netlify-cli using encrypted repository secrets (NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID).
+• Automated Production Deploys: Once the build succeeds, the workflow automatically deploys the production bundle to Netlify via netlify-cli using encrypted repository secrets.
 
 Project Structure
 
