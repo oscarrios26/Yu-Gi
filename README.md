@@ -13,7 +13,7 @@
 ## **Screenshots**
 
 
-| Title / Start Screen | Dynamic Card Battle Game | Card Collection Manager |
+| Start Screen | Dynamic Card Battle Game | Card Collection Manager |
 | :---: | :---: | :---: |
 | <img width="250" alt="Yu-Gi 4" src="https://github.com/user-attachments/assets/2118f14e-1840-444c-9ed8-11b2124e1136" /> | <img width="250" alt="Dynamic Card Battle Game" src="https://github.com/user-attachments/assets/e2d9d724-9501-4f10-9b91-7c813718ee8b" /> | <img width="250" alt="Card Collection Manager" src="https://github.com/user-attachments/assets/8a283f34-4cb4-4e4b-80c2-6d184b67848f" /> |
 
