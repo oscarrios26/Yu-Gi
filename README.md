@@ -11,9 +11,8 @@
 
 | Dynamic Card Battle Game | Card Collection Manager |
 | :---: | :---: |
-| <img src="<img width="642" height="1172" alt="Yu-Gi 3" src="https://github.com/user-attachments/assets/83eda57f-1f60-4a70-afdf-79e0762e704e" />
-" width="250" /> | <img src="<img width="642" height="1233" alt="Yu-Gi 2" src="https://github.com/user-attachments/assets/c753324b-e718-4a3c-acef-411893094a6c" />
-" width="250" /> |
+| <img src="https://github.com/user-attachments/assets/83eda57f-1f60-4a70-afdf-79e0762e704e" alt="Dynamic Card Battle Game" width="250" /> | <img src="https://github.com/user-attachments/assets/c753324b-e718-4a3c-acef-411893094a6c" alt="Card Collection Manager" width="250" /> |
+
 
 * **Hosting & CI/CD:** Deployed on **Netlify** with automated builds and production deploys powered by **GitHub Actions**.
 
