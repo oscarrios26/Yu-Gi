@@ -1,4 +1,4 @@
-# **Yu-Gi-Oh! Card Collector & Battle Game**
+# **Yu-Gi-Oh!**
 
 > An interactive, responsive multi-page web application built with **TypeScript** and deployed on **Netlify** that combines a **Dynamic Card Battle Game** with a **Card Collection Manager** powered by the YGOPRODeck API and browser `localStorage`.
 
@@ -39,7 +39,7 @@
 
 * **Frontend:** TypeScript, JavaScript (ES6+), HTML5, SCSS / CSS3
 * **Build Tool:** Vite (Multi-Page Rollup Configuration)
-* **API & HTTP Client:** YGOPRODeck API (v7), Axios
+* **API & HTTP Client:** YGOPRODeck API, Axios
 * **Storage:** Browser `localStorage`
 * **Hosting & CI/CD:** Netlify, GitHub Actions
 
