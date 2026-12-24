@@ -63,13 +63,14 @@
 
 ## **Project Structure**
 
-* **Root & Configuration**
-  * `index.html` — Main landing entry point
-  * `game.html` — Dynamic Card Battle Game page
-  * `collection.html` — Card Collection Manager page
-  * `tsconfig.json` — TypeScript compiler configuration
-  * `vite.config.js` — Multi-page Vite configuration
-  * `package.json` — Project scripts and dependencies
+### Root & Configuration
+* `index.html` — Main landing entry point
+* `game/index.html` — Dynamic Card Battle Game page
+* `collection/index.html` — Card Collection Manager page
+* `netlify.toml` — Netlify build and deployment configuration
+* `tsconfig.json` — TypeScript compiler configuration
+* `vite.config.js` — Multi-page Vite configuration
+* `package.json` — Project scripts and dependencies
 * **Source & Automation**
   * `.github/workflows/` — GitHub Actions CI/CD deployment pipeline
   * `src/` — TypeScript game & collection logic, API interfaces, and SCSS stylesheets
