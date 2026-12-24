@@ -4,8 +4,8 @@
 
 ## **Live Demo & Deployment**
 
-* **Live Application:** [yu-gi-battle.netlify.app](https://yu-gi-battle.netlify.app/)
-* **Repository:** [github.com/oscarrios26/Yu-Gi](https://github.com/oscarrios26/Yu-Gi.git)
+**[Live Application](https://yu-gi-battle.netlify.app/)** • **[GitHub Repository](https://github.com/oscarrios26/Yu-Gi)**
+
 
 * **Hosting & CI/CD:** Deployed on **Netlify** with automated builds and production deploys powered by **GitHub Actions**.
 
