@@ -47,10 +47,10 @@
 
 ## **API Integration**
 
-> This application uses **Axios** with TypeScript interfaces to fetch Normal Monster card data (including ATK/DEF stats, levels, attributes, and card artwork) from the **YGOPRODeck v7 API** using filtered query parameters:
+ This application uses **Axios** with TypeScript interfaces to fetch Normal Monster card data (including ATK/DEF stats, levels, attributes, and card artwork) from the **YGOPRODeck v7 API** using filtered query parameters:
 
->
-> `GET https://ygoprodeck.com`
+
+`GET https://ygoprodeck.com`
 
 * **`type=Normal Monster`**: Ensures retrieved cards are battle-capable Normal Monsters.
 * **`atk=gte10` & `def=gte10`**: Filters out cards without valid battle stats (`ATK >= 10` and `DEF >= 10`).
