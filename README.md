@@ -57,7 +57,7 @@
 
 ## **CI/CD & Netlify Deployment**
 
-> This project is hosted on **Netlify** and uses **GitHub Actions** to automate the build and deployment pipeline:
+ This project is hosted on **Netlify** and uses **GitHub Actions** to automate the build and deployment pipeline:
 
 * **Automated Builds:** Pushing code to the repository triggers a GitHub Actions workflow that installs dependencies via `npm ci`, compiles TypeScript, and generates a production bundle with Vite (`npm run build`).
 * **Automated Production Deploys:** Once the build succeeds, the workflow automatically deploys the production bundle to **Netlify** via `netlify-cli` using encrypted repository secrets.
